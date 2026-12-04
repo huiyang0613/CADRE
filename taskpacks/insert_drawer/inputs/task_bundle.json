@@ -1,0 +1,10 @@
+{
+  "schema": "cadre.taskpack.v1",
+  "task_id": "libero_goal/open_the_top_drawer_and_put_the_bowl_inside",
+  "task_definition": "inputs/task_definition.json",
+  "native_success": "inputs/native_success.json",
+  "reward_config": "inputs/reward_config.json",
+  "scene_registry": "source/cadre_libero/configs/descriptors/task_000.json",
+  "inherit_memory": false,
+  "inherit_checkpoint": false
+}

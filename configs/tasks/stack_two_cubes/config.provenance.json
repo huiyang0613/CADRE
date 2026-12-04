@@ -1,0 +1,63 @@
+{
+  "schema": "cadre.config_provenance.v1",
+  "config_sha256": "6df77fb9c00499ba5a4dee9b08a8d034b44cceda4f08a6c41b48ae5098bdacc0",
+  "method_profile": {
+    "path": "configs/method/cadre_v1.json",
+    "sha256": "a04ce7259dfef08999b2d6aea36fc6fc8c0bb624557c337c39b90ce6d0441502"
+  },
+  "taskpack": {
+    "path": "taskpacks/stack_two_cubes",
+    "task_settings_sha256": "cda3ecb47daac473fc10d3e5b81d175acd44030ab875fca9d1a97fae9f30fc2d"
+  },
+  "shared_initialization": {
+    "path": "initializations/stack_two_cubes/init_1",
+    "r0_sha256": "2766783f6f1978d8708531e91e333b31f227425f16b29001958ae2cce2c26209",
+    "courses_sha256": "96e48c95b00f51bf0f8c524b460856567d1a1c0997a0a5d4fa35d529987ffaec"
+  },
+  "initial_reward_identity_checks": [
+    {
+      "path": "configs/tasks/stack_two_cubes/initialization/initial_descriptors.json",
+      "sha256": "2766783f6f1978d8708531e91e333b31f227425f16b29001958ae2cce2c26209"
+    }
+  ],
+  "initial_reward_canonical_sha256": "0e7fdd91942f91108bd01773ded2fec2f83bc96cb5e7afb551a528b4fd90e0ac",
+  "initialization": {
+    "policy": "fresh",
+    "update": 0,
+    "checkpoint": null,
+    "memory_imported": false
+  },
+  "initial_states": {
+    "validation": {
+      "path": "taskpacks/stack_two_cubes/inputs/initial_states/validation.json",
+      "sha256": "8bd45afbaea1862cff584ac8a9bf7338b8aac0d75dadc204df55b7a3c2a821bf",
+      "rows": 50
+    },
+    "test": {
+      "path": "taskpacks/stack_two_cubes/inputs/initial_states/test.json",
+      "sha256": "0866c6232fc4d62ad3b56b6f330b0a92e5e5f04fd34f2cc832e908cb67c8a4dd",
+      "rows": 4096
+    },
+    "reset_bank": {
+      "path": "taskpacks/stack_two_cubes/inputs/initial_states/reset_bank.json",
+      "sha256": "b651d99e6d785c3825eeb28ea13b219c73ab66d9c27bb7b8cca731567c0424d0",
+      "rows": 1200
+    }
+  },
+  "observation_dimension": 58,
+  "placement": {
+    "main": "cuda:0",
+    "trials": [
+      "cuda:1",
+      "cuda:2"
+    ],
+    "envs_per_task": 4096,
+    "updates": 5100,
+    "seed": 42
+  },
+  "ablation": null,
+  "success_contract": {
+    "path": "taskpacks/stack_two_cubes/inputs/native_success.json",
+    "sha256": "32118821ee44cfdf7e08c1a786819e54a13667353b45e5489d6432fac0fc5950"
+  }
+}

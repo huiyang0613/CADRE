@@ -1,0 +1,27 @@
+{
+  "validation": {
+    "count": 50,
+    "max_restore_error": 0.0,
+    "max_settle_displacement_m": 0.0011456500506028533,
+    "max_settle_grip_drift_m": 3.245301923016086e-05
+  },
+  "test": {
+    "count": 4096,
+    "max_restore_error": 0.0,
+    "max_settle_displacement_m": 0.001152810757048428,
+    "max_settle_grip_drift_m": 4.398904638946988e-05
+  },
+  "reset_bank": {
+    "train/near": 200,
+    "train/middle": 200,
+    "train/far": 200,
+    "heldout/near": 200,
+    "heldout/middle": 200,
+    "heldout/far": 200
+  },
+  "canonical_sha256": {
+    "validation": "a5b3239bfeb3f93ddbf4aeeaae69219333eec93e6f68d47881a716c09d9aede8",
+    "test": "b21bfd18f1191a21e730e8dbcb6f5b176230dcd8c470498b5050abb9a333f377",
+    "reset_bank": "3c9cc26bcb7f51dbfd15a879cd9843a3a9149e50db275a85ac86ebb9ee64cbe3"
+  }
+}

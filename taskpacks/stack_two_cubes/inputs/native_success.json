@@ -1,0 +1,22 @@
+{
+  "schema": "cadre.isaaclab_native_success.v1",
+  "namespace": "Isaac Lab Isaac-Stack-Cube-Franka-v0 mdp.cubes_stacked rule, pair cube_2 on cube_1",
+  "tasks": [
+    "Isaac-Stack-Cube-Franka-v0"
+  ],
+  "source_sha256": {
+    "taskpacks/stack_two_cubes/native_sources/isaaclab_tasks/manager_based/manipulation/stack/mdp/terminations.py": "0a4dd136b304f7f16ff33cd3538799d4f30bd9743bcb7f0e40a0a139a89b5c52",
+    "taskpacks/stack_two_cubes/native_sources/isaaclab_tasks/manager_based/manipulation/stack/mdp/franka_stack_events.py": "29a27c45059e8a7923bf8810ab3a5fe7c39359ca517a86d461c74410beff47ec",
+    "taskpacks/stack_two_cubes/native_sources/isaaclab_tasks/manager_based/manipulation/stack/stack_env_cfg.py": "3cbec7e26b3ec661136e6edf288ede19b983e933da27f86e99f6a05e95f2dcad",
+    "taskpacks/stack_two_cubes/native_sources/isaaclab_tasks/manager_based/manipulation/stack/config/franka/stack_joint_pos_env_cfg.py": "7e3ad879b66c1680256d5309a9d611cb77e8e85a8aef4d0c012597e718339a91",
+    "taskpacks/stack_two_cubes/native_sources/isaaclab_assets/robots/franka.py": "b7b1f71102575acd551ae96aa2e5992cc0b70779a68cd92702dbd50e5158c2a6"
+  },
+  "installed_source_sha256": {
+    "isaaclab_tasks/manager_based/manipulation/stack/mdp/terminations.py": "0a4dd136b304f7f16ff33cd3538799d4f30bd9743bcb7f0e40a0a139a89b5c52",
+    "isaaclab_tasks/manager_based/manipulation/stack/mdp/franka_stack_events.py": "29a27c45059e8a7923bf8810ab3a5fe7c39359ca517a86d461c74410beff47ec",
+    "isaaclab_tasks/manager_based/manipulation/stack/stack_env_cfg.py": "3cbec7e26b3ec661136e6edf288ede19b983e933da27f86e99f6a05e95f2dcad",
+    "isaaclab_tasks/manager_based/manipulation/stack/config/franka/stack_joint_pos_env_cfg.py": "7e3ad879b66c1680256d5309a9d611cb77e8e85a8aef4d0c012597e718339a91",
+    "isaaclab_assets/robots/franka.py": "b7b1f71102575acd551ae96aa2e5992cc0b70779a68cd92702dbd50e5158c2a6"
+  },
+  "definition": "cadre_isaaclab.native.pair_stacked: the pinned mdp.cubes_stacked rule and defaults for cube_2 on cube_1"
+}

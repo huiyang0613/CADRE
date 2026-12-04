@@ -1,0 +1,82 @@
+{
+  "schema_version": "cadre.isaac_native_success.v1",
+  "namespace": "LIBERO MuJoCo predicates v1 on Isaac PhysX states",
+  "contact_semantics": "PhysX filtered contact pair count > 0; no force threshold",
+  "full_simulator_parity_validated": false,
+  "source_sha256": {
+    "taskpacks/insert_drawer/native_sources/third_party/libero_native/libero/libero/envs/predicates/base_predicates.py": "319137e95330dbb22a266a8dceb8110f18413c2bf17461550222228c4bc310a1",
+    "taskpacks/insert_drawer/native_sources/third_party/libero_native/libero/libero/envs/object_states/base_object_states.py": "ca6f53123336b6487bdb4feb02534ddb3a0627a4b847fe89da4460520ef01366",
+    "taskpacks/insert_drawer/native_sources/third_party/libero_native/libero/libero/envs/objects/site_object.py": "4907bf2550945c395b85fd92725763ada4da533ad50966eb179e637dabeeebf6",
+    "taskpacks/insert_drawer/native_sources/third_party/libero_native/libero/libero/assets/articulated_objects/wooden_cabinet.xml": "eca251258c7ff6a05fa181a316c767508801812f4ea870921f3ce28fd82ea7af",
+    "taskpacks/insert_drawer/native_sources/third_party/libero_native/libero/libero/bddl_files/libero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl": "3056e4dc72ee590432cfb18c610fd077a572c8b8f256e45328031005dd0b6757",
+    "taskpacks/insert_drawer/source/cadre/envs/goals.py": "71c36a6cbe414535361681ca224bc1e9bd49a4119dbfeda427e7a7347fb4c682",
+    "taskpacks/insert_drawer/inputs/task_definition.json": "901229a7db6551c5067867ed4f05a8409110095bbff3bccc7f3acefa0d1a6a3d"
+  },
+  "tasks": {
+    "libero_goal/open_the_top_drawer_and_put_the_bowl_inside": {
+      "terms": [
+        {
+          "operator": "in_site",
+          "subject": "akita_black_bowl_1",
+          "reference": null,
+          "site": "wooden_cabinet_1_top_region",
+          "parent": null,
+          "size": [
+            0.02993,
+            0.07561,
+            0.10224
+          ],
+          "joints": [],
+          "comparison": null,
+          "threshold": null,
+          "aggregate": null,
+          "native_expression": [
+            "in",
+            "akita_black_bowl_1",
+            "wooden_cabinet_1_top_region"
+          ]
+        }
+      ],
+      "sites": {
+        "wooden_cabinet_1_top_region": {
+          "body": "wooden_cabinet_1_cabinet_top",
+          "position": [
+            0.00328,
+            0.01129,
+            0.18213
+          ],
+          "rotation": [
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "half_size": [
+            0.02993,
+            0.07561,
+            0.10224
+          ],
+          "source_xml": "taskpacks/insert_drawer/native_sources/third_party/libero_native/libero/libero/assets/articulated_objects/wooden_cabinet.xml",
+          "binding": "XML top_region in the MJCF cabinet_top frame, which coincides with the cabinet root at q=0. The USD drawer_top link lies 3.5 mm above the cabinet root at q=0 (measured in Isaac, inputs/drawer_frame_check.json), so the site position subtracts that offset and keeps the MuJoCo pose relative to the cabinet; rotation unchanged",
+          "xml_position": [
+            0.00328,
+            0.01128,
+            0.18563
+          ]
+        }
+      },
+      "joint_limits": {}
+    }
+  }
+}

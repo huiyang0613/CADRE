@@ -1,0 +1,3194 @@
+{
+  "schema": "cadre.isaac_settled_states.v1",
+  "task_id": "libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+  "kind": "validation_pool",
+  "source": {
+    "file": "validation_initial_states.pt",
+    "sha256": "81dc96f46c04792b28569af643f2f5e23836d33b4c0da06697f39c8a4fede781",
+    "note": "LIBERO MuJoCo source states; not shipped"
+  },
+  "native_model_xml_sha256": "2ec30bf055f9c00b075f34a2b8d972b1f8e55904359bf0290e2a0c32d021a64d",
+  "native_nq": 24,
+  "native_nv": 22,
+  "robot_joint_names": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "native_robot_joint_names": [
+    "robot0_joint1",
+    "robot0_joint2",
+    "robot0_joint3",
+    "robot0_joint4",
+    "robot0_joint5",
+    "robot0_joint6",
+    "robot0_joint7",
+    "gripper0_finger_joint1",
+    "gripper0_finger_joint2"
+  ],
+  "joint_sign": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    -1.0
+  ],
+  "assets": {
+    "porcelain_mug_1": {
+      "kind": "rigid",
+      "joints": [],
+      "root_source": "free joint qpos"
+    },
+    "white_yellow_mug_1": {
+      "kind": "rigid",
+      "joints": [],
+      "root_source": "free joint qpos"
+    },
+    "microwave_1": {
+      "kind": "articulation",
+      "joints": [
+        "microjoint"
+      ],
+      "root_source": "fixture body pose from the model XML"
+    }
+  },
+  "frame": "shared LIBERO/Isaac world frame; object roots and articulation joints copied without offset",
+  "pool_manifest": {
+    "sha256": "b62b33bca188bfb0b4a5ef3fbc1eaa98dcd85b6c9633e5299f9334b2699de696",
+    "seed": 20261021,
+    "sampler": "LIBERO ControlEnv placement reset on the runtime XML",
+    "members": null
+  },
+  "decoded": {
+    "file": "validation.json",
+    "sha256": "db564034c1648f7013a5dfa3b15940ab5064c0f16d0cbd066c783c213a141cd7",
+    "note": "LIBERO states decoded for Isaac before settling; not shipped"
+  },
+  "settle": {
+    "tool": "settle_isaac_states.py (Isaac settling of decoded LIBERO states; not shipped)",
+    "zero_action_control_steps": 10,
+    "control_dt_s": 0.05,
+    "physics_dt_s": 0.016666666666666666,
+    "max_horizontal_displacement_m": 0.02,
+    "max_joint_change": 0.005,
+    "max_speed_m_s": 0.05,
+    "max_end_effector_drift_m": 0.01,
+    "level_tolerance_m": 0.0
+  },
+  "admitted": 50,
+  "rejected": 0,
+  "diagnostics": [
+    {
+      "id": "validation_state_0",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0006777849048376083,
+      "max_arm_drift_rad": 0.05515449494123459,
+      "end_effector_drift_m": 3.4189590223832056e-05,
+      "tcp_minus_native_grip_m": 0.006900199223309755,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_1",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0005815066397190094,
+      "max_arm_drift_rad": 0.04802464693784714,
+      "end_effector_drift_m": 1.0726848813646939e-05,
+      "tcp_minus_native_grip_m": 0.00690039899200201,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_2",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0017226028721779585,
+      "max_arm_drift_rad": 0.06898771226406097,
+      "end_effector_drift_m": 2.2967828044784255e-05,
+      "tcp_minus_native_grip_m": 0.0068998015485703945,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_3",
+      "max_horizontal_displacement_m": 0.0,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0005203415057621896,
+      "max_arm_drift_rad": 0.06920325756072998,
+      "end_effector_drift_m": 2.162260670957039e-06,
+      "tcp_minus_native_grip_m": 0.006900082807987928,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_4",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0015746743883937597,
+      "max_arm_drift_rad": 0.07325226068496704,
+      "end_effector_drift_m": 4.979753157385858e-06,
+      "tcp_minus_native_grip_m": 0.006899898871779442,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_5",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0003638764610514045,
+      "max_arm_drift_rad": 0.06114142760634422,
+      "end_effector_drift_m": 2.7943837267230265e-05,
+      "tcp_minus_native_grip_m": 0.006900135427713394,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_6",
+      "max_horizontal_displacement_m": 9.830249609876773e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0005217568832449615,
+      "max_arm_drift_rad": 0.05986279249191284,
+      "end_effector_drift_m": 1.671525023994036e-05,
+      "tcp_minus_native_grip_m": 0.006900082342326641,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_7",
+      "max_horizontal_displacement_m": 2.384185791015625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.000865005946252495,
+      "max_arm_drift_rad": 0.06031988188624382,
+      "end_effector_drift_m": 3.339498653076589e-05,
+      "tcp_minus_native_grip_m": 0.0069002676755189896,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_8",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0004077057237736881,
+      "max_arm_drift_rad": 0.06678018718957901,
+      "end_effector_drift_m": 6.765586476831231e-06,
+      "tcp_minus_native_grip_m": 0.006900069769471884,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_9",
+      "max_horizontal_displacement_m": 1.0662403155947686e-06,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.002930674934759736,
+      "max_arm_drift_rad": 0.0615507997572422,
+      "end_effector_drift_m": 4.3458285290398635e-06,
+      "tcp_minus_native_grip_m": 0.006900210864841938,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_10",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0002277481253258884,
+      "max_arm_drift_rad": 0.05973507836461067,
+      "end_effector_drift_m": 6.468133960879641e-06,
+      "tcp_minus_native_grip_m": 0.006900211330503225,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_11",
+      "max_horizontal_displacement_m": 0.0,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0006038233987055719,
+      "max_arm_drift_rad": 0.0520913228392601,
+      "end_effector_drift_m": 2.396076979493955e-06,
+      "tcp_minus_native_grip_m": 0.00690022436901927,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_12",
+      "max_horizontal_displacement_m": 0.0,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0006216660840436816,
+      "max_arm_drift_rad": 0.0677495077252388,
+      "end_effector_drift_m": 1.9646400687634014e-05,
+      "tcp_minus_native_grip_m": 0.006899584550410509,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_13",
+      "max_horizontal_displacement_m": 1.3486991292666062e-06,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.002204263349995017,
+      "max_arm_drift_rad": 0.0732395201921463,
+      "end_effector_drift_m": 2.384185791015625e-06,
+      "tcp_minus_native_grip_m": 0.006899944040924311,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_14",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0005845252890139818,
+      "max_arm_drift_rad": 0.05190392956137657,
+      "end_effector_drift_m": 5.0688486226135865e-06,
+      "tcp_minus_native_grip_m": 0.006899871397763491,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_15",
+      "max_horizontal_displacement_m": 1.3486991292666062e-06,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.00022674232604913414,
+      "max_arm_drift_rad": 0.058031342923641205,
+      "end_effector_drift_m": 1.3739613677898888e-05,
+      "tcp_minus_native_grip_m": 0.0069000134244561195,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_16",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0021601421758532524,
+      "max_arm_drift_rad": 0.056223031133413315,
+      "end_effector_drift_m": 2.596464764792472e-05,
+      "tcp_minus_native_grip_m": 0.006900033447891474,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_17",
+      "max_horizontal_displacement_m": 0.0,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0003939170273952186,
+      "max_arm_drift_rad": 0.062109384685754776,
+      "end_effector_drift_m": 3.8627487811027095e-05,
+      "tcp_minus_native_grip_m": 0.006900372449308634,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_18",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0008796416805125773,
+      "max_arm_drift_rad": 0.06412743031978607,
+      "end_effector_drift_m": 2.3526248696725816e-05,
+      "tcp_minus_native_grip_m": 0.006900288164615631,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_19",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0002861700486391783,
+      "max_arm_drift_rad": 0.05374275520443916,
+      "end_effector_drift_m": 3.297791045042686e-05,
+      "tcp_minus_native_grip_m": 0.006899948697537184,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_20",
+      "max_horizontal_displacement_m": 1.0662403155947686e-06,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.003085705218836665,
+      "max_arm_drift_rad": 0.06792612373828888,
+      "end_effector_drift_m": 6.107658464316046e-06,
+      "tcp_minus_native_grip_m": 0.006900055333971977,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_21",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0011110082268714905,
+      "max_arm_drift_rad": 0.0589725524187088,
+      "end_effector_drift_m": 2.5583380192983896e-05,
+      "tcp_minus_native_grip_m": 0.006899758707731962,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_22",
+      "max_horizontal_displacement_m": 2.384185791015625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0014512889320030808,
+      "max_arm_drift_rad": 0.056621238589286804,
+      "end_effector_drift_m": 4.158679075771943e-06,
+      "tcp_minus_native_grip_m": 0.006899828556925058,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_23",
+      "max_horizontal_displacement_m": 9.830249609876773e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0005480163963511586,
+      "max_arm_drift_rad": 0.04885687306523323,
+      "end_effector_drift_m": 3.2942556572379544e-05,
+      "tcp_minus_native_grip_m": 0.006900025997310877,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_24",
+      "max_horizontal_displacement_m": 1.7881393432617188e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0003154201549477875,
+      "max_arm_drift_rad": 0.06631562113761902,
+      "end_effector_drift_m": 3.534007555572316e-05,
+      "tcp_minus_native_grip_m": 0.006900484208017588,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_25",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0004047317197546363,
+      "max_arm_drift_rad": 0.059409499168395996,
+      "end_effector_drift_m": 1.367533695884049e-05,
+      "tcp_minus_native_grip_m": 0.0069002085365355015,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_26",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.002072746166959405,
+      "max_arm_drift_rad": 0.049729857593774796,
+      "end_effector_drift_m": 3.7704070564359426e-05,
+      "tcp_minus_native_grip_m": 0.006900276057422161,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_27",
+      "max_horizontal_displacement_m": 1.0662403155947686e-06,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.002005952876061201,
+      "max_arm_drift_rad": 0.05519893020391464,
+      "end_effector_drift_m": 1.8154678400605917e-05,
+      "tcp_minus_native_grip_m": 0.006899931002408266,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_28",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0011550489580258727,
+      "max_arm_drift_rad": 0.07177560776472092,
+      "end_effector_drift_m": 2.2001784600433894e-05,
+      "tcp_minus_native_grip_m": 0.006900185253471136,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_29",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.00023160128330346197,
+      "max_arm_drift_rad": 0.058584146201610565,
+      "end_effector_drift_m": 6.9469460868276656e-06,
+      "tcp_minus_native_grip_m": 0.006900025065988302,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_30",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0003218841156922281,
+      "max_arm_drift_rad": 0.049349673092365265,
+      "end_effector_drift_m": 3.960906724387314e-06,
+      "tcp_minus_native_grip_m": 0.006900143809616566,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_31",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0006703554536215961,
+      "max_arm_drift_rad": 0.06129753962159157,
+      "end_effector_drift_m": 2.4897339244489558e-05,
+      "tcp_minus_native_grip_m": 0.006899943109601736,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_32",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0020727829542011023,
+      "max_arm_drift_rad": 0.06291480362415314,
+      "end_effector_drift_m": 4.575214461510768e-06,
+      "tcp_minus_native_grip_m": 0.006899773608893156,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_33",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0006633680313825607,
+      "max_arm_drift_rad": 0.06471570581197739,
+      "end_effector_drift_m": 3.615875539253466e-05,
+      "tcp_minus_native_grip_m": 0.006900321692228317,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_34",
+      "max_horizontal_displacement_m": 0.0,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0006594556616619229,
+      "max_arm_drift_rad": 0.055913228541612625,
+      "end_effector_drift_m": 2.686523657757789e-05,
+      "tcp_minus_native_grip_m": 0.006900125648826361,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_35",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0032589768525213003,
+      "max_arm_drift_rad": 0.06548094749450684,
+      "end_effector_drift_m": 1.0821813702932559e-05,
+      "tcp_minus_native_grip_m": 0.00690007209777832,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_36",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0012688103597611189,
+      "max_arm_drift_rad": 0.07171472907066345,
+      "end_effector_drift_m": 1.9509576304699294e-05,
+      "tcp_minus_native_grip_m": 0.006900096777826548,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_37",
+      "max_horizontal_displacement_m": 0.0,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0019794499967247248,
+      "max_arm_drift_rad": 0.061739251017570496,
+      "end_effector_drift_m": 1.5058167264214717e-05,
+      "tcp_minus_native_grip_m": 0.006899889558553696,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_38",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.001719578169286251,
+      "max_arm_drift_rad": 0.059574730694293976,
+      "end_effector_drift_m": 1.5238752894219942e-05,
+      "tcp_minus_native_grip_m": 0.0069001205265522,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_39",
+      "max_horizontal_displacement_m": 9.610960205463925e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0002890750183723867,
+      "max_arm_drift_rad": 0.07960991561412811,
+      "end_effector_drift_m": 4.49373192168423e-06,
+      "tcp_minus_native_grip_m": 0.0069000315852463245,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_40",
+      "max_horizontal_displacement_m": 1.1920928955078125e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0015359289245679975,
+      "max_arm_drift_rad": 0.0644959956407547,
+      "end_effector_drift_m": 1.6867588783497922e-05,
+      "tcp_minus_native_grip_m": 0.006900266278535128,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_41",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0013927562395110726,
+      "max_arm_drift_rad": 0.04300835356116295,
+      "end_effector_drift_m": 6.330451014946448e-06,
+      "tcp_minus_native_grip_m": 0.006900340784341097,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_42",
+      "max_horizontal_displacement_m": 4.76837158203125e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0012222247896715999,
+      "max_arm_drift_rad": 0.06666786223649979,
+      "end_effector_drift_m": 3.4106567909475416e-05,
+      "tcp_minus_native_grip_m": 0.006899982690811157,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_43",
+      "max_horizontal_displacement_m": 1.0662403155947686e-06,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.001333482563495636,
+      "max_arm_drift_rad": 0.047705501317977905,
+      "end_effector_drift_m": 8.597130545240361e-06,
+      "tcp_minus_native_grip_m": 0.006900425534695387,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_44",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0021541891619563103,
+      "max_arm_drift_rad": 0.039950765669345856,
+      "end_effector_drift_m": 3.054736589547247e-05,
+      "tcp_minus_native_grip_m": 0.006900195963680744,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_45",
+      "max_horizontal_displacement_m": 1.3486991292666062e-06,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0005411462625488639,
+      "max_arm_drift_rad": 0.053883377462625504,
+      "end_effector_drift_m": 2.427775507385377e-05,
+      "tcp_minus_native_grip_m": 0.006900237873196602,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_46",
+      "max_horizontal_displacement_m": 1.3486991292666062e-06,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0014237427385523915,
+      "max_arm_drift_rad": 0.0681881457567215,
+      "end_effector_drift_m": 2.4528451831429265e-05,
+      "tcp_minus_native_grip_m": 0.006900164298713207,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_47",
+      "max_horizontal_displacement_m": 9.5367431640625e-07,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.0031409943476319313,
+      "max_arm_drift_rad": 0.0745115578174591,
+      "end_effector_drift_m": 3.454684338066727e-05,
+      "tcp_minus_native_grip_m": 0.0069002495147287846,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_48",
+      "max_horizontal_displacement_m": 1.3486991292666062e-06,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.000443754019215703,
+      "max_arm_drift_rad": 0.06439600139856339,
+      "end_effector_drift_m": 3.316354559501633e-05,
+      "tcp_minus_native_grip_m": 0.006899982690811157,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_49",
+      "max_horizontal_displacement_m": 0.0,
+      "max_joint_change": 0.0,
+      "max_speed_m_s": 0.002771067200228572,
+      "max_arm_drift_rad": 0.03899555653333664,
+      "end_effector_drift_m": 1.5285308109014295e-05,
+      "tcp_minus_native_grip_m": 0.006900259293615818,
+      "rejected": []
+    }
+  ],
+  "rows": [
+    {
+      "id": "validation_state_0",
+      "robot_joint_position": [
+        0.030008526518940926,
+        -0.14871898293495178,
+        -0.07752248644828796,
+        -2.449714183807373,
+        0.014510310254991055,
+        2.2156929969787598,
+        0.7573425769805908,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.10804080963134766,
+            -0.26757335662841797,
+            0.8950050473213196,
+            -0.7071089744567871,
+            5.3431179480867286e-08,
+            4.0505136666979524e-07,
+            0.707104504108429
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.0037565231323242188,
+            -0.0011796951293945312,
+            0.8950247764587402,
+            -0.7071053981781006,
+            5.997267726343125e-05,
+            -4.9461075832368806e-05,
+            0.7071080803871155
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.991504192352295
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_1",
+      "robot_joint_position": [
+        0.06549806147813797,
+        -0.21126611530780792,
+        -0.055613741278648376,
+        -2.4530868530273438,
+        -0.049604225903749466,
+        2.2104454040527344,
+        0.8297210931777954,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11995506286621094,
+            -0.24658584594726562,
+            0.8950051069259644,
+            -0.707109272480011,
+            -4.218636107111706e-09,
+            4.4171503077450325e-07,
+            0.7071042656898499
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.02071380615234375,
+            0.010985374450683594,
+            0.8950245976448059,
+            -0.707096517086029,
+            5.40922446816694e-05,
+            -5.372455780161545e-05,
+            0.7071169018745422
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.5020747184753418
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_2",
+      "robot_joint_position": [
+        0.09678852558135986,
+        -0.15330952405929565,
+        -0.07221564650535583,
+        -2.427800178527832,
+        -0.024707414209842682,
+        2.207033157348633,
+        0.7951788902282715,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08148002624511719,
+            -0.23698139190673828,
+            0.8950050473213196,
+            -0.7071044445037842,
+            2.621586077111715e-07,
+            -2.2212768158169638e-07,
+            0.7071090340614319
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.0026273727416992188,
+            -0.0071868896484375,
+            0.8950248956680298,
+            -0.7071031928062439,
+            6.453103560488671e-05,
+            -3.913399996235967e-05,
+            0.7071104049682617
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.7536836862564087
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_3",
+      "robot_joint_position": [
+        0.09635784476995468,
+        -0.15204063057899475,
+        -0.07614937424659729,
+        -2.4485924243927,
+        -0.009664666838943958,
+        2.2273480892181396,
+        0.7685666680335999,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.0778961181640625,
+            -0.24354076385498047,
+            0.8950050473213196,
+            -0.7071090936660767,
+            7.440898741606361e-08,
+            3.267983288424148e-07,
+            0.7071044445037842
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.0025177001953125,
+            0.016757965087890625,
+            0.895024836063385,
+            -0.7070938944816589,
+            6.523051706608385e-05,
+            -5.499419421539642e-05,
+            0.7071197032928467
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.670498251914978
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_4",
+      "robot_joint_position": [
+        0.10709710419178009,
+        -0.15448889136314392,
+        -0.06691925972700119,
+        -2.450570821762085,
+        -0.010336137376725674,
+        2.226501703262329,
+        0.801789402961731,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08268547058105469,
+            -0.27069091796875,
+            0.8950050473213196,
+            -0.7071088552474976,
+            6.362964199979615e-08,
+            3.587180685826752e-07,
+            0.7071046233177185
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.014313697814941406,
+            -0.023650646209716797,
+            0.8950251936912537,
+            -0.7071062326431274,
+            3.948221274185926e-05,
+            -0.00010776087583508343,
+            0.7071073055267334
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.8332736492156982
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_5",
+      "robot_joint_position": [
+        0.062341876327991486,
+        -0.1613720804452896,
+        -0.05488107353448868,
+        -2.4199438095092773,
+        -0.040299661457538605,
+        2.2058560848236084,
+        0.8140447735786438,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.10412311553955078,
+            -0.2574906349182129,
+            0.8950051069259644,
+            -0.7071088552474976,
+            -3.2242661518466775e-07,
+            1.1914048059225024e-07,
+            0.7071047425270081
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.013669967651367188,
+            -0.024562835693359375,
+            0.8950246572494507,
+            -0.7071073055267334,
+            6.82349200360477e-05,
+            -5.334345041774213e-05,
+            0.7071061730384827
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.8634265661239624
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_6",
+      "robot_joint_position": [
+        0.062438759952783585,
+        -0.1349772959947586,
+        -0.07372194528579712,
+        -2.4455854892730713,
+        -0.06371699273586273,
+        2.224177837371826,
+        0.7819567322731018,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11010074615478516,
+            -0.2410728931427002,
+            0.8950050473213196,
+            -0.707107663154602,
+            -2.2181598069437314e-07,
+            -2.475167377724574e-07,
+            0.7071058750152588
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.0013952255249023438,
+            0.014311075210571289,
+            0.8950249552726746,
+            -0.7070974111557007,
+            5.9822312323376536e-05,
+            -5.8457655541133136e-05,
+            0.7071160674095154
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691691398620605,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.535169005393982
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_7",
+      "robot_joint_position": [
+        0.05372209846973419,
+        -0.1529054492712021,
+        -0.06967955827713013,
+        -2.486891746520996,
+        0.020033955574035645,
+        2.2029449939727783,
+        0.7880088686943054,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08953857421875,
+            -0.26139044761657715,
+            0.8950050473213196,
+            -0.7071071267127991,
+            2.4265339959583798e-08,
+            1.6036918282225088e-07,
+            0.7071065306663513
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.006127357482910156,
+            0.0102805495262146,
+            0.8950245976448059,
+            -0.7071102857589722,
+            7.08390143699944e-05,
+            -4.082970190211199e-05,
+            0.7071031928062439
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.3469170331954956,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.9736535549163818
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_8",
+      "robot_joint_position": [
+        0.08094241470098495,
+        -0.17076881229877472,
+        -0.05412229895591736,
+        -2.44711971282959,
+        -0.0034368853084743023,
+        2.210956573486328,
+        0.8228741884231567,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08817577362060547,
+            -0.23198223114013672,
+            0.8950049877166748,
+            -0.70710688829422,
+            -2.425816205686715e-07,
+            8.326686895543389e-08,
+            0.7071065902709961
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.016042709350585938,
+            0.0050803422927856445,
+            0.8950247764587402,
+            -0.707103967666626,
+            6.799558468628675e-05,
+            -4.891095886705443e-05,
+            0.7071096301078796
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.3469170331954956,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.3736934661865234
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_9",
+      "robot_joint_position": [
+        0.07230310887098312,
+        -0.16146518290042877,
+        -0.07141780853271484,
+        -2.464076042175293,
+        -0.011203622445464134,
+        2.2402584552764893,
+        0.8332322239875793,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.10140514373779297,
+            -0.26115918159484863,
+            0.8950050473213196,
+            -0.7071080207824707,
+            -2.137845172001107e-07,
+            -1.4178633023220755e-07,
+            0.7071055769920349
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.009119033813476562,
+            -0.018781423568725586,
+            0.8950250744819641,
+            -0.7071002125740051,
+            4.846023512072861e-05,
+            -8.66864575073123e-05,
+            0.7071133852005005
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691691398620605,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.9794025421142578
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_10",
+      "robot_joint_position": [
+        0.08174850046634674,
+        -0.2004939615726471,
+        -0.05681714043021202,
+        -2.448298931121826,
+        -0.0053640371188521385,
+        2.228837490081787,
+        0.7799748182296753,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11786079406738281,
+            -0.23673486709594727,
+            0.8950050473213196,
+            -0.7071092128753662,
+            -8.617502089691698e-08,
+            1.3973031798286684e-07,
+            0.7071042656898499
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.013081550598144531,
+            -0.006455898284912109,
+            0.895024836063385,
+            -0.7071051597595215,
+            5.8585785154718906e-05,
+            -5.97581201873254e-05,
+            0.7071083784103394
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.615830421447754
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_11",
+      "robot_joint_position": [
+        0.03423275798559189,
+        -0.16170074045658112,
+        -0.07018014043569565,
+        -2.4586257934570312,
+        -0.01165404636412859,
+        2.2470815181732178,
+        0.7941495180130005,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08685779571533203,
+            -0.24809980392456055,
+            0.8950050473213196,
+            -0.7071095705032349,
+            -1.3304548929227167e-07,
+            7.931076595468767e-08,
+            0.7071039080619812
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.01952648162841797,
+            0.013979434967041016,
+            0.8950249552726746,
+            -0.7070991396903992,
+            6.109030800871551e-05,
+            -4.849923061556183e-05,
+            0.7071144580841064
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -2.019643783569336
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_12",
+      "robot_joint_position": [
+        0.08264680951833725,
+        -0.1549524962902069,
+        -0.048715174198150635,
+        -2.440195322036743,
+        -0.049443092197179794,
+        2.231635570526123,
+        0.8002235293388367,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.0869455337524414,
+            -0.22676467895507812,
+            0.8950049877166748,
+            -0.707109272480011,
+            3.7576097611236037e-07,
+            8.26648090423987e-07,
+            0.7071042060852051
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.024522781372070312,
+            0.011063575744628906,
+            0.895024836063385,
+            -0.7071000933647156,
+            6.244102405617014e-05,
+            -4.846036608796567e-05,
+            0.7071135640144348
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.871216893196106
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_13",
+      "robot_joint_position": [
+        0.09547770023345947,
+        -0.15383335947990417,
+        -0.05705341324210167,
+        -2.4429402351379395,
+        -0.00873818900436163,
+        2.2388787269592285,
+        0.7848192453384399,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11327743530273438,
+            -0.2737417221069336,
+            0.8950050473213196,
+            -0.7071061134338379,
+            -1.2648894198719063e-07,
+            4.3331678512004146e-07,
+            0.707107424736023
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.015844345092773438,
+            0.0034112930297851562,
+            0.8950244188308716,
+            -0.7071121335029602,
+            6.113441486377269e-05,
+            -5.186642738408409e-05,
+            0.7071013450622559
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.5264790058135986
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_14",
+      "robot_joint_position": [
+        0.012250703759491444,
+        -0.1782810091972351,
+        -0.03595429286360741,
+        -2.4509949684143066,
+        -0.0022184147965162992,
+        2.244602918624878,
+        0.7830804586410522,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.1109476089477539,
+            -0.24558448791503906,
+            0.8950050473213196,
+            -0.7071090936660767,
+            -5.087694887606631e-08,
+            2.3521998571141012e-07,
+            0.707104504108429
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.012888908386230469,
+            0.007100105285644531,
+            0.8950248956680298,
+            -0.7071052193641663,
+            6.517318252008408e-05,
+            -6.300923996604979e-05,
+            0.707108199596405
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.6542930603027344
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_15",
+      "robot_joint_position": [
+        0.05655381828546524,
+        -0.1665799617767334,
+        -0.06463479995727539,
+        -2.4503164291381836,
+        -0.01610315963625908,
+        2.245781421661377,
+        0.7916327118873596,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.09033012390136719,
+            -0.23192119598388672,
+            0.8950050473213196,
+            -0.7071087956428528,
+            -1.2400882098972943e-07,
+            2.9284220204317535e-07,
+            0.7071045637130737
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.0137939453125,
+            0.016022682189941406,
+            0.8950248956680298,
+            -0.7071005702018738,
+            6.291814497672021e-05,
+            -5.123203300172463e-05,
+            0.7071129679679871
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.8672966957092285
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_16",
+      "robot_joint_position": [
+        0.0641537755727768,
+        -0.18393778800964355,
+        -0.059397101402282715,
+        -2.435851573944092,
+        -0.027354607358574867,
+        2.208704948425293,
+        0.7973649501800537,
+        0.0399988628923893,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.123016357421875,
+            -0.25145816802978516,
+            0.8950050473213196,
+            -0.7071087956428528,
+            -1.1518429232637573e-07,
+            3.134477140065428e-07,
+            0.7071046233177185
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.023619651794433594,
+            -0.019506454467773438,
+            0.8950248956680298,
+            -0.7071041464805603,
+            6.359363032970577e-05,
+            -3.638327325461432e-05,
+            0.7071093916893005
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.741445779800415
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_17",
+      "robot_joint_position": [
+        0.06721562892198563,
+        -0.1987977921962738,
+        -0.044588327407836914,
+        -2.458055019378662,
+        0.02133941277861595,
+        2.2413294315338135,
+        0.7910294532775879,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.09795856475830078,
+            -0.2662076950073242,
+            0.8950050473213196,
+            -0.7071090936660767,
+            -2.1478972200839053e-07,
+            -1.2479014799282595e-07,
+            0.7071045637130737
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.013162612915039062,
+            0.019509315490722656,
+            0.8950249552726746,
+            -0.7070934176445007,
+            6.408338231267408e-05,
+            -4.883492874796502e-05,
+            0.7071200013160706
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.898356318473816
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_18",
+      "robot_joint_position": [
+        0.055417586117982864,
+        -0.1431806981563568,
+        -0.054987192153930664,
+        -2.43689227104187,
+        -0.025839798152446747,
+        2.239011287689209,
+        0.8039538264274597,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.09286975860595703,
+            -0.23285484313964844,
+            0.8950050473213196,
+            -0.7071089148521423,
+            -2.0596520755589154e-07,
+            1.603109751613374e-07,
+            0.7071046233177185
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.017208099365234375,
+            0.01860523223876953,
+            0.8950248956680298,
+            -0.7070951461791992,
+            6.10497227171436e-05,
+            -4.9920083256438375e-05,
+            0.7071183919906616
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.6714636087417603
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_19",
+      "robot_joint_position": [
+        0.08451968431472778,
+        -0.20019987225532532,
+        -0.07842539995908737,
+        -2.488487482070923,
+        0.009168027900159359,
+        2.2352936267852783,
+        0.7790918350219727,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.09876155853271484,
+            -0.22863006591796875,
+            0.8950049877166748,
+            -0.7071093916893005,
+            -1.7695592191557807e-07,
+            3.255949820868409e-07,
+            0.7071042060852051
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.020740509033203125,
+            -0.024663925170898438,
+            0.8950248956680298,
+            -0.7070939540863037,
+            6.449131615227088e-05,
+            -5.0037418986903504e-05,
+            0.7071196436882019
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.3889418840408325
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_20",
+      "robot_joint_position": [
+        0.07531609386205673,
+        -0.14583498239517212,
+        -0.06278590857982635,
+        -2.435237407684326,
+        -0.01204005628824234,
+        2.216423511505127,
+        0.7767878770828247,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.0952157974243164,
+            -0.2599821090698242,
+            0.8950050473213196,
+            -0.7071093916893005,
+            -4.55933530929542e-08,
+            -1.0443648790214866e-07,
+            0.7071040868759155
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.022283554077148438,
+            -0.002750873565673828,
+            0.8950250148773193,
+            -0.7071003317832947,
+            4.3501873733475804e-05,
+            -8.789273124421015e-05,
+            0.7071131467819214
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.454684853553772
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_21",
+      "robot_joint_position": [
+        0.06495123356580734,
+        -0.172885462641716,
+        -0.05685316398739815,
+        -2.4579854011535645,
+        -0.023374659940600395,
+        2.2000303268432617,
+        0.8020925521850586,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.12391281127929688,
+            -0.2319788932800293,
+            0.8950050473213196,
+            -0.7071095108985901,
+            -1.3029762158112135e-07,
+            6.086990822495864e-08,
+            0.7071040272712708
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.011136054992675781,
+            0.019510269165039062,
+            0.8950246572494507,
+            -0.7071055173873901,
+            7.065763202263042e-05,
+            -3.9382994145853445e-05,
+            0.7071080207824707
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.4720067977905273
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_22",
+      "robot_joint_position": [
+        0.026872729882597923,
+        -0.15608462691307068,
+        -0.04820619150996208,
+        -2.4614598751068115,
+        -0.0025674672797322273,
+        2.210545539855957,
+        0.8346261382102966,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.113861083984375,
+            -0.23366904258728027,
+            0.8950050473213196,
+            -0.7071077227592468,
+            -1.6221133591898251e-07,
+            -3.2183359621740237e-07,
+            0.7071058750152588
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.0031261444091796875,
+            -0.02133035659790039,
+            0.8950251936912537,
+            -0.7071021795272827,
+            3.867660416290164e-05,
+            -0.00011079552496084943,
+            0.7071112990379333
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691691398620605,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -2.037006378173828
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_23",
+      "robot_joint_position": [
+        0.016971901059150696,
+        -0.17900414764881134,
+        -0.06316477060317993,
+        -2.418945550918579,
+        0.016761282458901405,
+        2.220613956451416,
+        0.7534929513931274,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11173439025878906,
+            -0.26922762393951416,
+            0.8950050473213196,
+            -0.7071067690849304,
+            -2.3708587093551614e-07,
+            1.786620629218305e-07,
+            0.7071068286895752
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.012415885925292969,
+            0.006031632423400879,
+            0.8950248956680298,
+            -0.7071030735969543,
+            5.82618813496083e-05,
+            -5.887039878871292e-05,
+            0.7071104049682617
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.3469170331954956,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.684454083442688
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_24",
+      "robot_joint_position": [
+        0.0411054864525795,
+        -0.14741218090057373,
+        -0.03864116594195366,
+        -2.4464216232299805,
+        0.014907417818903923,
+        2.2340567111968994,
+        0.8137298226356506,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08652114868164062,
+            -0.246832013130188,
+            0.8950050473213196,
+            -0.7071070075035095,
+            1.913597280633894e-09,
+            2.0623563301569448e-08,
+            0.7071065306663513
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.012340545654296875,
+            -0.011762142181396484,
+            0.8950248956680298,
+            -0.7071031332015991,
+            6.125223444541916e-05,
+            -5.027045335737057e-05,
+            0.7071103453636169
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.3469170331954956,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -2.0123705863952637
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_25",
+      "robot_joint_position": [
+        0.03434059023857117,
+        -0.1520143300294876,
+        -0.042236026376485825,
+        -2.4562673568725586,
+        -0.01641085371375084,
+        2.201288938522339,
+        0.7995132207870483,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11638259887695312,
+            -0.26583218574523926,
+            0.8950050473213196,
+            -0.7071077227592468,
+            -1.710358503714815e-07,
+            -2.008780768392171e-07,
+            0.707105815410614
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.024827957153320312,
+            -0.005651712417602539,
+            0.8950247764587402,
+            -0.7071045637130737,
+            6.811428465880454e-05,
+            -4.9081791075877845e-05,
+            0.7071089148521423
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691691398620605,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.877833366394043
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_26",
+      "robot_joint_position": [
+        0.05911516770720482,
+        -0.19195938110351562,
+        -0.06447121500968933,
+        -2.4693217277526855,
+        -0.03205292671918869,
+        2.2115771770477295,
+        0.7971944808959961,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11136245727539062,
+            -0.2350625991821289,
+            0.8950050473213196,
+            -0.7071090340614319,
+            -5.97014633285653e-08,
+            9.726782934649236e-08,
+            0.7071044445037842
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.003200531005859375,
+            -0.015011310577392578,
+            0.8950241804122925,
+            -0.7071070671081543,
+            5.471874101203866e-05,
+            -4.840684778173454e-05,
+            0.7071064114570618
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -2.046489953994751
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_27",
+      "robot_joint_position": [
+        0.06367556005716324,
+        -0.17553570866584778,
+        -0.07888340950012207,
+        -2.4291303157806396,
+        -0.018166430294513702,
+        2.2590951919555664,
+        0.7716119289398193,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.10219669342041016,
+            -0.23672771453857422,
+            0.8950049877166748,
+            -0.7071054577827454,
+            -2.3195885034965613e-07,
+            4.506778736868e-07,
+            0.7071081399917603
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.014311790466308594,
+            0.003935813903808594,
+            0.8950248956680298,
+            -0.7070956826210022,
+            6.459010910475627e-05,
+            -3.325670331832953e-05,
+            0.7071177959442139
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.611036777496338
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_28",
+      "robot_joint_position": [
+        0.0897727757692337,
+        -0.14056307077407837,
+        -0.06155207008123398,
+        -2.428168773651123,
+        -0.024896923452615738,
+        2.2284536361694336,
+        0.8303605914115906,
+        0.0399988628923893,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11258888244628906,
+            -0.26702213287353516,
+            0.8950050473213196,
+            -0.7071089744567871,
+            -5.087694887606631e-08,
+            3.2462696708535077e-07,
+            0.707104504108429
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.004719734191894531,
+            0.019034385681152344,
+            0.8950248956680298,
+            -0.707096517086029,
+            5.92837059230078e-05,
+            -5.826243796036579e-05,
+            0.707116961479187
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.8662643432617188
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_29",
+      "robot_joint_position": [
+        0.04138069599866867,
+        -0.17449581623077393,
+        -0.042492229491472244,
+        -2.4350509643554688,
+        -0.0015451795188710093,
+        2.1870765686035156,
+        0.7809497117996216,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11554908752441406,
+            -0.2391958236694336,
+            0.8950049877166748,
+            -0.7071090340614319,
+            -9.558043245760928e-08,
+            5.964314482298505e-07,
+            0.707104504108429
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.0027608871459960938,
+            0.016422271728515625,
+            0.8950248956680298,
+            -0.7071055173873901,
+            6.656379264313728e-05,
+            -5.255197538645007e-05,
+            0.7071079611778259
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.4429670572280884
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_30",
+      "robot_joint_position": [
+        0.028030134737491608,
+        -0.1845891773700714,
+        -0.06252028048038483,
+        -2.4072797298431396,
+        -0.00529283145442605,
+        2.244396686553955,
+        0.8126214742660522,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.07938861846923828,
+            -0.26003265380859375,
+            0.8950051069259644,
+            -0.707109272480011,
+            -4.218636107111706e-09,
+            4.4171503077450325e-07,
+            0.7071042656898499
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.018065452575683594,
+            0.004803657531738281,
+            0.8950247764587402,
+            -0.7071027159690857,
+            6.530561222461984e-05,
+            -5.1568044000305235e-05,
+            0.7071108222007751
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.446186900138855
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_31",
+      "robot_joint_position": [
+        0.040594786405563354,
+        -0.148275688290596,
+        -0.04120190441608429,
+        -2.4464006423950195,
+        -0.02876288630068302,
+        2.213893175125122,
+        0.7986314296722412,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08448123931884766,
+            -0.2600069046020508,
+            0.8950050473213196,
+            -0.7071092128753662,
+            -1.071528288321133e-07,
+            2.8503856697170704e-07,
+            0.7071043252944946
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.01978302001953125,
+            0.010375022888183594,
+            0.8950248956680298,
+            -0.7070974707603455,
+            6.04532215220388e-05,
+            -4.825530049856752e-05,
+            0.7071160674095154
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.9323203563690186
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_32",
+      "robot_joint_position": [
+        0.057933662086725235,
+        -0.15668122470378876,
+        -0.06275402009487152,
+        -2.438822031021118,
+        -0.005158685613423586,
+        2.269688606262207,
+        0.7685599327087402,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.1040792465209961,
+            -0.24907302856445312,
+            0.8950050473213196,
+            -0.7071093320846558,
+            -2.3048393416047475e-07,
+            -7.699448900666539e-08,
+            0.7071041464805603
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.015429496765136719,
+            0.002445220947265625,
+            0.8950242400169373,
+            -0.7071108818054199,
+            5.050768959335983e-05,
+            -5.189302464714274e-05,
+            0.7071026563644409
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.78915536403656
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_33",
+      "robot_joint_position": [
+        0.06027067452669144,
+        -0.1757720410823822,
+        -0.04540509730577469,
+        -2.437342643737793,
+        0.019787194207310677,
+        2.2004263401031494,
+        0.7968992590904236,
+        0.0399988628923893,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.07618045806884766,
+            -0.26472949981689453,
+            0.8950050473213196,
+            -0.7071094512939453,
+            -1.8107773769315827e-07,
+            1.539296334840401e-07,
+            0.7071040272712708
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.01927471160888672,
+            0.012792587280273438,
+            0.895024836063385,
+            -0.7071000933647156,
+            6.112972187111154e-05,
+            -4.867145253228955e-05,
+            0.70711350440979
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.4009383916854858
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_34",
+      "robot_joint_position": [
+        0.05254597216844559,
+        -0.16777153313159943,
+        -0.063913494348526,
+        -2.4448907375335693,
+        -0.03155376762151718,
+        2.2683486938476562,
+        0.8335272669792175,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.108245849609375,
+            -0.27261924743652344,
+            0.8950051069259644,
+            -0.7071090340614319,
+            -1.253827548453046e-07,
+            1.6234064048603614e-07,
+            0.707104504108429
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.010530471801757812,
+            0.008798599243164062,
+            0.895024836063385,
+            -0.7070994973182678,
+            6.175901216920465e-05,
+            -4.630445619113743e-05,
+            0.707114040851593
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.6322524547576904
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_35",
+      "robot_joint_position": [
+        0.06106823682785034,
+        -0.16766802966594696,
+        -0.04726386442780495,
+        -2.4298250675201416,
+        0.0007733084494248033,
+        2.239165782928467,
+        0.7961590886116028,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08280181884765625,
+            -0.2592897415161133,
+            0.8950050473213196,
+            -0.7071089148521423,
+            4.8728477253234814e-08,
+            -3.491343250061618e-07,
+            0.7071046233177185
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.005532264709472656,
+            -0.022405624389648438,
+            0.8950250744819641,
+            -0.7071037888526917,
+            4.465524398256093e-05,
+            -8.948424510890618e-05,
+            0.7071096897125244
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.9167516231536865
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_36",
+      "robot_joint_position": [
+        0.0984845831990242,
+        -0.16473782062530518,
+        -0.048703838139772415,
+        -2.4606454372406006,
+        -0.02128671295940876,
+        2.2168922424316406,
+        0.7926868796348572,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.09115219116210938,
+            -0.24325084686279297,
+            0.8950050473213196,
+            -0.7071089744567871,
+            -2.1074624712014156e-08,
+            1.0306665387815883e-07,
+            0.707104504108429
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.01681804656982422,
+            -0.02420520782470703,
+            0.895024836063385,
+            -0.7071040272712708,
+            7.020655903033912e-05,
+            -3.980117980972864e-05,
+            0.7071094512939453
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.3620352745056152
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_37",
+      "robot_joint_position": [
+        0.07305974513292313,
+        -0.16819873452186584,
+        -0.07537730783224106,
+        -2.3919525146484375,
+        -0.01845596544444561,
+        2.2456836700439453,
+        0.816838800907135,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.12398433685302734,
+            -0.24224185943603516,
+            0.8950050473213196,
+            -0.7071095705032349,
+            -1.3304548929227167e-07,
+            7.931076595468767e-08,
+            0.7071039080619812
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.0025777816772460938,
+            0.007709980010986328,
+            0.8950248956680298,
+            -0.7071026563644409,
+            6.43905223114416e-05,
+            -3.579354961402714e-05,
+            0.7071108222007751
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.7113474607467651
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_38",
+      "robot_joint_position": [
+        0.0736505463719368,
+        -0.1842009723186493,
+        -0.06014100834727287,
+        -2.4380686283111572,
+        -0.016480548307299614,
+        2.2128653526306152,
+        0.8355615139007568,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.12041378021240234,
+            -0.23372626304626465,
+            0.8950050473213196,
+            -0.7071077823638916,
+            -1.5947600573440468e-08,
+            -1.3341964688606822e-07,
+            0.7071056962013245
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.020905494689941406,
+            -0.012966394424438477,
+            0.8950250744819641,
+            -0.707105278968811,
+            3.8947331631788984e-05,
+            -0.00010663896682672203,
+            0.7071082592010498
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691691398620605,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -2.0381381511688232
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_39",
+      "robot_joint_position": [
+        0.11503040790557861,
+        -0.16395160555839539,
+        -0.043317195028066635,
+        -2.451005220413208,
+        -0.00801408477127552,
+        2.240684747695923,
+        0.8456227779388428,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.09129905700683594,
+            -0.24079930782318115,
+            0.8950050473213196,
+            -0.7071070671081543,
+            -1.0984511078504511e-07,
+            2.3258721171259822e-07,
+            0.7071065306663513
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.012584686279296875,
+            0.0126875638961792,
+            0.895024836063385,
+            -0.7071039080619812,
+            6.393820513039827e-05,
+            -5.2126546506769955e-05,
+            0.7071096301078796
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.3469170331954956,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.9961589574813843
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_40",
+      "robot_joint_position": [
+        0.06954041123390198,
+        -0.14039184153079987,
+        -0.06497673690319061,
+        -2.430445671081543,
+        -0.04467287287116051,
+        2.2318766117095947,
+        0.7952640652656555,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.09574127197265625,
+            -0.24151790142059326,
+            0.8950050473213196,
+            -0.70710688829422,
+            1.950478036860659e-07,
+            4.3893962242691487e-07,
+            0.7071067690849304
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.007842063903808594,
+            -0.016405165195465088,
+            0.8950251936912537,
+            -0.7071036696434021,
+            3.8103222323115915e-05,
+            -0.00011045768769690767,
+            0.7071099281311035
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.3469170331954956,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.7855844497680664
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_41",
+      "robot_joint_position": [
+        0.014291588217020035,
+        -0.21512804925441742,
+        -0.05090826004743576,
+        -2.463951587677002,
+        0.03671747073531151,
+        2.2260618209838867,
+        0.8295499682426453,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11124324798583984,
+            -0.2534656524658203,
+            0.8950050473213196,
+            -0.7071075439453125,
+            -2.772988239030383e-07,
+            -1.6541820002657914e-07,
+            0.7071060538291931
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.022571563720703125,
+            0.016608238220214844,
+            0.8950245380401611,
+            -0.7071070671081543,
+            7.385106437141076e-05,
+            -5.421727109933272e-05,
+            0.707106351852417
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691691398620605,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.527318000793457
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_42",
+      "robot_joint_position": [
+        0.04420706257224083,
+        -0.11007816344499588,
+        -0.04579653963446617,
+        -2.4356181621551514,
+        -0.042807795107364655,
+        2.2221872806549072,
+        0.7586396932601929,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.10586738586425781,
+            -0.25197839736938477,
+            0.8950049877166748,
+            -0.7071087956428528,
+            6.637751681637383e-08,
+            3.1792546906217467e-07,
+            0.7071047425270081
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.02261638641357422,
+            0.017182350158691406,
+            0.8950245976448059,
+            -0.7071087956428528,
+            7.307040505111217e-05,
+            -5.454734491650015e-05,
+            0.7071047425270081
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.39387047290802
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_43",
+      "robot_joint_position": [
+        0.016142873093485832,
+        -0.17898663878440857,
+        -0.06520752608776093,
+        -2.4163565635681152,
+        0.002995484508574009,
+        2.275911808013916,
+        0.7867156863212585,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11118698120117188,
+            -0.24133062362670898,
+            0.8950050473213196,
+            -0.7071094512939453,
+            -1.4382483470853913e-07,
+            2.062254083057269e-07,
+            0.7071040272712708
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.0066280364990234375,
+            -0.015019416809082031,
+            0.8950251936912537,
+            -0.7071009874343872,
+            3.681418456835672e-05,
+            -0.00011060253018513322,
+            0.7071123719215393
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.7304836511611938
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_44",
+      "robot_joint_position": [
+        0.01792985014617443,
+        -0.1839049607515335,
+        -0.06671232730150223,
+        -2.456139326095581,
+        -0.038406021893024445,
+        2.2119390964508057,
+        0.8029682040214539,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11940193176269531,
+            -0.23033428192138672,
+            0.8950049877166748,
+            -0.7071089148521423,
+            -2.7151266124292306e-08,
+            4.924286827190372e-07,
+            0.7071045637130737
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.009877204895019531,
+            0.021203994750976562,
+            0.8950249552726746,
+            -0.7070997953414917,
+            6.241787923499942e-05,
+            -3.6706114769913256e-05,
+            0.7071136236190796
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.876122236251831
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_45",
+      "robot_joint_position": [
+        0.028504882007837296,
+        -0.14221999049186707,
+        -0.06873136758804321,
+        -2.4639530181884766,
+        -0.026978928595781326,
+        2.215578317642212,
+        0.7854859828948975,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.11597347259521484,
+            -0.24415302276611328,
+            0.8950049877166748,
+            -0.7071090936660767,
+            -1.416578498947274e-07,
+            6.799923539801966e-07,
+            0.7071044445037842
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.01894378662109375,
+            -0.0027074813842773438,
+            0.8950247764587402,
+            -0.7071039080619812,
+            6.418566044885665e-05,
+            -5.523391519091092e-05,
+            0.7071096301078796
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.671389102935791
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_46",
+      "robot_joint_position": [
+        0.05318811535835266,
+        -0.14813189208507538,
+        -0.038416843861341476,
+        -2.4523799419403076,
+        0.0067510600201785564,
+        2.230865001678467,
+        0.7724533677101135,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.0867147445678711,
+            -0.2250375747680664,
+            0.8950050473213196,
+            -0.707109272480011,
+            -7.264780066407184e-08,
+            1.415237846913442e-07,
+            0.7071042060852051
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.005168914794921875,
+            -0.0163726806640625,
+            0.8950244784355164,
+            -0.7071074843406677,
+            7.450194243574515e-05,
+            -5.383010284276679e-05,
+            0.7071059942245483
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.8704594373703003
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_47",
+      "robot_joint_position": [
+        0.08035750687122345,
+        -0.10842543840408325,
+        -0.06975657492876053,
+        -2.469550371170044,
+        0.031362134963274,
+        2.2291715145111084,
+        0.7980139255523682,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08268070220947266,
+            -0.24662399291992188,
+            0.8950050473213196,
+            -0.7071090936660767,
+            2.0880982276594295e-08,
+            4.830023954127682e-07,
+            0.7071043848991394
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.021765708923339844,
+            -0.0013885498046875,
+            0.8950251340866089,
+            -0.7071016430854797,
+            4.087318666279316e-05,
+            -9.423142182640731e-05,
+            0.7071118950843811
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.343462347984314
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_48",
+      "robot_joint_position": [
+        0.038867514580488205,
+        -0.14866887032985687,
+        -0.05284062772989273,
+        -2.442111015319824,
+        0.024549150839447975,
+        2.271550178527832,
+        0.7807511687278748,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.08470344543457031,
+            -0.27094173431396484,
+            0.8950050473213196,
+            -0.7071090340614319,
+            4.460666147565462e-08,
+            3.565061774679634e-07,
+            0.7071044445037842
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            -0.0034284591674804688,
+            -0.01953125,
+            0.8950244188308716,
+            -0.7071042060852051,
+            5.586788756772876e-05,
+            -5.608826904790476e-05,
+            0.707109272480011
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -2.0491487979888916
+          }
+        }
+      }
+    },
+    {
+      "id": "validation_state_49",
+      "robot_joint_position": [
+        -0.0020527231972664595,
+        -0.17326687276363373,
+        -0.06822539120912552,
+        -2.4607255458831787,
+        -0.01843964494764805,
+        2.2370588779449463,
+        0.8129650354385376,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "porcelain_mug_1": {
+          "root_pose": [
+            -0.10045146942138672,
+            -0.26075077056884766,
+            0.8950050473213196,
+            -0.7071087956428528,
+            -1.3008545352022338e-07,
+            5.629949555441272e-07,
+            0.7071046233177185
+          ]
+        },
+        "white_yellow_mug_1": {
+          "root_pose": [
+            0.012890815734863281,
+            -0.02417469024658203,
+            0.8950249552726746,
+            -0.7071054577827454,
+            4.4416883611120284e-05,
+            -8.173659443855286e-05,
+            0.7071080803871155
+          ]
+        },
+        "microwave_1": {
+          "root_pose": [
+            0.004593849182128906,
+            0.34691715240478516,
+            0.9200000166893005,
+            1.0,
+            7.509391997118087e-10,
+            -1.691133122427857e-09,
+            3.083817645688214e-10
+          ],
+          "joint_position": {
+            "microjoint": -1.8188061714172363
+          }
+        }
+      }
+    }
+  ]
+}

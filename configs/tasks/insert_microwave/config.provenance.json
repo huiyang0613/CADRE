@@ -1,0 +1,68 @@
+{
+  "schema": "cadre.config_provenance.v1",
+  "config_sha256": "3942ace180e5bdf1f4cd7c2b36d6b9b54aee4d27712008a0849ca9e765fd8fa8",
+  "method_profile": {
+    "path": "configs/method/cadre_v1.json",
+    "sha256": "a04ce7259dfef08999b2d6aea36fc6fc8c0bb624557c337c39b90ce6d0441502"
+  },
+  "taskpack": {
+    "path": "taskpacks/insert_microwave",
+    "task_settings_sha256": "8b1c119c56da54bb560906f9247f5338fbf392189d5afa231e05490267d65146"
+  },
+  "shared_initialization": {
+    "path": "initializations/insert_microwave/init_1",
+    "r0_sha256": "1c65e198d6be650ca7d49ba193bc627ac183b7e50d940b5fccfe1f9ed1e8986f",
+    "courses_sha256": "2d5fdda0af25c8fb62c0efb9903d6894da2d3d491eacf4853328f71fb2fc9f7f"
+  },
+  "initial_reward_identity_checks": [
+    {
+      "path": "configs/tasks/insert_microwave/initialization/initial_descriptors.json",
+      "sha256": "1c65e198d6be650ca7d49ba193bc627ac183b7e50d940b5fccfe1f9ed1e8986f"
+    }
+  ],
+  "initial_reward_canonical_sha256": "725bf84d09de65955da1718d94198dcf66f12c042e8ab3ac08b309fe42a56aa2",
+  "initialization": {
+    "policy": "fresh",
+    "update": 0,
+    "checkpoint": null,
+    "memory_imported": false
+  },
+  "initial_states": {
+    "official": {
+      "path": "taskpacks/insert_microwave/inputs/initial_states/official.json",
+      "sha256": "d971fbb268d4c1614b89217a201c8f6c0eb1133f92605b83f1a86cbf48cc2883",
+      "rows": 50
+    },
+    "validation": {
+      "path": "taskpacks/insert_microwave/inputs/initial_states/validation.json",
+      "sha256": "ddc29c21dc483c8211315a4dc0da0d8618fdf27cb05a83ce649a6b69ce543f86",
+      "rows": 50
+    },
+    "test": {
+      "path": "taskpacks/insert_microwave/inputs/initial_states/test.json",
+      "sha256": "0c73738bc21ff54ced54cb09d161cb50498b8902f8c1ebc65017c83e89700e9e",
+      "rows": 4096
+    },
+    "reset_bank": {
+      "path": "taskpacks/insert_microwave/inputs/initial_states/reset_bank.json",
+      "sha256": "110a13fc4ac4109d1c3affaa18aeddb15690cb041af04c53788889852a69b8b0",
+      "rows": 545
+    }
+  },
+  "observation_dimension": 60,
+  "placement": {
+    "main": "cuda:0",
+    "trials": [
+      "cuda:1",
+      "cuda:2"
+    ],
+    "envs_per_task": 2048,
+    "updates": 10200,
+    "seed": 42
+  },
+  "ablation": null,
+  "success_contract": {
+    "path": "taskpacks/insert_microwave/inputs/native_success.json",
+    "sha256": "61ad9a5550d785d01b0924e879b91defabbc6b6f5838f97894d2fcb40cf2b106"
+  }
+}

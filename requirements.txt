@@ -1,0 +1,12 @@
+# Install Isaac Sim 5.1.0, PyTorch 2.7.0 and Isaac Lab 2.3.0 first (README.md, Installation).
+rsl-rl-lib==3.0.1
+jsonschema>=4.20
+tiktoken>=0.7
+imageio>=2.34
+imageio-ffmpeg>=0.5
+pillow>=10
+numpy<2
+tensorboard>=2.15
+pytest>=8
+# Optional: telemetry.wandb.enabled in configs/method/cadre_v1.json
+# wandb>=0.19

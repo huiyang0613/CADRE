@@ -1,0 +1,260 @@
+{
+  "_comment": "CADRE method profile. Every method setting lives here; tools/prepare_config.py adds the task and the placement. Matched reward trials L3+L4, two seed retries, stall extension, post-promotion regression, failed-trial regeneration, parallel matched checkpoints; no target re-specification.",
+  "schema_version": "cadre.method.v1",
+  "seed": 42,
+  "rollout_steps": 24,
+  "eval_every": 100,
+  "policy": {
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "conditioning": "state_only",
+    "observation": {
+      "profile": "task_entity_sites_joints_v1"
+    }
+  },
+  "ppo": null,
+  "popart": {
+    "beta": 0.01,
+    "min_std": 0.01,
+    "enabled": false
+  },
+  "language": {
+    "model": "bert-base-cased",
+    "revision": "main",
+    "max_length": 64,
+    "pooling": "pooler_output"
+  },
+  "feedback": {
+    "enabled": true,
+    "every_updates": 1000,
+    "provider": "claude_cli",
+    "timeout_seconds": 900,
+    "min_evidence": 3,
+    "trial_updates": 1000,
+    "trigger": "curriculum_stall",
+    "every_episodes_per_task": 20,
+    "protocol": "cadre.feedback.program.v1",
+    "every_full_horizon_cycles": 20,
+    "model": "claude-opus-5-5",
+    "max_proposal_attempts": 3,
+    "every_full_episodes_per_task": 20,
+    "diagnosis_mode": "structured_v1",
+    "search": {
+      "candidate_count": 3,
+      "validation_mode": "direct_submit_v1"
+    },
+    "physical_probes": {
+      "enabled": false,
+      "max_requests_per_round": 2,
+      "max_steps": 30,
+      "position_tolerance_m": 0.002
+    },
+    "evidence_reading": {
+      "mode": "five_episode_direct_v1"
+    },
+    "revision_scope": "fixed_event_definitions_v2",
+    "stall_evaluations": 5,
+    "effort": "high"
+  },
+  "render": {
+    "enabled": false,
+    "width": 384,
+    "height": 384
+  },
+  "telemetry": {
+    "tensorboard": true,
+    "wandb": {
+      "enabled": false,
+      "project": "cadre"
+    },
+    "iteration_console": true,
+    "episode_window": 100
+  },
+  "stopping": {
+    "mode": "updates"
+  },
+  "training_episode_mode": "native_termination",
+  "constraint_program": {
+    "enabled": true,
+    "version": "cadre.constraint_program.v1",
+    "diagnostics_mode": "preserve_v1"
+  },
+  "distributed_timeout_minutes": 360,
+  "runtime_optimizations": {
+    "static_pose_cache": true,
+    "step_cache": true,
+    "reuse_rollout_observations": true,
+    "constant_policy_inputs": true
+  },
+  "training_backend": "rsl_rl",
+  "checkpoint_every": 100,
+  "rsl_rl": {
+    "version": "3.0.1",
+    "profile": "IsaacLab-v2.3.0-Franka-Lift",
+    "algorithm": {
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "clip_param": 0.2,
+      "entropy_coef": 0.006,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "learning_rate": 0.0001,
+      "schedule": "adaptive",
+      "gamma": 0.98,
+      "lam": 0.95,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false
+    },
+    "retained_components": [
+      "Single-task 58D decomposition-referenced entity/site/joint input plus robot proprioception; separate 256/256 tanh actor and critic; Gaussian std1.",
+      "PopArt disabled. Raw value targets and bootstraps; ordinary whole-rollout PPO advantage standardization.",
+      "GAE uses actual pre-reset terminal observations; true subgoal stops have no bootstrap; time limits do.",
+      "Fixed subtask/event identities; native success archive covers all worlds. Prefix objectives and reset difficulty are separately recorded."
+    ]
+  },
+  "temporal_evidence": {
+    "enabled": true,
+    "every_updates": 100,
+    "window_updates": 500,
+    "overview_frames": 12,
+    "window_steps": 11,
+    "tile_size": 256,
+    "recorded_episodes_per_task": 1,
+    "history_sources": [],
+    "max_additional_rounds": 2,
+    "max_additional_windows_per_round": 3
+  },
+  "success_archive": {
+    "enabled": true,
+    "selection": "bounded_v1",
+    "training_per_window": 10,
+    "video": "representative_async_v1",
+    "representatives_per_task": 3
+  },
+  "curriculum": {
+    "schema_version": "cadre.curriculum.v1",
+    "enabled": true,
+    "min_course_updates": 0,
+    "consecutive_evaluations": 1,
+    "min_evaluation_episodes": 10,
+    "promotion_rate": 0.8,
+    "retention_rate": 0.7,
+    "min_effect_delta": 0.1,
+    "success_hold_steps": 3,
+    "prefix_reward_mode": "potential_progress_v1",
+    "subgoal_bonus": 1.0,
+    "reset": {
+      "mode": "state_bank_near_to_far_v1",
+      "original_fraction": 0.3
+    },
+    "promotion_trigger": "evaluation",
+    "require_retention_for_promotion": false,
+    "course_adapter": "data_defined_courses_v1",
+    "prior_target_weight": 0.0,
+    "critic_warmup_updates": 30,
+    "rehearsal_fraction": 0.25,
+    "full_task_terminal_value": "absorbing_success_v1",
+    "stall_task_success": {
+      "policy_id": "stall_task_success_v1",
+      "min_native_success": 0.2,
+      "evaluations": 2
+    },
+    "final_course": {
+      "policy_id": "full_task_early_stop_v1",
+      "good_floor": 0.5,
+      "decline_delta": 0.15,
+      "decline_evaluations": 2,
+      "patience_evaluations": 5,
+      "min_improvement": 0.1,
+      "reset_plateau_evaluations": 3
+    }
+  },
+  "agent_runtime": {
+    "method_id": "curriculum_feedback_v1",
+    "rules_path": "AGENT_RULES.md",
+    "trace_renderer_path": "tools/render_trace.py",
+    "admission_profile": "agent_shaping_admission_v1",
+    "memory": {
+      "id": "agent_memory_v1",
+      "token_budget": 12000,
+      "maintenance_enabled": true,
+      "allowed_parent_registry_hashes": [],
+      "compatibility_reports": [],
+      "projection_version": "semantic_projection_v4",
+      "preferred_token_budget": 8000
+    },
+    "escalation": {
+      "enabled": true,
+      "policy_id": "structural_reward_escalation_v1",
+      "keep_threshold": 2,
+      "min_post_evaluations": 3
+    },
+    "multilevel": {
+      "enabled": true,
+      "policy_id": "multilevel_checkpoint_trials_v2",
+      "levels": [
+        3,
+        4
+      ],
+      "selection": "first_promotion_then_fixed_progress_v1",
+      "execution": "parallel_matched_checkpoint_v1",
+      "max_trial_updates": 1000,
+      "tie_tolerance": 0.05,
+      "parallel": {
+        "poll_seconds": 1,
+        "shutdown_grace_seconds": 30
+      },
+      "early_stop": "matched_first_promotion_v1"
+    },
+    "context_policy": {
+      "id": "agent_bounded_context_v1",
+      "text_token_budget": 120000,
+      "image_token_reserve": 24000,
+      "output_token_reserve": 8192
+    },
+    "course_entry_recovery": {
+      "policy_id": "course_entry_retry_v1",
+      "stall_evaluations": 5,
+      "max_retries_per_context": null,
+      "promotion_regression": {
+        "policy_id": "post_promotion_regression_v1",
+        "window_evaluations": 2,
+        "retained_fraction": 0.5
+      },
+      "stall_extension": {
+        "policy_id": "progress_extended_stall_v1",
+        "max_evaluations": 10,
+        "min_improvement": 0.1
+      }
+    },
+    "stall_response": {
+      "policy_id": "reseed_branches_then_reward_v1",
+      "seed_stride": 1000,
+      "branches": 2
+    },
+    "reward_budget": {
+      "policy_id": "reward_generation_budget_v1",
+      "max_rounds_per_course": null,
+      "max_rounds_per_run": null
+    },
+    "failed_trial_retry": {
+      "policy_id": "failed_trials_regenerate_v1",
+      "max_rounds": null
+    },
+    "run_root": "runs"
+  },
+  "initial_states": {
+    "evaluation_coverage": "ordered_v1",
+    "pools": {
+      "validation": {
+        "count": 50
+      },
+      "test": {
+        "count": 200
+      }
+    }
+  }
+}

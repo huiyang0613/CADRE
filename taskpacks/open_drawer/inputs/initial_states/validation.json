@@ -1,0 +1,5667 @@
+{
+  "schema": "cadre.isaac_settled_states.v1",
+  "task_id": "libero_goal/open_the_middle_drawer_of_the_cabinet",
+  "kind": "validation_pool",
+  "source": {
+    "file": "validation_initial_states.pt",
+    "sha256": "cd7d67808d6f4babebf45f17cbd9b23590b8ab16f664a969fff1359361f12335",
+    "note": "LIBERO MuJoCo source states; not shipped"
+  },
+  "native_model_xml_sha256": "ccf958ea89aa0e84e32cb90b99e31faf66f3cd5e33082f7d2a1d4444c4660257",
+  "native_nq": 41,
+  "native_nv": 37,
+  "robot_joint_names": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+  ],
+  "native_robot_joint_names": [
+    "robot0_joint1",
+    "robot0_joint2",
+    "robot0_joint3",
+    "robot0_joint4",
+    "robot0_joint5",
+    "robot0_joint6",
+    "robot0_joint7",
+    "gripper0_finger_joint1",
+    "gripper0_finger_joint2"
+  ],
+  "joint_sign": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    -1.0
+  ],
+  "assets": {
+    "akita_black_bowl_1": {
+      "kind": "rigid",
+      "joints": [],
+      "root_source": "free joint qpos"
+    },
+    "cream_cheese_1": {
+      "kind": "rigid",
+      "joints": [],
+      "root_source": "free joint qpos"
+    },
+    "wine_bottle_1": {
+      "kind": "rigid",
+      "joints": [],
+      "root_source": "free joint qpos"
+    },
+    "plate_1": {
+      "kind": "rigid",
+      "joints": [],
+      "root_source": "free joint qpos"
+    },
+    "wooden_cabinet_1": {
+      "kind": "articulation",
+      "joints": [
+        "bottom_level",
+        "middle_level",
+        "top_level"
+      ],
+      "root_source": "fixture body pose from the model XML"
+    },
+    "flat_stove_1": {
+      "kind": "articulation",
+      "joints": [
+        "button"
+      ],
+      "root_source": "fixture body pose from the model XML"
+    },
+    "wine_rack_1": {
+      "kind": "rigid",
+      "joints": [],
+      "root_source": "fixture body pose from the model XML"
+    }
+  },
+  "frame": "shared LIBERO/Isaac world frame; object roots and articulation joints copied without offset",
+  "pool_manifest": {
+    "sha256": "c9d7e2c98876a1ece31a30265ea4efc9d8180ee3136577c920de0b9e491cdb49",
+    "seed": 20261021,
+    "sampler": "LIBERO ControlEnv placement reset on the runtime XML",
+    "members": null
+  },
+  "decoded": {
+    "file": "validation.json",
+    "sha256": "f89b84083726ecda344585bc4016b0701ab0e0eeb4ad6df7878c3875eea785bf",
+    "note": "LIBERO states decoded for Isaac before settling; not shipped"
+  },
+  "settle": {
+    "tool": "settle_isaac_states.py (Isaac settling of decoded LIBERO states; not shipped)",
+    "zero_action_control_steps": 10,
+    "control_dt_s": 0.05,
+    "physics_dt_s": 0.016666666666666666,
+    "max_horizontal_displacement_m": 0.02,
+    "max_joint_change": 0.005,
+    "max_speed_m_s": 0.05,
+    "max_end_effector_drift_m": 0.01
+  },
+  "admitted": 50,
+  "rejected": 0,
+  "diagnostics": [
+    {
+      "id": "validation_state_0",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177021699026227,
+      "max_arm_drift_rad": 0.056496888399124146,
+      "end_effector_drift_m": 6.577069598279195e-06,
+      "tcp_minus_native_grip_m": 0.0068999831564724445,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_1",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021756708156317472,
+      "max_arm_drift_rad": 0.06202493980526924,
+      "end_effector_drift_m": 4.163801349932328e-06,
+      "tcp_minus_native_grip_m": 0.006899994798004627,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_2",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177477814257145,
+      "max_arm_drift_rad": 0.06294853240251541,
+      "end_effector_drift_m": 1.5109042578842491e-05,
+      "tcp_minus_native_grip_m": 0.006900018081068993,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_3",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.00217655161395669,
+      "max_arm_drift_rad": 0.06638695299625397,
+      "end_effector_drift_m": 1.1796299986599479e-05,
+      "tcp_minus_native_grip_m": 0.006899881176650524,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_4",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002180034527555108,
+      "max_arm_drift_rad": 0.07130377739667892,
+      "end_effector_drift_m": 5.331201464287005e-06,
+      "tcp_minus_native_grip_m": 0.006899981293827295,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_5",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002180017763748765,
+      "max_arm_drift_rad": 0.05566279590129852,
+      "end_effector_drift_m": 3.610467319958843e-05,
+      "tcp_minus_native_grip_m": 0.006900502368807793,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_6",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021756861824542284,
+      "max_arm_drift_rad": 0.06851261854171753,
+      "end_effector_drift_m": 3.390744677744806e-05,
+      "tcp_minus_native_grip_m": 0.006899757776409388,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_7",
+      "max_horizontal_displacement_m": 9.719067020341754e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002175129484385252,
+      "max_arm_drift_rad": 0.05164656415581703,
+      "end_effector_drift_m": 1.2894456631329376e-06,
+      "tcp_minus_native_grip_m": 0.006899793166667223,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_8",
+      "max_horizontal_displacement_m": 9.70220789895393e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177475718781352,
+      "max_arm_drift_rad": 0.06312905251979828,
+      "end_effector_drift_m": 3.7979760236339644e-05,
+      "tcp_minus_native_grip_m": 0.006900242995470762,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_9",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021775972563773394,
+      "max_arm_drift_rad": 0.05262503772974014,
+      "end_effector_drift_m": 1.4475464013230521e-05,
+      "tcp_minus_native_grip_m": 0.00690025370568037,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_10",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021800165995955467,
+      "max_arm_drift_rad": 0.05973507836461067,
+      "end_effector_drift_m": 6.468133960879641e-06,
+      "tcp_minus_native_grip_m": 0.006900211330503225,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_11",
+      "max_horizontal_displacement_m": 9.676974877947941e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021797826047986746,
+      "max_arm_drift_rad": 0.0520913228392601,
+      "end_effector_drift_m": 2.396076979493955e-06,
+      "tcp_minus_native_grip_m": 0.00690022436901927,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_12",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021781083196401596,
+      "max_arm_drift_rad": 0.0677495077252388,
+      "end_effector_drift_m": 1.9646400687634014e-05,
+      "tcp_minus_native_grip_m": 0.006899584550410509,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_13",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021756708156317472,
+      "max_arm_drift_rad": 0.0732395201921463,
+      "end_effector_drift_m": 2.384185791015625e-06,
+      "tcp_minus_native_grip_m": 0.006899944040924311,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_14",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177021699026227,
+      "max_arm_drift_rad": 0.05190392956137657,
+      "end_effector_drift_m": 5.0688486226135865e-06,
+      "tcp_minus_native_grip_m": 0.006899871397763491,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_15",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021756705828011036,
+      "max_arm_drift_rad": 0.058031342923641205,
+      "end_effector_drift_m": 1.3739613677898888e-05,
+      "tcp_minus_native_grip_m": 0.0069000134244561195,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_16",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021787118166685104,
+      "max_arm_drift_rad": 0.0769071951508522,
+      "end_effector_drift_m": 7.98257315182127e-06,
+      "tcp_minus_native_grip_m": 0.006900196895003319,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_17",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177892019972205,
+      "max_arm_drift_rad": 0.056223031133413315,
+      "end_effector_drift_m": 2.596464764792472e-05,
+      "tcp_minus_native_grip_m": 0.006900033447891474,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_18",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021766924764961004,
+      "max_arm_drift_rad": 0.06654874980449677,
+      "end_effector_drift_m": 6.778177521482576e-06,
+      "tcp_minus_native_grip_m": 0.006900348234921694,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_19",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021788098383694887,
+      "max_arm_drift_rad": 0.06704221665859222,
+      "end_effector_drift_m": 1.137434082920663e-05,
+      "tcp_minus_native_grip_m": 0.006900227628648281,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_20",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.00217126845382154,
+      "max_arm_drift_rad": 0.06210872903466225,
+      "end_effector_drift_m": 3.481237945379689e-05,
+      "tcp_minus_native_grip_m": 0.006900348234921694,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_21",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021779662929475307,
+      "max_arm_drift_rad": 0.06412317603826523,
+      "end_effector_drift_m": 2.365516047575511e-05,
+      "tcp_minus_native_grip_m": 0.006900300271809101,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_22",
+      "max_horizontal_displacement_m": 9.693789615994319e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021790016908198595,
+      "max_arm_drift_rad": 0.05374344810843468,
+      "end_effector_drift_m": 3.281461613369174e-05,
+      "tcp_minus_native_grip_m": 0.006899964530020952,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_23",
+      "max_horizontal_displacement_m": 9.70220789895393e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177431248128414,
+      "max_arm_drift_rad": 0.0679270476102829,
+      "end_effector_drift_m": 5.986632913845824e-06,
+      "tcp_minus_native_grip_m": 0.006900053936988115,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_24",
+      "max_horizontal_displacement_m": 9.685378608992323e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021776186767965555,
+      "max_arm_drift_rad": 0.0589730441570282,
+      "end_effector_drift_m": 2.548738120822236e-05,
+      "tcp_minus_native_grip_m": 0.006899760104715824,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_25",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021776226349174976,
+      "max_arm_drift_rad": 0.056621238589286804,
+      "end_effector_drift_m": 4.158679075771943e-06,
+      "tcp_minus_native_grip_m": 0.006899828556925058,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_26",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.00217812554910779,
+      "max_arm_drift_rad": 0.04885696619749069,
+      "end_effector_drift_m": 3.2786021620268e-05,
+      "tcp_minus_native_grip_m": 0.006900029256939888,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_27",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.00217487127520144,
+      "max_arm_drift_rad": 0.06631524860858917,
+      "end_effector_drift_m": 3.5541364923119545e-05,
+      "tcp_minus_native_grip_m": 0.006900481879711151,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_28",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002174652647227049,
+      "max_arm_drift_rad": 0.05940980464220047,
+      "end_effector_drift_m": 1.3887753993913066e-05,
+      "tcp_minus_native_grip_m": 0.0069002145901322365,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_29",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177022397518158,
+      "max_arm_drift_rad": 0.04973001405596733,
+      "end_effector_drift_m": 3.7812464142916724e-05,
+      "tcp_minus_native_grip_m": 0.006900263484567404,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_30",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021746510174125433,
+      "max_arm_drift_rad": 0.05519743263721466,
+      "end_effector_drift_m": 1.7308351743849926e-05,
+      "tcp_minus_native_grip_m": 0.006899931002408266,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_31",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177477115765214,
+      "max_arm_drift_rad": 0.07177560776472092,
+      "end_effector_drift_m": 2.2001784600433894e-05,
+      "tcp_minus_native_grip_m": 0.006900185253471136,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_32",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021756694186478853,
+      "max_arm_drift_rad": 0.058584146201610565,
+      "end_effector_drift_m": 6.9469460868276656e-06,
+      "tcp_minus_native_grip_m": 0.006900025065988302,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_33",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002176884561777115,
+      "max_arm_drift_rad": 0.049349673092365265,
+      "end_effector_drift_m": 3.960906724387314e-06,
+      "tcp_minus_native_grip_m": 0.006900143809616566,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_34",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021787129808217287,
+      "max_arm_drift_rad": 0.06129753962159157,
+      "end_effector_drift_m": 2.4897339244489558e-05,
+      "tcp_minus_native_grip_m": 0.006899943109601736,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_35",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021770393941551447,
+      "max_arm_drift_rad": 0.05943215265870094,
+      "end_effector_drift_m": 4.4770826207241043e-05,
+      "tcp_minus_native_grip_m": 0.006900121923536062,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_36",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002180403796955943,
+      "max_arm_drift_rad": 0.06291630864143372,
+      "end_effector_drift_m": 4.498472662817221e-06,
+      "tcp_minus_native_grip_m": 0.006899770814925432,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_37",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021716104820370674,
+      "max_arm_drift_rad": 0.06472006440162659,
+      "end_effector_drift_m": 3.613673834479414e-05,
+      "tcp_minus_native_grip_m": 0.006900289095938206,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_38",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021777087822556496,
+      "max_arm_drift_rad": 0.055908847600221634,
+      "end_effector_drift_m": 3.3063766750274226e-05,
+      "tcp_minus_native_grip_m": 0.006900138221681118,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_39",
+      "max_horizontal_displacement_m": 9.70220789895393e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002174294088035822,
+      "max_arm_drift_rad": 0.06548120081424713,
+      "end_effector_drift_m": 8.695130418345798e-06,
+      "tcp_minus_native_grip_m": 0.006900056730955839,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_40",
+      "max_horizontal_displacement_m": 9.70220789895393e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021774745546281338,
+      "max_arm_drift_rad": 0.0717158317565918,
+      "end_effector_drift_m": 1.9300496205687523e-05,
+      "tcp_minus_native_grip_m": 0.006900088861584663,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_41",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021759900264441967,
+      "max_arm_drift_rad": 0.061738431453704834,
+      "end_effector_drift_m": 1.5208414879452903e-05,
+      "tcp_minus_native_grip_m": 0.006899889558553696,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_42",
+      "max_horizontal_displacement_m": 9.744876297190785e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021781257819384336,
+      "max_arm_drift_rad": 0.05957590788602829,
+      "end_effector_drift_m": 1.3991738342156168e-05,
+      "tcp_minus_native_grip_m": 0.006900120992213488,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_43",
+      "max_horizontal_displacement_m": 9.676974877947941e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021716097835451365,
+      "max_arm_drift_rad": 0.07960905134677887,
+      "end_effector_drift_m": 5.643272743327543e-06,
+      "tcp_minus_native_grip_m": 0.0069000329822301865,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_44",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021759001538157463,
+      "max_arm_drift_rad": 0.0644967332482338,
+      "end_effector_drift_m": 1.7419655705452897e-05,
+      "tcp_minus_native_grip_m": 0.006900270935148001,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_45",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002176550915464759,
+      "max_arm_drift_rad": 0.043012481182813644,
+      "end_effector_drift_m": 2.244682764285244e-05,
+      "tcp_minus_native_grip_m": 0.006900389678776264,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_46",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002176551381126046,
+      "max_arm_drift_rad": 0.0666656494140625,
+      "end_effector_drift_m": 4.108710345462896e-05,
+      "tcp_minus_native_grip_m": 0.006899955216795206,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_47",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177144167944789,
+      "max_arm_drift_rad": 0.047705069184303284,
+      "end_effector_drift_m": 7.524363354605157e-06,
+      "tcp_minus_native_grip_m": 0.006900425534695387,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_48",
+      "max_horizontal_displacement_m": 9.778301318874583e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.002177144167944789,
+      "max_arm_drift_rad": 0.039950765669345856,
+      "end_effector_drift_m": 3.054736589547247e-05,
+      "tcp_minus_native_grip_m": 0.006900195963680744,
+      "rejected": []
+    },
+    {
+      "id": "validation_state_49",
+      "max_horizontal_displacement_m": 9.710634185466915e-05,
+      "max_joint_change": 2.1502865749270354e-16,
+      "max_speed_m_s": 0.0021746947895735502,
+      "max_arm_drift_rad": 0.053883377462625504,
+      "end_effector_drift_m": 2.427775507385377e-05,
+      "tcp_minus_native_grip_m": 0.006900237873196602,
+      "rejected": []
+    }
+  ],
+  "rows": [
+    {
+      "id": "validation_state_0",
+      "robot_joint_position": [
+        0.03745885193347931,
+        -0.15038557350635529,
+        -0.06553031504154205,
+        -2.4466793537139893,
+        -0.013826495967805386,
+        2.210679769515991,
+        0.756601870059967,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.07635879516601562,
+            0.0070095062255859375,
+            0.8950092196464539,
+            0.7071061730384827,
+            8.703596904524602e-06,
+            -0.00010974312317557633,
+            0.7071073055267334
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.03536510467529297,
+            0.12760257720947266,
+            0.904397189617157,
+            2.992675263158162e-07,
+            0.0027066536713391542,
+            -0.002693804679438472,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19625186920166016,
+            -0.053455352783203125,
+            0.8949998617172241,
+            9.057562238012906e-06,
+            -1.7971382476389408e-05,
+            1.0761832527350634e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.04001426696777344,
+            -0.01818084716796875,
+            0.8948740363121033,
+            0.7070594429969788,
+            -0.010068373754620552,
+            0.0052001019939780235,
+            0.7070632576942444
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -1.1241006632189965e-06,
+            -1.6583333035669057e-06,
+            -1.3871606974191764e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_1",
+      "robot_joint_position": [
+        0.10036809742450714,
+        -0.17432940006256104,
+        -0.09159273654222488,
+        -2.435201644897461,
+        -0.005318211391568184,
+        2.194934606552124,
+        0.7875837087631226,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09070682525634766,
+            0.0024328231811523438,
+            0.8950092196464539,
+            0.7071048617362976,
+            6.938577371329302e-06,
+            -0.00010903696238528937,
+            0.7071086168289185
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.0370330810546875,
+            0.11925697326660156,
+            0.904397189617157,
+            9.239521432391484e-07,
+            0.002706603379920125,
+            -0.0026915099006146193,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.198883056640625,
+            -0.04493236541748047,
+            0.8949998617172241,
+            9.099209819396492e-06,
+            -1.8002261640504003e-05,
+            1.065940159605816e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05861186981201172,
+            -0.026613235473632812,
+            0.894874095916748,
+            0.707061231136322,
+            -0.010067892260849476,
+            0.005200143437832594,
+            0.7070615291595459
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.26142120361328125,
+            -0.26505184173583984,
+            0.8950001001358032,
+            5.716463419958018e-06,
+            3.505295183003909e-07,
+            6.537155741170864e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_2",
+      "robot_joint_position": [
+        0.06512362509965897,
+        -0.1324363499879837,
+        -0.08663641661405563,
+        -2.4390673637390137,
+        -0.016809016466140747,
+        2.2041115760803223,
+        0.7732453942298889,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0859832763671875,
+            0.00046825408935546875,
+            0.8950092196464539,
+            0.7071120738983154,
+            7.900134733063169e-06,
+            -0.00010917990584857762,
+            0.7071015238761902
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.03147602081298828,
+            0.1311960220336914,
+            0.904397189617157,
+            -4.361784249340417e-07,
+            0.0027067342307418585,
+            -0.002691676840186119,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.21464920043945312,
+            -0.04409217834472656,
+            0.8949999213218689,
+            9.11277220438933e-06,
+            -1.789748785085976e-05,
+            1.0953651326417457e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.045693397521972656,
+            -0.019323348999023438,
+            0.8948740363121033,
+            0.7070606350898743,
+            -0.010068558156490326,
+            0.005200196523219347,
+            0.7070621252059937
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -1.1241006632189965e-06,
+            -1.6583333035669057e-06,
+            -1.3871606974191764e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_3",
+      "robot_joint_position": [
+        0.08055369555950165,
+        -0.1693941354751587,
+        -0.05178136005997658,
+        -2.4508934020996094,
+        -0.014724443666636944,
+        2.2141895294189453,
+        0.7907750606536865,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10019493103027344,
+            -0.009815216064453125,
+            0.8950092196464539,
+            0.7071036100387573,
+            4.233465006109327e-06,
+            -0.00011296606680843979,
+            0.7071099281311035
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.03437614440917969,
+            0.12346076965332031,
+            0.904397189617157,
+            9.241849738828023e-07,
+            0.0027065996546298265,
+            -0.002691505244001746,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1927642822265625,
+            -0.04573822021484375,
+            0.8949998617172241,
+            8.530171726306435e-06,
+            -1.8277496565133333e-05,
+            1.0788978215714451e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.04162788391113281,
+            -0.005835533142089844,
+            0.8948740363121033,
+            0.7070634961128235,
+            -0.010067696683108807,
+            0.005199804436415434,
+            0.7070593237876892
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -1.1241006632189965e-06,
+            -1.6583333035669057e-06,
+            -1.3871606974191764e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_4",
+      "robot_joint_position": [
+        0.07335800677537918,
+        -0.17220543324947357,
+        -0.02266746014356613,
+        -2.4742541313171387,
+        -0.011374104768037796,
+        2.2608072757720947,
+        0.7961182594299316,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09649658203125,
+            -0.0020275115966796875,
+            0.8950099349021912,
+            0.7071064114570618,
+            -4.045804962515831e-05,
+            -0.00010597035725368187,
+            0.7071070671081543
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.03143310546875,
+            0.11144399642944336,
+            0.904397189617157,
+            -1.6250116914307e-06,
+            0.0027064697351306677,
+            -0.002691797213628888,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.18951988220214844,
+            -0.03629302978515625,
+            0.8949998617172241,
+            9.802020031202119e-07,
+            -1.7951533664017916e-05,
+            1.0750617548183072e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.062279701232910156,
+            -0.02806854248046875,
+            0.8948741555213928,
+            0.7070614099502563,
+            -0.01007192861288786,
+            0.0052011930383741856,
+            0.707061231136322
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614297866821289,
+            -0.2650489807128906,
+            0.8950001001358032,
+            6.063379714760231e-06,
+            -5.905390025873203e-07,
+            2.9128594647431783e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_5",
+      "robot_joint_position": [
+        0.034630436450242996,
+        -0.17328520119190216,
+        -0.056451983749866486,
+        -2.4357473850250244,
+        0.01866602897644043,
+        2.196012496948242,
+        0.8522175550460815,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09166717529296875,
+            -0.0016326904296875,
+            0.8950093984603882,
+            0.7071067690849304,
+            -6.692093847959768e-06,
+            -0.00010812214895850047,
+            0.7071067690849304
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.03857994079589844,
+            0.13485336303710938,
+            0.904397189617157,
+            -9.212077145548392e-08,
+            0.0027064543683081865,
+            -0.00269179861061275,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1956615447998047,
+            -0.04848337173461914,
+            0.8949999213218689,
+            8.150358326020068e-07,
+            -1.798380799300503e-05,
+            1.0831163308466785e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.03746604919433594,
+            -0.03132963180541992,
+            0.894874095916748,
+            0.7070607542991638,
+            -0.010067730210721493,
+            0.0051998659037053585,
+            0.7070620656013489
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614259719848633,
+            -0.2650485038757324,
+            0.895000159740448,
+            6.857099378976272e-06,
+            -5.782250056540761e-08,
+            -7.712306171470118e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_6",
+      "robot_joint_position": [
+        0.07487912476062775,
+        -0.14121857285499573,
+        -0.07512958347797394,
+        -2.442286252975464,
+        0.015105897560715675,
+        2.223796844482422,
+        0.786679744720459,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0764913558959961,
+            -0.012545347213745117,
+            0.8950093388557434,
+            0.7071055173873901,
+            3.976897914981237e-06,
+            -0.00010805437341332436,
+            0.7071080207824707
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.04622077941894531,
+            0.13683581352233887,
+            0.904397189617157,
+            -2.014071696976316e-06,
+            0.0027063966263085604,
+            -0.002691698493435979,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19962501525878906,
+            -0.03532552719116211,
+            0.8949999809265137,
+            1.5932140513541526e-06,
+            -1.793703813746106e-05,
+            1.1005302440025844e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05931282043457031,
+            -0.009986400604248047,
+            0.8948740363121033,
+            0.7070605754852295,
+            -0.010068146511912346,
+            0.0051999781280756,
+            0.7070621252059937
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.26141929626464844,
+            -0.26505398750305176,
+            0.8950001001358032,
+            -1.2263417374924757e-05,
+            -1.3053620477876393e-06,
+            8.358280467746226e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_7",
+      "robot_joint_position": [
+        0.04173409938812256,
+        -0.15929573774337769,
+        -0.08174361288547516,
+        -2.474216938018799,
+        -0.007406335789710283,
+        2.2314507961273193,
+        0.7402902841567993,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.07577896118164062,
+            -0.0026346445083618164,
+            0.895009458065033,
+            0.707099974155426,
+            1.9534219973138534e-05,
+            -0.00011246946087339893,
+            0.70711350440979
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.056430816650390625,
+            0.12135058641433716,
+            0.904397189617157,
+            2.1183072931307834e-06,
+            0.0027066776528954506,
+            -0.002693302696570754,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20161724090576172,
+            -0.03617215156555176,
+            0.8949999809265137,
+            6.377372301358264e-07,
+            -1.8072023522108793e-05,
+            1.0754396498668939e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.055344581604003906,
+            -0.012734651565551758,
+            0.894874095916748,
+            0.7070609331130981,
+            -0.010067908093333244,
+            0.005200009793043137,
+            0.7070618867874146
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530995845794678,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050703525543213,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.2650517225265503,
+            0.8950001001358032,
+            -1.0188596206717193e-06,
+            1.161212935585354e-06,
+            2.868551405299513e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_8",
+      "robot_joint_position": [
+        0.07637982070446014,
+        -0.12951412796974182,
+        -0.09256086498498917,
+        -2.4521889686584473,
+        -0.03658579662442207,
+        2.2370922565460205,
+        0.7676486968994141,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0977630615234375,
+            0.008352398872375488,
+            0.8950092196464539,
+            0.7071062922477722,
+            8.898166015569586e-06,
+            -0.00010940892389044166,
+            0.7071072459220886
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.05927276611328125,
+            0.1295325756072998,
+            0.904397189617157,
+            1.7009080011121114e-06,
+            0.002706497209146619,
+            -0.0026911587920039892,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19353199005126953,
+            -0.035157978534698486,
+            0.8949999213218689,
+            2.014637402680819e-06,
+            -1.8068616554955952e-05,
+            1.0866597222047858e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.050360679626464844,
+            -0.013132870197296143,
+            0.894874095916748,
+            0.7070599794387817,
+            -0.010067963972687721,
+            0.0052000489085912704,
+            0.7070626616477966
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530995845794678,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.0329622054657792e-22,
+            "top_level": 0.0
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050703525543213,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.265053391456604,
+            0.8950001001358032,
+            9.11070344500331e-07,
+            -6.110280992288608e-07,
+            6.936983965033505e-08,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_9",
+      "robot_joint_position": [
+        0.056805044412612915,
+        -0.16736294329166412,
+        -0.07722867280244827,
+        -2.416292667388916,
+        -0.05283964052796364,
+        2.2461466789245605,
+        0.8210347890853882,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10379314422607422,
+            0.012862205505371094,
+            0.8950093388557434,
+            0.7071071267127991,
+            -2.627178446346079e-06,
+            -0.00010875408770516515,
+            0.707106351852417
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.038420677185058594,
+            0.14809560775756836,
+            0.904397189617157,
+            -2.0104123450437328e-06,
+            0.0027053155936300755,
+            -0.0026885918341577053,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20029449462890625,
+            -0.03770303726196289,
+            0.8949999213218689,
+            1.3841049621987622e-06,
+            -1.8046324839815497e-05,
+            1.0984424079651944e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.035231590270996094,
+            -0.0050313472747802734,
+            0.894874095916748,
+            0.707057535648346,
+            -0.010068165138363838,
+            0.005199986509978771,
+            0.707065224647522
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614250183105469,
+            -0.2650492191314697,
+            0.8950001001358032,
+            5.221929768595146e-06,
+            1.1184379218320828e-06,
+            -5.586149498526538e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_10",
+      "robot_joint_position": [
+        0.08174850046634674,
+        -0.2004939615726471,
+        -0.05681714043021202,
+        -2.448298931121826,
+        -0.0053640371188521385,
+        2.228837490081787,
+        0.7799748182296753,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09795856475830078,
+            -0.01423025131225586,
+            0.8950093984603882,
+            0.70711350440979,
+            1.1167778666276718e-06,
+            -0.00010732432565419003,
+            0.7071000933647156
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.0643463134765625,
+            0.1145477294921875,
+            0.904397189617157,
+            3.460512587594167e-08,
+            0.002705430146306753,
+            -0.002688778331503272,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1941699981689453,
+            -0.05306720733642578,
+            0.8949998617172241,
+            1.2809318832296412e-06,
+            -1.7977028619498014e-05,
+            1.0637008927005809e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.053882598876953125,
+            -0.012012004852294922,
+            0.8948740363121033,
+            0.7070620059967041,
+            -0.010068535804748535,
+            0.005200254265218973,
+            0.707060694694519
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.26141929626464844,
+            -0.2650604248046875,
+            0.8950001001358032,
+            -1.176003752334509e-05,
+            5.936047386967402e-07,
+            1.7688644504687545e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_11",
+      "robot_joint_position": [
+        0.03423275798559189,
+        -0.16170074045658112,
+        -0.07018014043569565,
+        -2.4586257934570312,
+        -0.01165404636412859,
+        2.2470815181732178,
+        0.7941495180130005,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0978851318359375,
+            -0.0011401176452636719,
+            0.895009458065033,
+            0.7071101665496826,
+            1.260646854461811e-06,
+            -0.00011381413787603378,
+            0.7071033120155334
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.033542633056640625,
+            0.13803339004516602,
+            0.904397189617157,
+            2.1735543214163044e-06,
+            0.002706647152081132,
+            -0.002693848218768835,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19213199615478516,
+            -0.05820941925048828,
+            0.8949999213218689,
+            1.1004590305674355e-06,
+            -1.789454836398363e-05,
+            1.0905191629717592e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.06172466278076172,
+            -0.028415679931640625,
+            0.894874095916748,
+            0.7070605158805847,
+            -0.010067767463624477,
+            0.005200114566832781,
+            0.7070622444152832
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.26141929626464844,
+            -0.2650609016418457,
+            0.8950001001358032,
+            -1.4464132618741132e-05,
+            -1.7170066257676808e-06,
+            3.2678666883612095e-08,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_12",
+      "robot_joint_position": [
+        0.08264680951833725,
+        -0.1549524962902069,
+        -0.048715174198150635,
+        -2.440195322036743,
+        -0.049443092197179794,
+        2.231635570526123,
+        0.8002235293388367,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08341789245605469,
+            -0.007832527160644531,
+            0.8950093984603882,
+            0.7071038484573364,
+            7.943244781927206e-07,
+            -0.00010676320380298421,
+            0.707109808921814
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.04206562042236328,
+            0.11036300659179688,
+            0.9043971300125122,
+            -5.496330004461925e-07,
+            0.0027064920868724585,
+            -0.0026917760260403156,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19103336334228516,
+            -0.048224449157714844,
+            0.8949999213218689,
+            1.259574401046848e-05,
+            -1.7854792531579733e-05,
+            1.0959232895402238e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.041846275329589844,
+            -0.005314826965332031,
+            0.894874095916748,
+            0.7070583701133728,
+            -0.010067924857139587,
+            0.005199962295591831,
+            0.7070643305778503
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -4.135533799853874e-06,
+            5.438118932943325e-07,
+            -3.0844066145618854e-07,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_13",
+      "robot_joint_position": [
+        0.09547770023345947,
+        -0.15383335947990417,
+        -0.05705341324210167,
+        -2.4429402351379395,
+        -0.00873818900436163,
+        2.2388787269592285,
+        0.7848192453384399,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10088920593261719,
+            -0.006443023681640625,
+            0.895009458065033,
+            0.7071071267127991,
+            -7.892954272392672e-06,
+            -0.00010865453077713028,
+            0.7071064114570618
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.052659034729003906,
+            0.14234161376953125,
+            0.904397189617157,
+            3.5148764254699927e-07,
+            0.0027064718306064606,
+            -0.00269369687885046,
+            0.9999926686286926
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20511722564697266,
+            -0.05228137969970703,
+            0.8949998617172241,
+            9.098569535126444e-06,
+            -1.800112659111619e-05,
+            1.0657538041414227e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.0642538070678711,
+            -0.034247398376464844,
+            0.8948741555213928,
+            0.7070596218109131,
+            -0.010071802884340286,
+            0.005201111081987619,
+            0.7070631384849548
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614307403564453,
+            -0.2650461196899414,
+            0.8949999809265137,
+            5.895275990042137e-06,
+            -1.5600458027620334e-06,
+            -3.396795591470436e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_14",
+      "robot_joint_position": [
+        0.012250703759491444,
+        -0.1782810091972351,
+        -0.03595429286360741,
+        -2.4509949684143066,
+        -0.0022184147965162992,
+        2.244602918624878,
+        0.7830804586410522,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08067607879638672,
+            -0.006855010986328125,
+            0.8950091004371643,
+            0.7071049213409424,
+            6.166123057482764e-06,
+            -0.00011100673873443156,
+            0.7071084976196289
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.06024169921875,
+            0.1242513656616211,
+            0.904397189617157,
+            9.8866379971696e-08,
+            0.0027065665926784277,
+            -0.002691765548661351,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.2060718536376953,
+            -0.03942394256591797,
+            0.8949998617172241,
+            9.058260729943868e-06,
+            -1.7970160115510225e-05,
+            1.0759037650132086e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05657768249511719,
+            -0.02267742156982422,
+            0.894874095916748,
+            0.7070599794387817,
+            -0.010070623829960823,
+            0.005200899671763182,
+            0.7070626616477966
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.26505374908447266,
+            0.895000159740448,
+            5.712272468372248e-06,
+            -1.7170066257676808e-06,
+            -2.584330331956153e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_15",
+      "robot_joint_position": [
+        0.05655381828546524,
+        -0.1665799617767334,
+        -0.06463479995727539,
+        -2.4503164291381836,
+        -0.01610315963625908,
+        2.245781421661377,
+        0.7916327118873596,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09541702270507812,
+            -0.008357048034667969,
+            0.8950091600418091,
+            0.7071060538291931,
+            1.1430741324147675e-05,
+            -0.00010954116442007944,
+            0.7071076035499573
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.03125572204589844,
+            0.1188955307006836,
+            0.904397189617157,
+            -3.776432777158334e-06,
+            0.0027053621597588062,
+            -0.002688067965209484,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20449161529541016,
+            -0.049187660217285156,
+            0.8949998617172241,
+            9.098656846617814e-06,
+            -1.800165046006441e-05,
+            1.0659400686563458e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05644416809082031,
+            -0.025829315185546875,
+            0.8948741555213928,
+            0.7070585489273071,
+            -0.01007181778550148,
+            0.005201052874326706,
+            0.707064151763916
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505470275878906,
+            0.8950000405311584,
+            -2.3557731765322387e-06,
+            -1.1344972108418006e-06,
+            9.064503103672905e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_16",
+      "robot_joint_position": [
+        0.1162458062171936,
+        -0.15129603445529938,
+        -0.061815954744815826,
+        -2.467951774597168,
+        -0.0005873897462151945,
+        2.2149109840393066,
+        0.7883313298225403,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.07761192321777344,
+            0.0035715103149414062,
+            0.8950092196464539,
+            0.7071045637130737,
+            8.476731636619661e-06,
+            -0.00010966839909087867,
+            0.7071090340614319
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.039104461669921875,
+            0.14722728729248047,
+            0.904397189617157,
+            -4.361784249340417e-07,
+            0.0027067342307418585,
+            -0.002691676840186119,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.2005758285522461,
+            -0.04511451721191406,
+            0.8949998617172241,
+            8.76000467542326e-06,
+            -1.771448296494782e-05,
+            1.077475280908402e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.050164222717285156,
+            -0.005988121032714844,
+            0.894874095916748,
+            0.707059919834137,
+            -0.01006790529936552,
+            0.005199936684221029,
+            0.7070627808570862
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.26142406463623047,
+            -0.26505565643310547,
+            0.8950002193450928,
+            3.54837908389527e-07,
+            1.0811850188474637e-06,
+            2.340897964359101e-07,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_17",
+      "robot_joint_position": [
+        0.0641537755727768,
+        -0.18393778800964355,
+        -0.059397101402282715,
+        -2.435851573944092,
+        -0.027354607358574867,
+        2.208704948425293,
+        0.7973649501800537,
+        0.0399988628923893,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09568023681640625,
+            -0.004357337951660156,
+            0.8950092196464539,
+            0.7071130275726318,
+            7.795521923981141e-06,
+            -0.00010946571273962036,
+            0.707100510597229
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.031517982482910156,
+            0.13109779357910156,
+            0.904397189617157,
+            1.9060165357132064e-07,
+            0.0027064939495176077,
+            -0.002691496629267931,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20947933197021484,
+            -0.035735130310058594,
+            0.8949999213218689,
+            9.022635822475422e-06,
+            -1.7926531654666178e-05,
+            1.078460172720952e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05003833770751953,
+            -0.020369529724121094,
+            0.894874095916748,
+            0.7070552706718445,
+            -0.010067960247397423,
+            0.005199715960770845,
+            0.7070675492286682
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.26142406463623047,
+            -0.26505279541015625,
+            0.8950001001358032,
+            1.8177128140450804e-06,
+            -7.98223936726572e-07,
+            1.4847154261588003e-07,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_18",
+      "robot_joint_position": [
+        0.08519502729177475,
+        -0.14353597164154053,
+        -0.09361264109611511,
+        -2.429673433303833,
+        -0.0002348580164834857,
+        2.24359130859375,
+        0.7989110946655273,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09032630920410156,
+            -0.0030641555786132812,
+            0.8950092792510986,
+            0.7071057558059692,
+            6.269738150876947e-06,
+            -0.00010895724699366838,
+            0.7071077227592468
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.030961990356445312,
+            0.1250152587890625,
+            0.904397189617157,
+            -5.740141659771325e-07,
+            0.0027055370155721903,
+            -0.0026884672697633505,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.21471595764160156,
+            -0.04082775115966797,
+            0.8949998617172241,
+            8.393645657633897e-06,
+            -1.8075283151119947e-05,
+            1.0773984286061022e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.04175567626953125,
+            -0.033102989196777344,
+            0.8948740363121033,
+            0.7070634365081787,
+            -0.010067966766655445,
+            0.005199951585382223,
+            0.7070592641830444
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.26505088806152344,
+            0.8950000405311584,
+            4.128791260882281e-06,
+            5.954673838459712e-07,
+            8.998655687264545e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_19",
+      "robot_joint_position": [
+        0.07377330213785172,
+        -0.16531729698181152,
+        -0.055489394813776016,
+        -2.461697578430176,
+        0.0010546976700425148,
+        2.292489528656006,
+        0.7648641467094421,
+        0.0399988628923893,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08915901184082031,
+            -0.013746261596679688,
+            0.8950092196464539,
+            0.7071065902709961,
+            6.798811227781698e-06,
+            -0.00010896874300669879,
+            0.7071070671081543
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.05884361267089844,
+            0.14863300323486328,
+            0.904397189617157,
+            1.1041630614272435e-06,
+            0.0027063339948654175,
+            -0.0026938850060105324,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1931133270263672,
+            -0.06397819519042969,
+            0.8949998617172241,
+            8.435700692643877e-06,
+            -1.7677462892606854e-05,
+            1.069557220034767e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.03883934020996094,
+            -0.03434467315673828,
+            0.894874095916748,
+            0.7070630788803101,
+            -0.01006796769797802,
+            0.005200081039220095,
+            0.7070596218109131
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950001001358032,
+            3.948847790979926e-07,
+            1.0867729542951565e-06,
+            -8.630684078525519e-08,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_20",
+      "robot_joint_position": [
+        0.0672149732708931,
+        -0.19880160689353943,
+        -0.044587478041648865,
+        -2.4580626487731934,
+        0.021339213475584984,
+        2.2413294315338135,
+        0.7910276055335999,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08902359008789062,
+            -0.0027475357055664062,
+            0.8950093388557434,
+            0.7071064114570618,
+            -2.7950543426413788e-06,
+            -0.00010805638885358348,
+            0.7071072459220886
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.061405181884765625,
+            0.1154937744140625,
+            0.904397189617157,
+            -1.6250116914307e-06,
+            0.0027064697351306677,
+            -0.002691797213628888,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.21413707733154297,
+            -0.055787086486816406,
+            0.8949998617172241,
+            1.0435610420245212e-06,
+            -1.862386125139892e-05,
+            1.0465939340065233e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.06016063690185547,
+            -0.03252077102661133,
+            0.8948740363121033,
+            0.7070618271827698,
+            -0.01006803847849369,
+            0.0051998598501086235,
+            0.7070609927177429
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614269256591797,
+            -0.26505136489868164,
+            0.8950000405311584,
+            -1.6905776192288613e-06,
+            -1.2597272416314809e-06,
+            -3.8804071778031357e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_21",
+      "robot_joint_position": [
+        0.05541333556175232,
+        -0.1431802213191986,
+        -0.05498587712645531,
+        -2.43689227104187,
+        -0.02583977021276951,
+        2.239011287689209,
+        0.8039538264274597,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0855560302734375,
+            0.0014739036560058594,
+            0.8950101733207703,
+            0.7071086168289185,
+            -5.3603111155098304e-05,
+            -0.0001028890983434394,
+            0.7071048617362976
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.05549335479736328,
+            0.1429762840270996,
+            0.904397189617157,
+            -6.194161414896371e-07,
+            0.0027059002313762903,
+            -0.002689118031412363,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20124244689941406,
+            -0.0471949577331543,
+            0.8949999809265137,
+            6.891054908919614e-07,
+            -1.7964455764740705e-05,
+            1.0568082871031947e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05354881286621094,
+            -0.023092269897460938,
+            0.8948741555213928,
+            0.7070598602294922,
+            -0.010071863420307636,
+            0.005201136693358421,
+            0.707062840461731
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614269256591797,
+            -0.2650594711303711,
+            0.8950001001358032,
+            4.7227408686012495e-06,
+            4.255339263181668e-07,
+            7.923984526314598e-07,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_22",
+      "robot_joint_position": [
+        0.0845203772187233,
+        -0.20019987225532532,
+        -0.07842559367418289,
+        -2.488487482070923,
+        0.009167918004095554,
+        2.2352936267852783,
+        0.7790918350219727,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10172271728515625,
+            -0.0016973018646240234,
+            0.8950092196464539,
+            0.7071073651313782,
+            9.178423169942107e-06,
+            -0.00010925433889497072,
+            0.7071061730384827
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.045562744140625,
+            0.11609482765197754,
+            0.904397189617157,
+            2.23828124035208e-06,
+            0.002706287894397974,
+            -0.0026916784700006247,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19089412689208984,
+            -0.03734159469604492,
+            0.8949998617172241,
+            1.9231952137488406e-06,
+            -1.813058042898774e-05,
+            1.0713449228205718e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.03944969177246094,
+            -0.01573920249938965,
+            0.8948740363121033,
+            0.7070614695549011,
+            -0.010068577714264393,
+            0.005199914798140526,
+            0.7070611715316772
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.26505136489868164,
+            0.8950000405311584,
+            -1.7734653283696389e-06,
+            1.3572891930380138e-06,
+            6.0022472325727e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_23",
+      "robot_joint_position": [
+        0.07531701773405075,
+        -0.14583545923233032,
+        -0.06278610229492188,
+        -2.435237407684326,
+        -0.012040052562952042,
+        2.216423511505127,
+        0.7767868041992188,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08278656005859375,
+            -0.010862469673156738,
+            0.8950095176696777,
+            0.7071127891540527,
+            1.0757955806184327e-06,
+            -0.000107894855318591,
+            0.7071007490158081
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.04106426239013672,
+            0.14282310009002686,
+            0.904397189617157,
+            1.6155252069438575e-06,
+            0.002706603379920125,
+            -0.0026916975621134043,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.18646240234375,
+            -0.06418883800506592,
+            0.8949999213218689,
+            8.552282224627561e-07,
+            -1.8231190551887266e-05,
+            1.0835001376108266e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.050690650939941406,
+            -0.027670979499816895,
+            0.8948741555213928,
+            0.7070607542991638,
+            -0.010071740485727787,
+            0.005201057996600866,
+            0.7070618867874146
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530995845794678,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050703525543213,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.265051007270813,
+            0.895000159740448,
+            -3.376969971213839e-06,
+            1.5379657725134166e-06,
+            1.3357457362417335e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_24",
+      "robot_joint_position": [
+        0.06495172530412674,
+        -0.172885462641716,
+        -0.05685311555862427,
+        -2.4579854011535645,
+        -0.0233748946338892,
+        2.2000303268432617,
+        0.8020925521850586,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0842885971069336,
+            -0.0028388500213623047,
+            0.8950095772743225,
+            0.7071061134338379,
+            -1.3588464753411245e-05,
+            -0.00010770771041279659,
+            0.7071075439453125
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.04873466491699219,
+            0.14796555042266846,
+            0.904397189617157,
+            1.6027195215428947e-06,
+            0.0027059605345129967,
+            -0.0026892058085650206,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1923236846923828,
+            -0.05741262435913086,
+            0.8949999213218689,
+            1.1118657994302339e-06,
+            -1.809160858101677e-05,
+            1.078650984709384e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.03740406036376953,
+            -0.013990998268127441,
+            0.894874095916748,
+            0.7070616483688354,
+            -0.010068110190331936,
+            0.005199974402785301,
+            0.7070611119270325
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530995845794678,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.0329622054657792e-22,
+            "top_level": 0.0
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050703525543213,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505178213119507,
+            0.8950000405311584,
+            -2.910326486471604e-07,
+            -9.95231630440685e-07,
+            -1.24343458196563e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_25",
+      "robot_joint_position": [
+        0.026872729882597923,
+        -0.15608462691307068,
+        -0.04820619150996208,
+        -2.4614598751068115,
+        -0.0025674672797322273,
+        2.210545539855957,
+        0.8346261382102966,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08773231506347656,
+            0.01311945915222168,
+            0.8950093984603882,
+            0.7071089744567871,
+            1.8874968645832269e-06,
+            -0.00011182037269463763,
+            0.7071045637130737
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.044544219970703125,
+            0.1106107234954834,
+            0.904397189617157,
+            1.6457271385661443e-06,
+            0.0027061656583100557,
+            -0.002693806542083621,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20000743865966797,
+            -0.039418935775756836,
+            0.8949999213218689,
+            2.0032307475048583e-06,
+            -1.808034721761942e-05,
+            1.0858712812478188e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05830860137939453,
+            -0.015851497650146484,
+            0.8948741555213928,
+            0.7070589661598206,
+            -0.010071919299662113,
+            0.00520147942006588,
+            0.7070637941360474
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.26505136489868164,
+            0.8950000405311584,
+            -1.7734653283696389e-06,
+            1.3572891930380138e-06,
+            6.0022472325727e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_26",
+      "robot_joint_position": [
+        0.016971996054053307,
+        -0.17900367081165314,
+        -0.06316465884447098,
+        -2.418945550918579,
+        0.01676158234477043,
+        2.220613956451416,
+        0.7534909248352051,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0895700454711914,
+            -0.0031890869140625,
+            0.8950091600418091,
+            0.7071102261543274,
+            1.8685694158193655e-05,
+            -0.00011341716162860394,
+            0.7071031928062439
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.038916587829589844,
+            0.14334583282470703,
+            0.9043971300125122,
+            -1.7742561340128304e-06,
+            0.0027063300367444754,
+            -0.002691744826734066,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19538116455078125,
+            -0.06223869323730469,
+            0.8949999809265137,
+            1.165098638011841e-06,
+            -1.785063068382442e-05,
+            1.0840910363185685e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.044391632080078125,
+            -0.005031108856201172,
+            0.8948741555213928,
+            0.707060694694519,
+            -0.010071956552565098,
+            0.005201247520744801,
+            0.7070620059967041
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.26505517959594727,
+            0.8950000405311584,
+            -5.233976594354317e-07,
+            3.561174537480838e-07,
+            2.65270273303031e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_27",
+      "robot_joint_position": [
+        0.041105110198259354,
+        -0.14741265773773193,
+        -0.038641106337308884,
+        -2.4464216232299805,
+        0.014907320961356163,
+        2.2340567111968994,
+        0.8137298226356506,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0998830795288086,
+            0.01276540756225586,
+            0.8950093984603882,
+            0.7071054577827454,
+            -5.2927898650523275e-06,
+            -0.00010792636021506041,
+            0.7071081399917603
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.04198646545410156,
+            0.13468170166015625,
+            0.904397189617157,
+            -2.2555830128112575e-06,
+            0.0027062329463660717,
+            -0.002693789778277278,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19151878356933594,
+            -0.06281805038452148,
+            0.8949998617172241,
+            1.4448446563619655e-06,
+            -1.858815085142851e-05,
+            1.0607484909996856e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.04603004455566406,
+            -0.02676534652709961,
+            0.8948740363121033,
+            0.7070595622062683,
+            -0.01006861962378025,
+            0.005200203042477369,
+            0.7070631384849548
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614173889160156,
+            -0.2650566101074219,
+            0.8950000405311584,
+            -1.6839236195664853e-05,
+            9.2745091251345e-07,
+            -1.2825601913846185e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_28",
+      "robot_joint_position": [
+        0.03434089571237564,
+        -0.1520138531923294,
+        -0.042236510664224625,
+        -2.4562673568725586,
+        -0.016411101445555687,
+        2.201288938522339,
+        0.7995132207870483,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08296680450439453,
+            0.014299392700195312,
+            0.8950095772743225,
+            0.7071014046669006,
+            -1.4520126569550484e-05,
+            -0.00010544640099396929,
+            0.707112193107605
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.054004669189453125,
+            0.12123489379882812,
+            0.9043971300125122,
+            -5.496330004461925e-07,
+            0.0027064920868724585,
+            -0.0026917760260403156,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.199737548828125,
+            -0.04339408874511719,
+            0.8949999809265137,
+            1.2704825167020317e-05,
+            -1.783823245204985e-05,
+            1.068821075023152e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.053000450134277344,
+            -0.012235641479492188,
+            0.8948741555213928,
+            0.7070586681365967,
+            -0.010071789845824242,
+            0.005201059393584728,
+            0.7070640921592712
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505279541015625,
+            0.8950001001358032,
+            -5.026808139518835e-06,
+            4.0640887277731963e-07,
+            1.1534831401149859e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_29",
+      "robot_joint_position": [
+        0.059115324169397354,
+        -0.19195938110351562,
+        -0.06447139382362366,
+        -2.4693217277526855,
+        -0.032053012400865555,
+        2.2115771770477295,
+        0.7971944808959961,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.07863807678222656,
+            0.011284828186035156,
+            0.8950091600418091,
+            0.7071090936660767,
+            1.07800769910682e-05,
+            -0.00010954573372146115,
+            0.7071044445037842
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.043562889099121094,
+            0.14622783660888672,
+            0.904397189617157,
+            6.382689434758504e-07,
+            0.002706485101953149,
+            -0.002691746223717928,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19014835357666016,
+            -0.055708885192871094,
+            0.8949998617172241,
+            9.056951057573315e-06,
+            -1.7972372006624937e-05,
+            1.0762764759419952e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.049429893493652344,
+            -0.014580726623535156,
+            0.894874095916748,
+            0.7070593237876892,
+            -0.010068058036267757,
+            0.005199839826673269,
+            0.7070634961128235
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -1.1241006632189965e-06,
+            -1.6583333035669057e-06,
+            -1.3871606974191764e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_30",
+      "robot_joint_position": [
+        0.06367406249046326,
+        -0.17553570866584778,
+        -0.078883595764637,
+        -2.4291303157806396,
+        -0.018166638910770416,
+        2.2590951919555664,
+        0.7716127634048462,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10066509246826172,
+            -0.0016603469848632812,
+            0.8950095772743225,
+            0.7071040868759155,
+            -9.128760211751796e-06,
+            -0.00010530324652791023,
+            0.7071095108985901
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.06503772735595703,
+            0.12102317810058594,
+            0.904397189617157,
+            -5.514295935427072e-07,
+            0.00270652724429965,
+            -0.002691651228815317,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19747257232666016,
+            -0.043445587158203125,
+            0.8949999809265137,
+            1.2704737855528947e-05,
+            -1.7837592167779803e-05,
+            1.0687279427656904e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.04957866668701172,
+            -0.022045135498046875,
+            0.8948740363121033,
+            0.7070600986480713,
+            -0.010068383067846298,
+            0.005200215149670839,
+            0.7070625424385071
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614297866821289,
+            -0.26505088806152344,
+            0.8950000405311584,
+            -4.145309503655881e-06,
+            3.5934417041971756e-07,
+            4.1613046164457046e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_31",
+      "robot_joint_position": [
+        0.0897727757692337,
+        -0.14056307077407837,
+        -0.06155207008123398,
+        -2.428168773651123,
+        -0.024896923452615738,
+        2.2284536361694336,
+        0.8303605914115906,
+        0.0399988628923893,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.07743072509765625,
+            0.0014247894287109375,
+            0.8950092196464539,
+            0.707108736038208,
+            8.73830504133366e-06,
+            -0.00010921957436949015,
+            0.7071047425270081
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.054444313049316406,
+            0.11522769927978516,
+            0.904397189617157,
+            -3.7775969303766033e-06,
+            0.0027053612284362316,
+            -0.002688069362193346,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.2111978530883789,
+            -0.06360912322998047,
+            0.8949999213218689,
+            9.113237865676638e-06,
+            -1.7897196812555194e-05,
+            1.0952720003842842e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05260276794433594,
+            -0.0083160400390625,
+            0.8948740363121033,
+            0.7070631980895996,
+            -0.0100681371986866,
+            0.005200037732720375,
+            0.707059383392334
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614297866821289,
+            -0.26505565643310547,
+            0.8950000405311584,
+            2.983961621794151e-06,
+            -2.1894130952659907e-07,
+            -2.5965144345718727e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_32",
+      "robot_joint_position": [
+        0.04138069599866867,
+        -0.17449581623077393,
+        -0.042492229491472244,
+        -2.4350509643554688,
+        -0.0015451795188710093,
+        2.1870765686035156,
+        0.7809497117996216,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09663009643554688,
+            -0.00019931793212890625,
+            0.8950091600418091,
+            0.7071084976196289,
+            9.4088545665727e-06,
+            -0.0001085973417502828,
+            0.7071051597595215
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.05582618713378906,
+            0.11512565612792969,
+            0.904397189617157,
+            -3.8090290672698757e-06,
+            0.002705307910218835,
+            -0.0026881692465394735,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.21317100524902344,
+            -0.04076576232910156,
+            0.8949998617172241,
+            9.098307600652333e-06,
+            -1.800095196813345e-05,
+            1.0660332009138074e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05409431457519531,
+            -0.01744365692138672,
+            0.894874095916748,
+            0.7070591449737549,
+            -0.010070606134831905,
+            0.0052008312195539474,
+            0.707063615322113
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -1.1241006632189965e-06,
+            -1.6583333035669057e-06,
+            -1.3871606974191764e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_33",
+      "robot_joint_position": [
+        0.028030134737491608,
+        -0.1845891773700714,
+        -0.06252028048038483,
+        -2.4072797298431396,
+        -0.00529283145442605,
+        2.244396686553955,
+        0.8126214742660522,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09006214141845703,
+            0.005717277526855469,
+            0.8950092196464539,
+            0.7071065902709961,
+            6.797647074563429e-06,
+            -0.00010896860476350412,
+            0.7071070671081543
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.035223960876464844,
+            0.13962078094482422,
+            0.904397189617157,
+            9.8866379971696e-08,
+            0.0027065665926784277,
+            -0.002691765548661351,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.2115306854248047,
+            -0.04343223571777344,
+            0.8949999213218689,
+            8.834481377562042e-06,
+            -1.7813610611483455e-05,
+            1.1000178346876055e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05880451202392578,
+            -0.015796661376953125,
+            0.894874095916748,
+            0.7070620656013489,
+            -0.010068041272461414,
+            0.005200098734349012,
+            0.7070605158805847
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614269256591797,
+            -0.2650594711303711,
+            0.8950000405311584,
+            4.547420758171938e-06,
+            1.3632532613883086e-07,
+            -9.071028728158126e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_34",
+      "robot_joint_position": [
+        0.040594786405563354,
+        -0.148275688290596,
+        -0.04120190441608429,
+        -2.4464006423950195,
+        -0.02876288630068302,
+        2.213893175125122,
+        0.7986314296722412,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08101177215576172,
+            -0.0035533905029296875,
+            0.8950099945068359,
+            0.70711749792099,
+            -4.315369369578548e-05,
+            -0.00010658391693141311,
+            0.7070959806442261
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.036376953125,
+            0.12134933471679688,
+            0.9043971300125122,
+            -5.377586376198451e-07,
+            0.002706509782001376,
+            -0.0026917457580566406,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.21496963500976562,
+            -0.04696369171142578,
+            0.8949998617172241,
+            8.760644959693309e-06,
+            -1.7714075511321425e-05,
+            1.0773821486509405e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.0371246337890625,
+            -0.0051784515380859375,
+            0.894874095916748,
+            0.707061231136322,
+            -0.010069944895803928,
+            0.005200546234846115,
+            0.7070614695549011
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -1.1241006632189965e-06,
+            -1.6583333035669057e-06,
+            -1.3871606974191764e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_35",
+      "robot_joint_position": [
+        0.058764565736055374,
+        -0.18101906776428223,
+        -0.05170576274394989,
+        -2.5115065574645996,
+        0.024814460426568985,
+        2.2454349994659424,
+        0.7802949547767639,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08446025848388672,
+            0.013339996337890625,
+            0.8950092792510986,
+            0.7071084380149841,
+            1.740767402225174e-05,
+            -0.00011376781185390428,
+            0.7071049809455872
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.04695606231689453,
+            0.11278629302978516,
+            0.904397189617157,
+            -3.7773640997329494e-06,
+            0.002705349586904049,
+            -0.0026880453806370497,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.18564605712890625,
+            -0.03681373596191406,
+            0.8949999213218689,
+            8.588872333348263e-06,
+            -1.7913755073095672e-05,
+            1.0982966159645002e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.053336143493652344,
+            -0.027875900268554688,
+            0.8948741555213928,
+            0.7070611119270325,
+            -0.010071716271340847,
+            0.005201052408665419,
+            0.7070616483688354
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.26505088806152344,
+            0.8950000405311584,
+            -3.5017163213524327e-07,
+            2.2852626102576323e-07,
+            3.9990453615246224e-07,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_36",
+      "robot_joint_position": [
+        0.057935167104005814,
+        -0.15668122470378876,
+        -0.06275500357151031,
+        -2.438822031021118,
+        -0.0051588574424386024,
+        2.269688606262207,
+        0.768561840057373,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10155391693115234,
+            0.0038995742797851562,
+            0.8950093984603882,
+            0.707107663154602,
+            -6.63869241179782e-06,
+            -0.00010802906763274223,
+            0.7071059346199036
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.030147552490234375,
+            0.12201929092407227,
+            0.904397189617157,
+            -2.256747166029527e-06,
+            0.002706229919567704,
+            -0.002693783026188612,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20481109619140625,
+            -0.04835653305053711,
+            0.8949998617172241,
+            8.129131856549066e-07,
+            -1.7859070794656873e-05,
+            1.0633228157530539e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.041604042053222656,
+            -0.016289234161376953,
+            0.894874095916748,
+            0.7070584297180176,
+            -0.010068139992654324,
+            0.005199825391173363,
+            0.7070642709732056
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614250183105469,
+            -0.26505231857299805,
+            0.8950000405311584,
+            1.127138830270269e-06,
+            -3.935972188173764e-07,
+            -2.0468426953357266e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_37",
+      "robot_joint_position": [
+        0.06027503311634064,
+        -0.1757725179195404,
+        -0.04540672525763512,
+        -2.437342643737793,
+        0.01978716067969799,
+        2.2004263401031494,
+        0.7968993782997131,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.07905769348144531,
+            0.008341789245605469,
+            0.8950098752975464,
+            0.7071098685264587,
+            -3.646281038527377e-05,
+            -0.00010638983803801239,
+            0.7071035504341125
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.05660247802734375,
+            0.1309981346130371,
+            0.904397189617157,
+            -2.0122749901929637e-06,
+            0.002706468803808093,
+            -0.002691742032766342,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19908618927001953,
+            -0.03580141067504883,
+            0.8949998617172241,
+            8.478086783725303e-07,
+            -1.848256215453148e-05,
+            1.0743407983682118e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05760765075683594,
+            -0.021709442138671875,
+            0.894874095916748,
+            0.7070607542991638,
+            -0.010070634074509144,
+            0.005200667306780815,
+            0.7070619463920593
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.26505422592163086,
+            0.8950000405311584,
+            -5.559939495469735e-07,
+            -4.3457541210045747e-07,
+            4.2852116166613996e-07,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_38",
+      "robot_joint_position": [
+        0.052541591227054596,
+        -0.16777534782886505,
+        -0.0639108419418335,
+        -2.444905996322632,
+        -0.03155327960848808,
+        2.2683486938476562,
+        0.8335253596305847,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10486793518066406,
+            0.0009853839874267578,
+            0.8950096368789673,
+            0.7071054577827454,
+            -2.3455908376490697e-05,
+            -0.00010776980343507603,
+            0.7071080207824707
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.061248779296875,
+            0.14203429222106934,
+            0.904397189617157,
+            2.0816521555389045e-06,
+            0.002706763334572315,
+            -0.0026914032641798258,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1891345977783203,
+            -0.05744290351867676,
+            0.8949999213218689,
+            1.6165572560566943e-06,
+            -1.7723097698763013e-05,
+            1.1069028005294967e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.052407264709472656,
+            -0.02658557891845703,
+            0.894874095916748,
+            0.7070595026016235,
+            -0.010067857801914215,
+            0.0051999338902533054,
+            0.7070633769035339
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614316940307617,
+            -0.26505398750305176,
+            0.8950000405311584,
+            5.6847984524210915e-06,
+            8.934906077229243e-07,
+            3.6922141788409135e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_39",
+      "robot_joint_position": [
+        0.06106849014759064,
+        -0.16766564548015594,
+        -0.04726438224315643,
+        -2.4298250675201416,
+        0.0007731863879598677,
+        2.2391581535339355,
+        0.79615718126297,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10413265228271484,
+            0.013611316680908203,
+            0.8950092196464539,
+            0.707106351852417,
+            8.564054041926283e-06,
+            -0.00010932243458228186,
+            0.7071072459220886
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.05102348327636719,
+            0.10996317863464355,
+            0.904397189617157,
+            1.68607289197098e-06,
+            0.00270656100474298,
+            -0.002691805362701416,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1992626190185547,
+            -0.04691505432128906,
+            0.8949999809265137,
+            6.212644620973151e-07,
+            -1.8025486497208476e-05,
+            1.089779834728688e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.03813743591308594,
+            -0.005777835845947266,
+            0.8948740363121033,
+            0.707060694694519,
+            -0.010068189352750778,
+            0.00520009221509099,
+            0.7070619463920593
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530995845794678,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050703525543213,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505208015441895,
+            0.8949999809265137,
+            5.220135790295899e-07,
+            -9.420993052344784e-08,
+            2.472597486757877e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_40",
+      "robot_joint_position": [
+        0.09848567843437195,
+        -0.16473829746246338,
+        -0.04870365932583809,
+        -2.4606454372406006,
+        -0.021286411210894585,
+        2.2168922424316406,
+        0.7926888465881348,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09651470184326172,
+            -0.01156073808670044,
+            0.895009458065033,
+            0.7071059942245483,
+            -6.201214091561269e-06,
+            -0.00010750781802926213,
+            0.7071076035499573
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.0379180908203125,
+            0.11985516548156738,
+            0.904397189617157,
+            1.6837445855344413e-06,
+            0.0027068087365478277,
+            -0.002691830275580287,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1924581527709961,
+            -0.06202089786529541,
+            0.8949999213218689,
+            2.0131240034970688e-06,
+            -1.807149783417117e-05,
+            1.0869392099266406e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.05445289611816406,
+            -0.009828925132751465,
+            0.894874095916748,
+            0.707058846950531,
+            -0.010070588439702988,
+            0.005200584884732962,
+            0.7070639133453369
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530995845794678,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.0329622054657792e-22,
+            "top_level": 0.0
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050703525543213,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505231857299805,
+            0.8950000405311584,
+            -3.796763621721766e-06,
+            1.044364807967213e-06,
+            -2.3711207575161097e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_41",
+      "robot_joint_position": [
+        0.07305892556905746,
+        -0.16819873452186584,
+        -0.07537723332643509,
+        -2.3919525146484375,
+        -0.01845576800405979,
+        2.2456836700439453,
+        0.816838800907135,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10183906555175781,
+            0.004079103469848633,
+            0.895009458065033,
+            0.7071055769920349,
+            -6.8185277086740825e-06,
+            -0.00010744640894699842,
+            0.7071079611778259
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.055541038513183594,
+            0.11933040618896484,
+            0.904397189617157,
+            1.3398537248576758e-06,
+            0.0027064348105341196,
+            -0.0026915925554931164,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.18733692169189453,
+            -0.04512453079223633,
+            0.8949999809265137,
+            1.6729022718209308e-06,
+            -1.7921614926308393e-05,
+            1.0856777407752816e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.03840446472167969,
+            -0.016086339950561523,
+            0.894874095916748,
+            0.7070598602294922,
+            -0.010067996568977833,
+            0.005199655424803495,
+            0.7070629596710205
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614307403564453,
+            -0.26505398750305176,
+            0.8950002193450928,
+            6.296676019701408e-06,
+            -1.2767169721428218e-07,
+            -1.2537121563127585e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_42",
+      "robot_joint_position": [
+        0.07365172356367111,
+        -0.1842004954814911,
+        -0.060141421854496,
+        -2.4380686283111572,
+        -0.016480514779686928,
+        2.2128653526306152,
+        0.8355615139007568,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0768136978149414,
+            -0.014713287353515625,
+            0.8950093984603882,
+            0.7071049213409424,
+            -5.031323780713137e-06,
+            -0.00010812381515279412,
+            0.7071085572242737
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.04371833801269531,
+            0.11693763732910156,
+            0.9043971300125122,
+            -8.666822850500466e-07,
+            0.0027064690366387367,
+            -0.0026920337695628405,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20050716400146484,
+            -0.05211019515991211,
+            0.8949999809265137,
+            1.165884441434173e-06,
+            -1.7850165022537112e-05,
+            1.0839047718036454e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.03914165496826172,
+            -0.02062225341796875,
+            0.894874095916748,
+            0.7070608735084534,
+            -0.010068005882203579,
+            0.005199914798140526,
+            0.7070618867874146
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614288330078125,
+            -0.26505136489868164,
+            0.8950000405311584,
+            3.0314950549836794e-07,
+            1.3643070815305691e-06,
+            -1.1347123773930434e-07,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_43",
+      "robot_joint_position": [
+        0.11502954363822937,
+        -0.16395303606987,
+        -0.04331666976213455,
+        -2.451005220413208,
+        -0.008014246821403503,
+        2.240684747695923,
+        0.8456225991249084,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.07512950897216797,
+            -0.01462411880493164,
+            0.8950100541114807,
+            0.7071030139923096,
+            -5.801031875307672e-05,
+            -0.00010642215784173459,
+            0.7071104645729065
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.03343486785888672,
+            0.12946605682373047,
+            0.904397189617157,
+            1.7439816701880773e-06,
+            0.002706757513806224,
+            -0.002691462868824601,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.18918132781982422,
+            -0.040137290954589844,
+            0.8949998617172241,
+            8.479833013552707e-07,
+            -1.8482969608157873e-05,
+            1.0742476661107503e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.03922271728515625,
+            -0.021587371826171875,
+            0.894874095916748,
+            0.7070598602294922,
+            -0.010069631971418858,
+            0.005200308747589588,
+            0.7070629000663757
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23531007766723633,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -2.706701672670885e-22,
+            "top_level": -2.92337052444325e-23
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050691604614258,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.26142215728759766,
+            -0.2650580406188965,
+            0.8950001001358032,
+            -1.5094869013410062e-05,
+            -4.2482943740651535e-07,
+            3.019505925294652e-07,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_44",
+      "robot_joint_position": [
+        0.06954114884138107,
+        -0.14039279520511627,
+        -0.06497680395841599,
+        -2.430445671081543,
+        -0.044672876596450806,
+        2.2318766117095947,
+        0.7952621579170227,
+        0.0399988628923893,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.10274219512939453,
+            0.009604454040527344,
+            0.8950091600418091,
+            0.7071071863174438,
+            7.88815214036731e-06,
+            -0.00010959656356135383,
+            0.7071064114570618
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.044300079345703125,
+            0.12770462036132812,
+            0.904397189617157,
+            6.1807872953068e-07,
+            0.002706579165533185,
+            -0.00269159278832376,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1958446502685547,
+            -0.06173419952392578,
+            0.8949999809265137,
+            8.835905646265019e-06,
+            -1.7985612430493347e-05,
+            1.1033291229978204e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.06239604949951172,
+            -0.01769542694091797,
+            0.894874095916748,
+            0.7070587277412415,
+            -0.010067960247397423,
+            0.0052001215517520905,
+            0.7070640325546265
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614259719848633,
+            -0.26505184173583984,
+            0.8950001001358032,
+            3.7511401842493797e-06,
+            -8.029669373854631e-09,
+            6.100886480453482e-07,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_45",
+      "robot_joint_position": [
+        0.014295714907348156,
+        -0.2151237577199936,
+        -0.05091123655438423,
+        -2.463921070098877,
+        0.03671688213944435,
+        2.2260618209838867,
+        0.8295518159866333,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08973217010498047,
+            0.01273345947265625,
+            0.8950095176696777,
+            0.707105815410614,
+            -6.88053660269361e-06,
+            -0.00010630880569806322,
+            0.7071077227592468
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.051529884338378906,
+            0.14135074615478516,
+            0.904397189617157,
+            8.091666359177907e-07,
+            0.0027065349277108908,
+            -0.0026938593946397305,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.18678951263427734,
+            -0.05821800231933594,
+            0.8949998617172241,
+            8.530520972271916e-06,
+            -1.8279155483469367e-05,
+            1.0790841770358384e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.06023597717285156,
+            -0.015145301818847656,
+            0.8948740363121033,
+            0.7070597410202026,
+            -0.010068241506814957,
+            0.0052003199234604836,
+            0.7070630192756653
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -1.1241006632189965e-06,
+            -1.6583333035669057e-06,
+            -1.3871606974191764e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_46",
+      "robot_joint_position": [
+        0.04420485347509384,
+        -0.11007840186357498,
+        -0.04579516127705574,
+        -2.435633420944214,
+        -0.04280756413936615,
+        2.2221872806549072,
+        0.7586387395858765,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.08040809631347656,
+            0.009945869445800781,
+            0.8950095772743225,
+            0.7071038484573364,
+            -9.224532732332591e-06,
+            -0.00010531947918934748,
+            0.7071096897125244
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.06665802001953125,
+            0.13328266143798828,
+            0.904397189617157,
+            8.091666359177907e-07,
+            0.0027065349277108908,
+            -0.0026938593946397305,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1892251968383789,
+            -0.06304550170898438,
+            0.8949998617172241,
+            8.529880688001867e-06,
+            -1.8278718926012516e-05,
+            1.0792704415507615e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.06409549713134766,
+            -0.026117324829101562,
+            0.8948741555213928,
+            0.7070580124855042,
+            -0.010071872733533382,
+            0.005201110616326332,
+            0.7070647478103638
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614259719848633,
+            -0.26505184173583984,
+            0.8950000405311584,
+            1.0235274885417311e-06,
+            1.0783910511236172e-06,
+            -4.3263239035695733e-07,
+            0.9999999403953552
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_47",
+      "robot_joint_position": [
+        0.01614243909716606,
+        -0.17898616194725037,
+        -0.06520697474479675,
+        -2.4163565635681152,
+        0.0029952204786241055,
+        2.275911808013916,
+        0.7867199778556824,
+        0.039998859167099,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0886688232421875,
+            0.0035390853881835938,
+            0.8950092792510986,
+            0.7071068286895752,
+            8.516404705005698e-06,
+            -0.00010970490984618664,
+            0.7071066498756409
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.03878593444824219,
+            0.1420421600341797,
+            0.904397189617157,
+            -3.668609451779048e-07,
+            0.002705482766032219,
+            -0.0026885366532951593,
+            0.9999927878379822
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.19030094146728516,
+            -0.045937538146972656,
+            0.8949999213218689,
+            8.185755177692045e-06,
+            -1.780097773007583e-05,
+            1.1083496247010771e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.06138896942138672,
+            -0.030307769775390625,
+            0.894874095916748,
+            0.7070610523223877,
+            -0.010070458054542542,
+            0.005200605373829603,
+            0.7070616483688354
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -1.1241006632189965e-06,
+            -1.6583333035669057e-06,
+            -1.3871606974191764e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_48",
+      "robot_joint_position": [
+        0.01792985014617443,
+        -0.1839049607515335,
+        -0.06671232730150223,
+        -2.456139326095581,
+        -0.038406021893024445,
+        2.2119390964508057,
+        0.8029682040214539,
+        0.0399988554418087,
+        0.039998859167099
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.0998697280883789,
+            -0.0046825408935546875,
+            0.8950091600418091,
+            0.7071078419685364,
+            1.631243503652513e-05,
+            -0.0001094852268579416,
+            0.7071056962013245
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.06806182861328125,
+            0.1471548080444336,
+            0.904397189617157,
+            -7.777409791742684e-07,
+            0.00270548602566123,
+            -0.00268865586258471,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.20293617248535156,
+            -0.055031776428222656,
+            0.8949999213218689,
+            8.185755177692045e-06,
+            -1.780097773007583e-05,
+            1.1083496247010771e-05,
+            1.0
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.035236358642578125,
+            -0.01895904541015625,
+            0.8948740363121033,
+            0.7070621848106384,
+            -0.010068870149552822,
+            0.0052002547308802605,
+            0.7070604562759399
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614278793334961,
+            -0.26505184173583984,
+            0.8950000405311584,
+            -1.1241006632189965e-06,
+            -1.6583333035669057e-06,
+            -1.3871606974191764e-08,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "validation_state_49",
+      "robot_joint_position": [
+        0.028504882007837296,
+        -0.14221999049186707,
+        -0.06873136758804321,
+        -2.4639530181884766,
+        -0.026978928595781326,
+        2.215578317642212,
+        0.7854859828948975,
+        0.039998859167099,
+        0.0399988628923893
+      ],
+      "objects": {
+        "akita_black_bowl_1": {
+          "root_pose": [
+            -0.09133148193359375,
+            0.0030908584594726562,
+            0.8950088620185852,
+            0.7071054577827454,
+            2.1298721549101174e-05,
+            -0.00010386881331214681,
+            0.707108199596405
+          ]
+        },
+        "cream_cheese_1": {
+          "root_pose": [
+            -0.04038047790527344,
+            0.12092018127441406,
+            0.904397189617157,
+            6.1807872953068e-07,
+            0.002706579165533185,
+            -0.00269159278832376,
+            0.9999927282333374
+          ]
+        },
+        "wine_bottle_1": {
+          "root_pose": [
+            -0.1992340087890625,
+            -0.052463531494140625,
+            0.8949999809265137,
+            9.170659723167773e-06,
+            -1.7809419659897685e-05,
+            1.0758033567981329e-05,
+            1.0000001192092896
+          ]
+        },
+        "plate_1": {
+          "root_pose": [
+            0.0601806640625,
+            -0.027274131774902344,
+            0.8948741555213928,
+            0.7070574164390564,
+            -0.010071861557662487,
+            0.005201015155762434,
+            0.7070652842521667
+          ]
+        },
+        "wooden_cabinet_1": {
+          "root_pose": [
+            0.029972076416015625,
+            -0.23530960083007812,
+            0.9049999117851257,
+            2.209468719094332e-11,
+            1.1418352374725771e-11,
+            -9.101694953272954e-10,
+            1.0000001192092896
+          ],
+          "joint_position": {
+            "bottom_level": 0.0,
+            "middle_level": -3.324242688988046e-22,
+            "top_level": -2.1689870690748487e-22
+          }
+        },
+        "flat_stove_1": {
+          "root_pose": [
+            -0.4024038314819336,
+            0.21050739288330078,
+            0.9049999713897705,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_position": {
+            "button": 2.1502865749270354e-16
+          }
+        },
+        "wine_rack_1": {
+          "root_pose": [
+            -0.2614269256591797,
+            -0.2650613784790039,
+            0.8950000405311584,
+            5.801448423881084e-06,
+            -5.734288599512638e-09,
+            9.704717740532942e-07,
+            1.0000001192092896
+          ]
+        }
+      }
+    }
+  ]
+}

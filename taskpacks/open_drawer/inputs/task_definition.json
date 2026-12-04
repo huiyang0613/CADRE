@@ -1,0 +1,377 @@
+{
+  "task_id": "libero_goal/open_the_middle_drawer_of_the_cabinet",
+  "suite": "libero_goal",
+  "index": 0,
+  "definition": {
+    "task_id": 0,
+    "task_name": "open_the_middle_drawer_of_the_cabinet",
+    "language_instruction": "open the middle drawer of the cabinet",
+    "problem_name": "libero_tabletop_manipulation",
+    "bddl_file": "libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+    "obj_of_interest": [],
+    "targets": [],
+    "goals": [
+      {
+        "operation": "open",
+        "target": "wooden_cabinet_1",
+        "layer": "middle"
+      }
+    ],
+    "fixtures": {
+      "main_table": {
+        "type": "table",
+        "xml_path": "libero/libero/assets/scenes/table.xml",
+        "scale": [
+          0.02,
+          0.02,
+          0.02
+        ],
+        "initial_pose": [
+          0.0,
+          0.0,
+          0.845
+        ]
+      }
+    },
+    "objects": {
+      "akita_black_bowl_1": {
+        "type": "akita_black_bowl",
+        "xml_path": "libero/libero/assets/stable_scanned_objects/akita_black_bowl/akita_black_bowl.xml",
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ],
+        "initial_region": "main_table_akita_black_bowl_region"
+      },
+      "cream_cheese_1": {
+        "type": "cream_cheese",
+        "xml_path": "libero/libero/assets/stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "scale": [
+          0.008,
+          0.008,
+          0.008
+        ],
+        "initial_region": "main_table_cream_cheese_region"
+      },
+      "wine_bottle_1": {
+        "type": "wine_bottle",
+        "xml_path": "libero/libero/assets/turbosquid_objects/wine_bottle/wine_bottle.xml",
+        "scale": [
+          0.505,
+          0.505,
+          0.505
+        ],
+        "initial_region": "main_table_wine_bottle_region"
+      },
+      "plate_1": {
+        "type": "plate",
+        "xml_path": "libero/libero/assets/stable_scanned_objects/plate/plate.xml",
+        "scale": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "initial_region": "main_table_plate_region"
+      },
+      "wooden_cabinet_1": {
+        "type": "wooden_cabinet",
+        "xml_path": "libero/libero/assets/articulated_objects/wooden_cabinet.xml",
+        "scale": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "initial_region": "main_table_cabinet_region",
+        "default_open_ranges": [
+          -0.16,
+          -0.14
+        ],
+        "default_close_ranges": [
+          0.0,
+          0.005
+        ]
+      },
+      "flat_stove_1": {
+        "type": "flat_stove",
+        "xml_path": "libero/libero/assets/articulated_objects/flat_stove.xml",
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "initial_region": "main_table_stove_region",
+        "default_turnon_ranges": [
+          0.5,
+          2.1
+        ],
+        "default_turnoff_ranges": [
+          -0.005,
+          0.0
+        ],
+        "default_open_ranges": [],
+        "default_close_ranges": []
+      },
+      "wine_rack_1": {
+        "type": "wine_rack",
+        "xml_path": "libero/libero/assets/turbosquid_objects/wine_rack/wine_rack.xml",
+        "scale": [
+          0.0045,
+          0.0045,
+          0.0045
+        ],
+        "initial_region": "main_table_wine_rack_region"
+      }
+    },
+    "regions": {
+      "main_table_plate_region": {
+        "pose_range": {
+          "x": [
+            0.030470285601913925,
+            0.06953156024217606
+          ],
+          "y": [
+            -0.0389100070297718,
+            -0.0003812557784840477
+          ],
+          "z": [
+            0.9023146033287048,
+            0.9023160928487778
+          ],
+          "roll": [
+            -3.1963164826454005e-05,
+            1.4012384794703792e-05
+          ],
+          "pitch": [
+            4.268633712323222e-05,
+            5.800433384406389e-05
+          ],
+          "yaw": [
+            1.5707954523947052,
+            1.5707959691670066
+          ]
+        },
+        "target": "main_table"
+      },
+      "main_table_akita_black_bowl_region": {
+        "pose_range": {
+          "x": [
+            -0.10956555671989918,
+            -0.07062832497060298
+          ],
+          "y": [
+            -0.019693360943347216,
+            0.019467335464432835
+          ],
+          "z": [
+            0.8981584906578064,
+            0.8981649047136306
+          ],
+          "roll": [
+            -0.00031171284191566784,
+            -1.7190612199957656e-05
+          ],
+          "pitch": [
+            1.1561106257662601e-05,
+            1.3142958778633584e-05
+          ],
+          "yaw": [
+            1.5707962671902482,
+            1.5708190355698477
+          ]
+        },
+        "target": "main_table"
+      },
+      "main_table_wine_bottle_region": {
+        "pose_range": {
+          "x": [
+            -0.21817282885313036,
+            -0.18104718670248984
+          ],
+          "y": [
+            -0.06936733320355416,
+            -0.030074378475546833
+          ],
+          "z": [
+            0.8986907005310059,
+            0.8986907005310059
+          ],
+          "roll": [
+            7.540188388244218e-05,
+            7.540188388244218e-05
+          ],
+          "pitch": [
+            1.2408180737555341e-05,
+            1.2408180737555341e-05
+          ],
+          "yaw": [
+            -3.1415926391326936,
+            -3.1415926391326936
+          ]
+        },
+        "target": "main_table"
+      },
+      "main_table_cream_cheese_region": {
+        "pose_range": {
+          "x": [
+            -0.0742316596210003,
+            -0.025536612309515476
+          ],
+          "y": [
+            0.10560977213084698,
+            0.15426208883523942
+          ],
+          "z": [
+            0.9088808298110962,
+            0.9088808298110962
+          ],
+          "roll": [
+            -4.208448899589712e-06,
+            -4.208448899589712e-06
+          ],
+          "pitch": [
+            1.2526010095825768e-06,
+            1.2526010095825768e-06
+          ],
+          "yaw": [
+            -3.1415926523207895,
+            -3.1415926523207895
+          ]
+        },
+        "target": "main_table"
+      },
+      "main_table_cabinet_region": {
+        "pose_range": {
+          "x": [
+            0.03457236558198929,
+            0.044572365581989286
+          ],
+          "y": [
+            -0.23901683568954468,
+            -0.22901683568954467
+          ],
+          "z": [
+            0.9049999713897705,
+            0.9049999713897705
+          ],
+          "roll": [
+            0.0,
+            0.0
+          ],
+          "pitch": [
+            0.0,
+            0.0
+          ],
+          "yaw": [
+            -3.141592653589793,
+            -3.141592653589793
+          ],
+          "joint_pos_range": {
+            "0": [
+              0.0,
+              0.0
+            ],
+            "1": [
+              0.0,
+              0.0
+            ],
+            "2": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "target": "main_table"
+      },
+      "main_table_stove_region": {
+        "pose_range": {
+          "x": [
+            -0.4093894112110138,
+            -0.3993894112110138
+          ],
+          "y": [
+            0.19736548781394958,
+            0.2073654878139496
+          ],
+          "z": [
+            0.9049999713897705,
+            0.9049999713897705
+          ],
+          "roll": [
+            0.0,
+            0.0
+          ],
+          "pitch": [
+            0.0,
+            0.0
+          ],
+          "yaw": [
+            0.0,
+            0.0
+          ],
+          "joint_pos_range": {
+            "0": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "target": "main_table"
+      },
+      "main_table_wine_rack_region": {
+        "pose_range": {
+          "x": [
+            -0.2721329379081726,
+            -0.2621329379081726
+          ],
+          "y": [
+            -0.2561066198348999,
+            -0.2461066198348999
+          ],
+          "z": [
+            0.9200000166893005,
+            0.9200000166893005
+          ],
+          "roll": [
+            0.0,
+            0.0
+          ],
+          "pitch": [
+            0.0,
+            0.0
+          ],
+          "yaw": [
+            -3.141592653589793,
+            -3.141592653589793
+          ]
+        },
+        "target": "main_table"
+      }
+    },
+    "workspace_name": "table",
+    "workspace_full_size": [
+      1.0,
+      1.2,
+      0.05
+    ],
+    "workspace_offset": [
+      0,
+      0,
+      0.9
+    ],
+    "robot_base_pos": [
+      -0.66,
+      0.0,
+      0.912
+    ],
+    "robot_base_ori": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tactile_targets": [
+      "wooden_cabinet_1/wooden_cabinet_base_col/wooden_cabinet_middle_handle"
+    ]
+  }
+}

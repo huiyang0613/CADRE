@@ -1,0 +1,23 @@
+[package]
+
+# Note: Semantic Versioning is used: https://semver.org/
+version = "0.1.0"
+
+# Description
+title = "Robot Learning Lab/Playground"
+description="Extension containing utilities for robot learning."
+readme  = "docs/README.md"
+repository = "https://github.com/nvidia-china-sae/RobotLearningLab"
+category = "robotics"
+keywords = ["robotics", "benchmarks", "il", "learning"]
+
+[dependencies]
+"isaaclab" = {}
+"isaaclab_assets" = {}
+"isaaclab_tasks" = {}
+
+[core]
+reloadable = false
+
+[[python.module]]
+name = "isaaclab_playground"

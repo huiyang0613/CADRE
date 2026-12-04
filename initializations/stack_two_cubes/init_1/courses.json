@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "red_align",
+    "horizon": 160,
+    "hold_steps": 3,
+    "prerequisites": [],
+    "program": {
+      "definitions": {
+        "r": {
+          "read": [
+            "state",
+            "bodies",
+            "cube_2",
+            "rotation"
+          ]
+        },
+        "gr": {
+          "read": [
+            "state",
+            "gripper",
+            "rotation"
+          ]
+        },
+        "distance": {
+          "op": "norm",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "gripper",
+                    "position"
+                  ]
+                },
+                {
+                  "read": [
+                    "state",
+                    "bodies",
+                    "cube_2",
+                    "position"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "jaw": {
+          "op": "matvec",
+          "args": [
+            {
+              "ref": "gr"
+            },
+            {
+              "const": [
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "jaw_fit": {
+          "op": "max",
+          "args": [
+            {
+              "op": "abs",
+              "args": [
+                {
+                  "op": "dot",
+                  "args": [
+                    {
+                      "ref": "jaw"
+                    },
+                    {
+                      "op": "matvec",
+                      "args": [
+                        {
+                          "ref": "r"
+                        },
+                        {
+                          "const": [
+                            1,
+                            0,
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "abs",
+              "args": [
+                {
+                  "op": "dot",
+                  "args": [
+                    {
+                      "ref": "jaw"
+                    },
+                    {
+                      "op": "matvec",
+                      "args": [
+                        {
+                          "ref": "r"
+                        },
+                        {
+                          "const": [
+                            0,
+                            1,
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "approach_fit": {
+          "op": "abs",
+          "args": [
+            {
+              "op": "dot",
+              "args": [
+                {
+                  "op": "matvec",
+                  "args": [
+                    {
+                      "ref": "gr"
+                    },
+                    {
+                      "const": [
+                        0,
+                        0,
+                        1
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "matvec",
+                  "args": [
+                    {
+                      "ref": "r"
+                    },
+                    {
+                      "const": [
+                        0,
+                        0,
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "open": {
+          "op": "clamp",
+          "args": [
+            {
+              "read": [
+                "state",
+                "gripper",
+                "aperture_fraction"
+              ]
+            },
+            {
+              "const": 0
+            },
+            {
+              "const": 1
+            }
+          ]
+        },
+        "orientation": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "ref": "jaw_fit"
+                },
+                {
+                  "ref": "approach_fit"
+                }
+              ]
+            },
+            {
+              "const": 0
+            },
+            {
+              "const": 1
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "exp",
+              "args": [
+                {
+                  "op": "neg",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "ref": "distance"
+                        },
+                        {
+                          "const": 0.047004420310258865
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "ref": "open"
+                },
+                {
+                  "ref": "orientation"
+                }
+              ]
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "ref": "distance"
+                    },
+                    {
+                      "const": 0.025
+                    }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "open"
+                    },
+                    {
+                      "const": 0.9
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "jaw_fit"
+                    },
+                    {
+                      "const": 0.95
+                    }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "approach_fit"
+                    },
+                    {
+                      "const": 0.95
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "approach",
+        "weight": 0.3
+      },
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "alignment",
+        "weight": 0.7
+      }
+    ]
+  },
+  {
+    "id": "red_couple",
+    "horizon": 200,
+    "hold_steps": 3,
+    "prerequisites": [
+      "red_align"
+    ],
+    "program": {
+      "definitions": {
+        "coupled": {
+          "op": "and",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "cube_2",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "cube_2",
+                "right"
+              ]
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "where",
+          "args": [
+            {
+              "ref": "coupled"
+            },
+            {
+              "const": 1
+            },
+            {
+              "const": 0
+            }
+          ]
+        },
+        "complete": {
+          "ref": "coupled"
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "approach",
+        "weight": 0.2
+      },
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "coupling",
+        "weight": 0.8
+      }
+    ]
+  },
+  {
+    "id": "red_lift",
+    "horizon": 240,
+    "hold_steps": 3,
+    "prerequisites": [
+      "red_couple"
+    ],
+    "program": {
+      "definitions": {
+        "coupled": {
+          "op": "and",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "cube_2",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "cube_2",
+                "right"
+              ]
+            }
+          ]
+        },
+        "bottom": {
+          "op": "amin",
+          "args": [
+            {
+              "op": "index",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "bodies",
+                    "cube_2",
+                    "corners"
+                  ]
+                }
+              ],
+              "index": 2,
+              "axis": -1
+            }
+          ]
+        },
+        "threshold": {
+          "op": "add",
+          "args": [
+            {
+              "op": "amax",
+              "args": [
+                {
+                  "op": "index",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "bodies",
+                        "cube_1",
+                        "corners"
+                      ]
+                    }
+                  ],
+                  "index": 2,
+                  "axis": -1
+                }
+              ]
+            },
+            {
+              "const": 0.01
+            }
+          ]
+        },
+        "clearance": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "const": 1
+                },
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "ref": "threshold"
+                            },
+                            {
+                              "ref": "bottom"
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0
+                        }
+                      ]
+                    },
+                    {
+                      "const": 0.047004420310258865
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0
+            },
+            {
+              "const": 1
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "where",
+          "args": [
+            {
+              "ref": "coupled"
+            },
+            {
+              "ref": "clearance"
+            },
+            {
+              "const": 0
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "ref": "coupled"
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "ref": "bottom"
+                },
+                {
+                  "ref": "threshold"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "coupling",
+        "weight": 0.25
+      },
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "lift_clearance",
+        "weight": 0.75
+      }
+    ]
+  },
+  {
+    "id": "red_transport_xy",
+    "horizon": 300,
+    "hold_steps": 3,
+    "prerequisites": [
+      "red_lift"
+    ],
+    "program": {
+      "definitions": {
+        "coupled": {
+          "op": "and",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "cube_2",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "cube_2",
+                "right"
+              ]
+            }
+          ]
+        },
+        "top": {
+          "op": "add",
+          "args": [
+            {
+              "read": [
+                "state",
+                "bodies",
+                "cube_1",
+                "position"
+              ]
+            },
+            {
+              "op": "matvec",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "bodies",
+                    "cube_1",
+                    "rotation"
+                  ]
+                },
+                {
+                  "const": [
+                    0,
+                    0,
+                    0.023502210155129433
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "distance": {
+          "op": "sqrt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "read": [
+                                "state",
+                                "bodies",
+                                "cube_2",
+                                "position"
+                              ]
+                            },
+                            {
+                              "ref": "top"
+                            }
+                          ]
+                        }
+                      ],
+                      "index": 0
+                    },
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "read": [
+                                "state",
+                                "bodies",
+                                "cube_2",
+                                "position"
+                              ]
+                            },
+                            {
+                              "ref": "top"
+                            }
+                          ]
+                        }
+                      ],
+                      "index": 0
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "read": [
+                                "state",
+                                "bodies",
+                                "cube_2",
+                                "position"
+                              ]
+                            },
+                            {
+                              "ref": "top"
+                            }
+                          ]
+                        }
+                      ],
+                      "index": 1
+                    },
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "read": [
+                                "state",
+                                "bodies",
+                                "cube_2",
+                                "position"
+                              ]
+                            },
+                            {
+                              "ref": "top"
+                            }
+                          ]
+                        }
+                      ],
+                      "index": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "bottom": {
+          "op": "amin",
+          "args": [
+            {
+              "op": "index",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "bodies",
+                    "cube_2",
+                    "corners"
+                  ]
+                }
+              ],
+              "index": 2,
+              "axis": -1
+            }
+          ]
+        },
+        "threshold": {
+          "op": "add",
+          "args": [
+            {
+              "op": "amax",
+              "args": [
+                {
+                  "op": "index",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "bodies",
+                        "cube_1",
+                        "corners"
+                      ]
+                    }
+                  ],
+                  "index": 2,
+                  "axis": -1
+                }
+              ]
+            },
+            {
+              "const": 0.01
+            }
+          ]
+        },
+        "clearance": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "const": 1
+                },
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "ref": "threshold"
+                            },
+                            {
+                              "ref": "bottom"
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0
+                        }
+                      ]
+                    },
+                    {
+                      "const": 0.047004420310258865
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0
+            },
+            {
+              "const": 1
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "where",
+          "args": [
+            {
+              "ref": "coupled"
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "ref": "clearance"
+                },
+                {
+                  "op": "exp",
+                  "args": [
+                    {
+                      "op": "neg",
+                      "args": [
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "ref": "distance"
+                            },
+                            {
+                              "const": 0.047004420310258865
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "ref": "coupled"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "bottom"
+                    },
+                    {
+                      "ref": "threshold"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "ref": "distance"
+                    },
+                    {
+                      "const": 0.047004420310258865
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "coupling",
+        "weight": 0.2
+      },
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "lift_clearance",
+        "weight": 0.2
+      },
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "transport",
+        "weight": 0.6
+      }
+    ],
+    "description": "Coupled cube_2 with its bottom at least 1 cm above cube_1 top and its centre within one cube side horizontally of cube_1_top (horizontal distance, no height ceiling; C4)."
+  },
+  {
+    "id": "red_place",
+    "horizon": 360,
+    "hold_steps": 3,
+    "prerequisites": [
+      "red_transport_xy"
+    ],
+    "program": {
+      "definitions": {
+        "supported": {
+          "read": [
+            "state",
+            "support_contacts",
+            [
+              "cube_2",
+              "cube_1"
+            ]
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "where",
+          "args": [
+            {
+              "ref": "supported"
+            },
+            {
+              "const": 1
+            },
+            {
+              "const": 0
+            }
+          ]
+        },
+        "complete": {
+          "ref": "supported"
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "transport",
+        "weight": 0.2
+      },
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "placement",
+        "weight": 0.8
+      }
+    ]
+  },
+  {
+    "id": "red_release",
+    "horizon": 400,
+    "hold_steps": 3,
+    "prerequisites": [
+      "red_place"
+    ],
+    "program": {
+      "version": "cadre.constraint_program.v1",
+      "memory": {},
+      "definitions": {
+        "supported": {
+          "read": [
+            "state",
+            "support_contacts",
+            [
+              "cube_2",
+              "cube_1"
+            ]
+          ]
+        },
+        "no_finger_contact": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "cube_2",
+                    "left"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "cube_2",
+                    "right"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "open": {
+          "op": "ge",
+          "args": [
+            {
+              "read": [
+                "state",
+                "gripper",
+                "aperture_fraction"
+              ]
+            },
+            {
+              "const": 0.9
+            }
+          ]
+        },
+        "released": {
+          "op": "and",
+          "args": [
+            {
+              "ref": "no_finger_contact"
+            },
+            {
+              "ref": "open"
+            }
+          ]
+        },
+        "target": {
+          "op": "and",
+          "args": [
+            {
+              "ref": "supported"
+            },
+            {
+              "ref": "released"
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "where",
+          "args": [
+            {
+              "ref": "target"
+            },
+            {
+              "const": 1
+            },
+            {
+              "const": 0
+            }
+          ]
+        },
+        "complete": {
+          "ref": "target"
+        }
+      }
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "placement",
+        "weight": 0.5
+      },
+      {
+        "source": "diagnostic",
+        "stage": "red_on_blue",
+        "name": "release",
+        "weight": 0.5
+      }
+    ]
+  },
+  {
+    "id": "full_task",
+    "horizon": 600
+  }
+]

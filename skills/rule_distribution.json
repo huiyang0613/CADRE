@@ -1,0 +1,283 @@
+{
+  "schema": "stage_owned_rules_v1",
+  "rules_version": "cadre-1.0",
+  "top_level": "AGENT_RULES.md",
+  "files": {
+    "AGENT_RULES.md": "dcc7678a8367e982b12fb81b0d24b6ecce8ced1921ef6e33e912a6130b446428",
+    "skills/memory-retrieve/SKILL.md": "a745a39266380a71f111b56cafef1f28c4cbcb5db51411148aaccf7cafa782bb",
+    "skills/memory-retrieve/references/rules.md": "6647c8192ad5fe3148be150c884ebffcb860c560020e90a02c54bf07d1771df9",
+    "skills/rl-diagnose/SKILL.md": "47c1a439831a43f4575eff9d1b5275164c8f799c09e50af555a5563e857bea25",
+    "skills/rl-diagnose/references/rules.md": "477ca70fe55fa1d37ba636eace21bc3cfb2cc246d1f8c72ed5ee2ad338eecdda",
+    "skills/reward-revise/SKILL.md": "b9f973e62c48e3a7d2cf693f871c2c25c38d7afbf105a7862400d01c6eedc47c",
+    "skills/reward-revise/references/rules.md": "4b18a2a1260dada9b86139d4c8268c74b05dfc433e52b0a5311465e912e5b560",
+    "skills/course-reward-redesign/SKILL.md": "f4831d6710eda07bc970fac85f9d1b92f552b6e431b727415d1397a9f7c5f4d8",
+    "skills/course-reward-redesign/references/rules.md": "13a4a6419250c433c18a54726e45e0fc51f765aea70228a2e77211a3313657a7",
+    "skills/trial-review/SKILL.md": "8816ca0e25983bdb7cf0c71a7a8bd48197f8c5731cb8a6cbe36c2e59d03369ba",
+    "skills/trial-review/references/rules.md": "bc2bd691bc1ded5de6f0611d396830c7c39c30e6b42e629c200c2c2fb0c1e6da",
+    "skills/memory-maintain/SKILL.md": "9a3b5d054a2fce7e2e768b24d5b52fbe4ce8231ceced6f634117ddf9f5e603ae",
+    "skills/memory-maintain/references/rules.md": "1e5652b89b9a3d8896618fda28a4f068c29bb171394d05ca9a2bbde9efa2284d",
+    "skills/runtime-repair/SKILL.md": "3590cfc0c11d496e7409a9e99b3632de85cac22db4075d4fd2509c4e18d3adc7",
+    "skills/runtime-repair/references/rules.md": "4e4da853d25b0ed758a7905a18db76cb9db06c5fb8c45b67ff1815e7d46d8653"
+  },
+  "rule_owners": {
+    "H01": {
+      "path": "AGENT_RULES.md",
+      "sha256": "2cac3cc70b46edf0c26e903af461352106bced92382a18a8e4c6468a819385e9"
+    },
+    "H02": {
+      "path": "AGENT_RULES.md",
+      "sha256": "b1814090316d1b44d42b961d264542daae0f6e4f4ceca2c7d2b06f5d8d7a80e7"
+    },
+    "H03": {
+      "path": "AGENT_RULES.md",
+      "sha256": "a91f8ddecb5ac0e51fa0f66de6ebf2c9023f773e8d35c223a2c5038e9574c1f2"
+    },
+    "H04": {
+      "path": "AGENT_RULES.md",
+      "sha256": "5c19cd9e86b101d2b98d01d67d0560765495ef86c4ff1af7a4847afe159ce73f"
+    },
+    "C01": {
+      "path": "AGENT_RULES.md",
+      "sha256": "a40e1daa891dea5bcf4200e305e39e08d7ed2067ce59d85450949d766d2ffe9f"
+    },
+    "C02": {
+      "path": "AGENT_RULES.md",
+      "sha256": "2cbdb23dbf923c37a4b7956ddc6c3082afe5e3f211106fcc2a72b87417989cda"
+    },
+    "C03": {
+      "path": "AGENT_RULES.md",
+      "sha256": "0749145bd62bdbfc47c45d6f4a720293828c23a73ebba7022da542ea1187888c"
+    },
+    "C04": {
+      "path": "AGENT_RULES.md",
+      "sha256": "b3e5bcdc9a6c01e8c8dbe1e01448bf9151038272ae8e1374d52efeb95286b1d7"
+    },
+    "C05": {
+      "path": "AGENT_RULES.md",
+      "sha256": "be1316cf273ce02d0ad38612be0cda2aed38569608aad015dc800b8f28a26b75"
+    },
+    "C06": {
+      "path": "AGENT_RULES.md",
+      "sha256": "18e9c638d288b1578e85631d0faf88e5268bdf8f17dedb4971b55932bfb27ec9"
+    },
+    "C07": {
+      "path": "AGENT_RULES.md",
+      "sha256": "4f49d2605bbc247ccb813e88a5e30dca9d89fe3154572aeda5c1c8540aaf1211"
+    },
+    "C08": {
+      "path": "AGENT_RULES.md",
+      "sha256": "7eaa6cbc0c29bb0d1caa66cd0feb20fc1aefae07213ac8eef8aff6aeeec25cd6"
+    },
+    "C09": {
+      "path": "AGENT_RULES.md",
+      "sha256": "ec99ffe353b32aa239495957015013b28bbd0faf8b73acccc4d63c57d241b2ca"
+    },
+    "C10": {
+      "path": "AGENT_RULES.md",
+      "sha256": "e60b85d93881188c1714b38c155e62711ac42338dcdebd63efa487e75c81b516"
+    },
+    "F01": {
+      "path": "AGENT_RULES.md",
+      "sha256": "4ddc2670d84b869995c61c1f04c7654df6606a37551738a28e9cd8dfd5175ac0"
+    },
+    "F05": {
+      "path": "AGENT_RULES.md",
+      "sha256": "2c8bde6eebc6126be1d5fc40707246ba1f401d0579a0f15e0ed23a6da211b768"
+    },
+    "F06": {
+      "path": "AGENT_RULES.md",
+      "sha256": "b943f9154912d8fc13ac34896e4a55ad21baba9342227a8c76adeadbcd80efe3"
+    },
+    "F07": {
+      "path": "AGENT_RULES.md",
+      "sha256": "3be535ac21aba32aead265b5b86445ec8e1f35f0bbad610359d770dc22aea63b"
+    },
+    "F08": {
+      "path": "AGENT_RULES.md",
+      "sha256": "f5f220a16a1ddbb2e6d6a546281d04c90e8d9af3774328fbc7d2f6d872c51be6"
+    },
+    "F11": {
+      "path": "AGENT_RULES.md",
+      "sha256": "5921cb8397a3be7d2caf7d9c13336736de93f923eff9b94679dc7424648b885d"
+    },
+    "F12": {
+      "path": "AGENT_RULES.md",
+      "sha256": "00c0882322c709a4ae66c05116211f13391052e0148a7227853a05f5730deca9"
+    },
+    "F14": {
+      "path": "AGENT_RULES.md",
+      "sha256": "edf4090967ecefe301082d74024ea0632ecf5ea41bf052bdae672fae642e5700"
+    },
+    "F15": {
+      "path": "AGENT_RULES.md",
+      "sha256": "77fb8227081b05c9d4386da7642cefd0d3be7ce261980c7d9449366dda0e18f9"
+    },
+    "F18": {
+      "path": "AGENT_RULES.md",
+      "sha256": "858e050129a616d99bcffa6a4afb3cac89129189d3357ae0e1f3ec3f67a6489c"
+    },
+    "F20": {
+      "path": "AGENT_RULES.md",
+      "sha256": "e4c7d0f65bfa21c4e57d4860dfb6c0675b6d919f379000ebe0c543b42fb39dac"
+    },
+    "F22": {
+      "path": "AGENT_RULES.md",
+      "sha256": "768355a8731b2848ed16b17bc3c6f0d9b2c1f4298b4c88dc3cf6fe076a86eb45"
+    },
+    "F23": {
+      "path": "AGENT_RULES.md",
+      "sha256": "4414f3734f713219bf9da5d73894659384b29a1dd0384a3e5729f32288958c91"
+    },
+    "F24": {
+      "path": "AGENT_RULES.md",
+      "sha256": "3faeddc09734cfb025589a2317c74299db4bb535f1199bcb80630aaabdb29c17"
+    },
+    "M01": {
+      "path": "AGENT_RULES.md",
+      "sha256": "688359161148c4e5e1df7eb4367370c7b7ff0714a40e74cedfa1fea08dbda95a"
+    },
+    "M08": {
+      "path": "AGENT_RULES.md",
+      "sha256": "8bb7f6e71f50d38c746c72351f7ab80636c891cd1348b4c2faf7562bcfdd971a"
+    },
+    "V01": {
+      "path": "AGENT_RULES.md",
+      "sha256": "56db38a324ac85679ce206dae0dfe1662c2909375517f41e9b72612862760b29"
+    },
+    "V02": {
+      "path": "AGENT_RULES.md",
+      "sha256": "5b7e722c1ad2d047aa4a6e3c1a72810e0104dc8510dddde08d79bd41b069fc50"
+    },
+    "V03": {
+      "path": "AGENT_RULES.md",
+      "sha256": "073ef567c836bfc7a0908b4c48af87a37c89b3a696df9ab867747f909bd400be"
+    },
+    "V04": {
+      "path": "AGENT_RULES.md",
+      "sha256": "6b998ce8b5cda844fb6ec77d769c53573c1e2f75711b5a57065bc77a944b83ef"
+    },
+    "M04": {
+      "path": "skills/memory-retrieve/references/rules.md",
+      "sha256": "774bcf0c2a744a68d631e2f1f370a662039a4ea4b1f5004a2ee75fccf230dd8c"
+    },
+    "M05": {
+      "path": "skills/memory-retrieve/references/rules.md",
+      "sha256": "410eb190c34bd2b829288a35518296bb8e5409daa76ae94242aa2c0236b4ab81"
+    },
+    "M06": {
+      "path": "skills/memory-retrieve/references/rules.md",
+      "sha256": "f82d9b7e01da613a9e5cb41f02967e7343396685440fbd851bf9b3047234ed12"
+    },
+    "M07": {
+      "path": "skills/memory-retrieve/references/rules.md",
+      "sha256": "118eeb9fd32253b52f78af2cfee268bd92330ba950cc69e5bf74d1f2c5722b57"
+    },
+    "F02": {
+      "path": "skills/rl-diagnose/references/rules.md",
+      "sha256": "5a5135f6951b8a852f3ec410f71b33f6fc6f7c0009cdcc361c9e25a25405a440"
+    },
+    "F03": {
+      "path": "skills/rl-diagnose/references/rules.md",
+      "sha256": "fd34229c6874da2ba392c36714b27b6b7aec41fea49bc40808ceee5d18a3d143"
+    },
+    "F04": {
+      "path": "skills/rl-diagnose/references/rules.md",
+      "sha256": "2eb9496e570ca1be4e4e17eea3c2e0f13aaefd9f0f9e13df8c5244795dc78194"
+    },
+    "F10": {
+      "path": "skills/rl-diagnose/references/rules.md",
+      "sha256": "6964ac1a022da67dff4a8d3ab2e18e8cdf3c7de64e43c0f8f5ecab226b4490cf"
+    },
+    "F21": {
+      "path": "skills/rl-diagnose/references/rules.md",
+      "sha256": "6284d49c73d0311290a3ea12a68c30c72743941e627952a2477ae33ca9eba0c5"
+    },
+    "E001": {
+      "path": "skills/rl-diagnose/references/rules.md",
+      "sha256": "ac0797a007a2f2e84a0ca73107ce5ab7b94a67996d707be964f5f6c9b03f04eb"
+    },
+    "E002": {
+      "path": "skills/rl-diagnose/references/rules.md",
+      "sha256": "104fd4c7dd58a553e60a3a33e91632edc601344928e04bb6f670521133e87061"
+    },
+    "E004": {
+      "path": "skills/rl-diagnose/references/rules.md",
+      "sha256": "6a20c96056344d0eae56d6893ab60b157b97d9a7d3c491675c7b83195762534f"
+    },
+    "E005": {
+      "path": "skills/rl-diagnose/references/rules.md",
+      "sha256": "5e1da898ff007ac408559a11c84f012faa1a9a0739ab1d4b2b9e9e635d026a5e"
+    },
+    "F09": {
+      "path": "skills/trial-review/references/rules.md",
+      "sha256": "1745831003225492228636e34b90f505912f6b5720c9a9ca293088c6859ee597"
+    },
+    "E003": {
+      "path": "skills/trial-review/references/rules.md",
+      "sha256": "df1e1a7de53067c222948477df7ca461770e777d9e106b1d44f393fecc81f30f"
+    },
+    "M02": {
+      "path": "skills/memory-maintain/references/rules.md",
+      "sha256": "7f4406b4c8d33fab0cb37707f00e91bdd2d4e25a78a7a0c23fca43fb8372738d"
+    },
+    "M03": {
+      "path": "skills/memory-maintain/references/rules.md",
+      "sha256": "25ec412b385f6e1c3d2f0027215265ed0885efab78e6afd3fd8f3e299e6f2fdd"
+    },
+    "F16": {
+      "path": "skills/runtime-repair/references/rules.md",
+      "sha256": "69df3b0d8e40823f7dd3f63b3a1d5d2e15c4cde565c8eca5e943a8034c2466f8"
+    }
+  },
+  "stages": {
+    "memory-retrieve": {
+      "entry": "skills/memory-retrieve/SKILL.md",
+      "references": [
+        "skills/memory-retrieve/references/rules.md"
+      ],
+      "execution": "integrated"
+    },
+    "rl-diagnose": {
+      "entry": "skills/rl-diagnose/SKILL.md",
+      "references": [
+        "skills/rl-diagnose/references/rules.md"
+      ],
+      "execution": "integrated"
+    },
+    "reward-revise": {
+      "entry": "skills/reward-revise/SKILL.md",
+      "references": [
+        "skills/reward-revise/references/rules.md"
+      ],
+      "execution": "integrated"
+    },
+    "course-reward-redesign": {
+      "entry": "skills/course-reward-redesign/SKILL.md",
+      "references": [
+        "skills/course-reward-redesign/references/rules.md"
+      ],
+      "execution": "integrated"
+    },
+    "trial-review": {
+      "entry": "skills/trial-review/SKILL.md",
+      "references": [
+        "skills/trial-review/references/rules.md"
+      ],
+      "execution": "integrated"
+    },
+    "memory-maintain": {
+      "entry": "skills/memory-maintain/SKILL.md",
+      "references": [
+        "skills/memory-maintain/references/rules.md"
+      ],
+      "execution": "integrated"
+    },
+    "runtime-repair": {
+      "entry": "skills/runtime-repair/SKILL.md",
+      "references": [
+        "skills/runtime-repair/references/rules.md"
+      ],
+      "execution": "integrated"
+    }
+  }
+}

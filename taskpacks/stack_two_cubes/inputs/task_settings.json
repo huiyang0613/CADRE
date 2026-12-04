@@ -1,0 +1,13 @@
+{
+  "schema": "cadre.task_settings.v1",
+  "environments": 4096,
+  "updates": 5000,
+  "physics": {
+    "gpu_total_aggregate_pairs_capacity": 262144,
+    "gpu_max_rigid_patch_count": 1048576
+  },
+  "stack_cubes": [
+    "cube_1",
+    "cube_2"
+  ]
+}

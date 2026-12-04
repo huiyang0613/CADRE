@@ -1,0 +1,68 @@
+{
+  "schema": "cadre.config_provenance.v1",
+  "config_sha256": "73769e80548821e941d10d8ee114ed4a642afc3f0efa741083fec817755c2cdf",
+  "method_profile": {
+    "path": "configs/method/cadre_v1.json",
+    "sha256": "a04ce7259dfef08999b2d6aea36fc6fc8c0bb624557c337c39b90ce6d0441502"
+  },
+  "taskpack": {
+    "path": "taskpacks/insert_drawer",
+    "task_settings_sha256": "8b1c119c56da54bb560906f9247f5338fbf392189d5afa231e05490267d65146"
+  },
+  "shared_initialization": {
+    "path": "initializations/insert_drawer/init_1",
+    "r0_sha256": "08fc684e2b7cf53a760db6a9bf7166842c408f5b9c4e74420c1aa85adfc04b8c",
+    "courses_sha256": "6abd62620387c67cd0f9862f2afe15d76e17187401171e0b830c1d34da128095"
+  },
+  "initial_reward_identity_checks": [
+    {
+      "path": "configs/tasks/insert_drawer/initialization/initial_descriptors.json",
+      "sha256": "08fc684e2b7cf53a760db6a9bf7166842c408f5b9c4e74420c1aa85adfc04b8c"
+    }
+  ],
+  "initial_reward_canonical_sha256": "4376bc7e67b7d0b25df4177167c486d9bfa6830d3a7b8f403aa414c4530b2dde",
+  "initialization": {
+    "policy": "fresh",
+    "update": 0,
+    "checkpoint": null,
+    "memory_imported": false
+  },
+  "initial_states": {
+    "official": {
+      "path": "taskpacks/insert_drawer/inputs/initial_states/official.json",
+      "sha256": "02ae996b05be01bb07d31ed6bd5de6d829e9732b6f7056042a124cbfd5429610",
+      "rows": 50
+    },
+    "validation": {
+      "path": "taskpacks/insert_drawer/inputs/initial_states/validation.json",
+      "sha256": "d71c8726c829e6878f1c79a90e2382925fb173932423fd4a71aa26d908a7cb74",
+      "rows": 50
+    },
+    "test": {
+      "path": "taskpacks/insert_drawer/inputs/initial_states/test.json",
+      "sha256": "dca417fb133722f4ed90989aa0f93686761e367114b6903821c6da48fabf05ea",
+      "rows": 4096
+    },
+    "reset_bank": {
+      "path": "taskpacks/insert_drawer/inputs/initial_states/reset_bank.json",
+      "sha256": "826d5e40d6bf5f7245ef204d7904a59bee1499eed17b5a9541aee5c6a18aa9a1",
+      "rows": 540
+    }
+  },
+  "observation_dimension": 60,
+  "placement": {
+    "main": "cuda:0",
+    "trials": [
+      "cuda:1",
+      "cuda:2"
+    ],
+    "envs_per_task": 2048,
+    "updates": 10200,
+    "seed": 42
+  },
+  "ablation": null,
+  "success_contract": {
+    "path": "taskpacks/insert_drawer/inputs/native_success.json",
+    "sha256": "f91317984858353adb916340a3b9814661992a45dcb79757bab07e3f26fac8b2"
+  }
+}

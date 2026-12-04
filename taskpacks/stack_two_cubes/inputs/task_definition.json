@@ -1,0 +1,6 @@
+{
+  "task_id": "Isaac-Stack-Cube-Franka-v0",
+  "suite": "isaaclab",
+  "instruction": "Stack the red cube (cube_2) on the blue cube (cube_1) and open the gripper to release it.",
+  "index": 0
+}

@@ -1,0 +1,810 @@
+{
+  "schema": "cadre.agent_memory.regression_fixture.v1",
+  "purpose": "Captured public completed1400 memory summary; no checkpoint, trajectory, or private reasoning.",
+  "source": {
+    "summary_sha256": "fd6fa3f1b2897d9c2d5b85266f62becc8ec28aa6255985afd2b6d0f23d035adf",
+    "event_sha256": "01e2fc9af7e7e048cd30aade45820479083a090d911316cf9525b7b5659751f1",
+    "payload_sha256": "d19da7aede57ae97bdd986b22afe606ee222a606341c7e4e95623efec67cce27",
+    "update": 1400
+  },
+  "v1_summary": {
+    "activation_status": "not_activated",
+    "admission_status": "not_requested",
+    "cases": [
+      {
+        "alternative_causes": "Witness sensitivity, pose oscillation and supported pinching remain plausible. Contact presence alone cannot establish an adequate grasp or a constraint contradiction.",
+        "blocked": true,
+        "blocked_condition": {
+          "expected": "Retain the open-alignment witness and sufficient recognized closing travel when bilateral contact occurs.",
+          "observed": "At 1100, the evaluated expression is true only at step 13 within steps 9\u201319. At 14, capture_geometry_now and event_open_alignment become false and recognized closing travel resets to 0.0. Bilateral contact begins at 15, after closing eligibility ends.",
+          "pointer": "/definitions/event_closing",
+          "source": "program"
+        },
+        "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/closure_witness_loss",
+        "classification": "policy_learning",
+        "evidence_refs": {
+          "count": 11,
+          "sha256": "0ee9fa45acec0668cd38b1cbc1bcc29b41b59d4f218e2594acdfc89b4de8d7a4",
+          "step_ranges": {
+            "update_001100/task_000_episode_000.jsonl.gz": [
+              [
+                9,
+                19
+              ]
+            ]
+          }
+        },
+        "evidence_windows": [
+          {
+            "end_step": 19,
+            "evidence_refs": {
+              "count": 11,
+              "sha256": "0ee9fa45acec0668cd38b1cbc1bcc29b41b59d4f218e2594acdfc89b4de8d7a4",
+              "step_ranges": {
+                "update_001100/task_000_episode_000.jsonl.gz": [
+                  [
+                    9,
+                    19
+                  ]
+                ]
+              }
+            },
+            "start_step": 9,
+            "update": 1100
+          }
+        ],
+        "expected_online_effect": "Keep the reward. Actual-wrapper replay drops potential from 0.3500000238418579 at 13 to 0.02420618012547493 at 14, with reward -0.3262779712677002. This confirms credit loss without demonstrating a beneficial shaping change.",
+        "hypothesis": "Capture loss during closure clears the witness; returning geometry at a smaller aperture cannot restore the open witness.",
+        "physical_observation": "Measured aperture falls from 1.0 at 12 to 0.7419344186782837 at 13 and 0.5165086984634399 at 14. Both fingers contact the bottle from 15 through 19; sustained carry is unverified.",
+        "revision": {
+          "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/closure_witness_loss",
+          "decision": "keep",
+          "edit_paths": [],
+          "falsification": "Continuously valid capture, a retained open witness and sufficient recognized travel with event_closing false would contradict the timing account. Recognized closing plus bilateral contact with event_bilateral_contact false would contradict the prior contact-gating account. Verified carry during rejected closure would motivate a separate event review.",
+          "hypothesis": "Capture loss clears the open witness before bilateral contact. This matches the prior timing hypothesis. Competing explanations include sensitive capture continuity, pose oscillation and a supported pinch that would fail during ascent. Contact alone does not demonstrate an adequate grasp.",
+          "native_expectation": "Recognized closure creates an upstream opportunity. Native success still requires transport and containment in the unchanged basket site.",
+          "observation": "The supplied review reports recognized closing at update_001100/task_000_episode_000.jsonl.gz:13, followed by capture/open-witness loss and zero recognized travel at update_001100/task_000_episode_000.jsonl.gz:14. Bilateral contact begins at update_001100/task_000_episode_000.jsonl.gz:15 and persists through update_001100/task_000_episode_000.jsonl.gz:19. Replay potential falls from approximately 0.35 to 0.02420618 at step 14, producing reward approximately -0.326278.",
+          "phase_expectation": "Maintaining capture while open and through at least 0.002 m of recognized closure should permit closing. Overlapping bilateral contact and relative motion within the fixed tolerance for three consecutive observations should then permit stability; physical attachment remains to be tested.",
+          "reason": "Prior closure keep criterion: no continuously eligible capture/open-witness sequence with sufficient travel and falsely rejected closing is reported. Prior libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/contact_coordination_loss keep criterion: recognized closing and bilateral contact still lack overlap, so its predicate-contradiction criterion is unmet. Preserving the witness across capture loss or removing closing prerequisites would require unsupported event-definition changes; no soft substitute is proposed."
+        },
+        "stage_id": "stage_01",
+        "task_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket",
+        "template_id": "grasp_object.contact_verified.v1"
+      },
+      {
+        "alternative_causes": "Capture geometry, witness continuity, rotation or relative-motion conditions could contribute. Persistent contact can also be supported pinching. The requested diagnostics and expression trace were denied and provide no evidence.",
+        "blocked": true,
+        "blocked_condition": {
+          "expected": "Determine which evaluated prerequisite ends recognized holding before attributing the loss to physical retention or constraint mismatch.",
+          "observed": "At 1400, holding and potential remain true/0.75 through 85, then become false/0.0 at 86. Physical bilateral contact continues throughout 81\u201391 and the terminal window. Replay reward at 86 is -0.75.",
+          "pointer": "",
+          "source": "program"
+        },
+        "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/hold_recognition_loss",
+        "classification": "unresolved",
+        "evidence_refs": {
+          "count": 18,
+          "sha256": "a5904b12ef2b02432decfff244cdd40cf06f76529f8afe171c4cda657ea5757b",
+          "step_ranges": {
+            "update_001400/task_000_episode_000.jsonl.gz": [
+              [
+                81,
+                91
+              ],
+              [
+                294,
+                300
+              ]
+            ]
+          }
+        },
+        "evidence_windows": [
+          {
+            "end_step": 91,
+            "evidence_refs": {
+              "count": 11,
+              "sha256": "e5d89df61ba9caeabea620ff9426a764c598ff63f361f9f7d8d112204459dc76",
+              "step_ranges": {
+                "update_001400/task_000_episode_000.jsonl.gz": [
+                  [
+                    81,
+                    91
+                  ]
+                ]
+              }
+            },
+            "start_step": 81,
+            "update": 1400
+          },
+          {
+            "end_step": 300,
+            "evidence_refs": {
+              "count": 7,
+              "sha256": "95ea56b2cf23454287ff91b0c0e2be7d65a0884286808c95f237eb9bf4810a1d",
+              "step_ranges": {
+                "update_001400/task_000_episode_000.jsonl.gz": [
+                  [
+                    294,
+                    300
+                  ]
+                ]
+              }
+            },
+            "start_step": 294,
+            "update": 1400
+          }
+        ],
+        "expected_online_effect": "Retain the reward and record the unresolved recognition loss. Exact prerequisite traces and independent carry observations are needed before considering any intervention.",
+        "hypothesis": "Loss of a recognition prerequisite is plausible, but its specific cause is unlocalized.",
+        "physical_observation": "Closing commands remain positive and aperture stays approximately 0.34\u20130.35. The bottle remains near its tabletop position; verified carry is absent.",
+        "revision": {
+          "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/hold_recognition_loss",
+          "decision": "keep",
+          "edit_paths": [],
+          "falsification": "All evaluated recognition prerequisites remaining valid while hold_valid becomes false would contradict the prerequisite-failure account. Verified sustained carry during rejection would favor event inadequacy. A measured relative-motion violation would weaken a witness-only explanation; separation or slipping would favor a physical-retention explanation.",
+          "hypothesis": "A recognition prerequisite may fail while contact persists. Capture/witness loss, excessive relative motion and supported pinching remain competing explanations. The exact prerequisite failure is unlocalized; the prior closure-continuity explanation cannot be transferred to this window as an established fact.",
+          "native_expectation": "Restored holding recognition alone does not predict native containment; successful lift, transport and placement remain necessary observations.",
+          "observation": "The supplied review reports holding and potential 0.75 through update_001400/task_000_episode_000.jsonl.gz:85, followed by holding=false, potential=0 and replay reward=-0.75 at update_001400/task_000_episode_000.jsonl.gz:86. Bilateral contact continues through update_001400/task_000_episode_000.jsonl.gz:91 with closing commands and aperture approximately 0.34\u20130.35. Verified carry is absent.",
+          "phase_expectation": "Closed-gripper ascent should be assessed for bottle co-motion, support loss and continued recognized stability. Persistent tabletop bilateral contact predicts neither attachment nor lifting.",
+          "reason": "Insufficient evidence to distinguish recognition loss from inadequate physical retention. This is an additional current case without a corresponding prior case-specific prediction. The requested step-86 capture, witness and relative-motion traces were not delivered. Changing those predicates or temporal registers is outside shaping-only scope."
+        },
+        "stage_id": "stage_01",
+        "task_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket",
+        "template_id": "grasp_object.contact_verified.v1"
+      },
+      {
+        "alternative_causes": "Slip, collisions, control response and base lift prerequisites remain unresolved. Program holding is true at 54\u201355 while base hold/enclosure gates are false; this disagreement does not demonstrate erroneous rejection of verified carry.",
+        "blocked": true,
+        "blocked_condition": {
+          "expected": "Reach the fixed lift threshold while retaining recognized relative stability.",
+          "observed": "At 1200, expanded base lift_m is 0.0 at 54, 0.002280503511428833 at 55 and 0.0 throughout 56\u201364. Required lift is 0.03749999776482582.",
+          "pointer": "/details/lift_m",
+          "source": "base"
+        },
+        "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/lift_not_attempted",
+        "classification": "policy_learning",
+        "evidence_refs": {
+          "count": 34,
+          "sha256": "984d238014b0b2b4a0c9839190c05d5ace2c975f9bee95a328008ec6375ca903",
+          "step_ranges": {
+            "update_001000/task_000_episode_000.jsonl.gz": [
+              [
+                294,
+                300
+              ]
+            ],
+            "update_001200/task_000_episode_000.jsonl.gz": [
+              [
+                45,
+                64
+              ]
+            ],
+            "update_001300/task_000_episode_000.jsonl.gz": [
+              [
+                294,
+                300
+              ]
+            ]
+          }
+        },
+        "evidence_windows": [
+          {
+            "end_step": 55,
+            "evidence_refs": {
+              "count": 11,
+              "sha256": "67448c8d177c9a98ff1d8ccf3eb2a5bffb849bfdfdcb31f5f4b12c9ed2037588",
+              "step_ranges": {
+                "update_001200/task_000_episode_000.jsonl.gz": [
+                  [
+                    45,
+                    55
+                  ]
+                ]
+              }
+            },
+            "start_step": 45,
+            "update": 1200
+          },
+          {
+            "end_step": 64,
+            "evidence_refs": {
+              "count": 11,
+              "sha256": "5317a95097aa3ec0ca9fab3a1c4e47bc661c7b6c28b8095f3b2c4dd0d0dadb28",
+              "step_ranges": {
+                "update_001200/task_000_episode_000.jsonl.gz": [
+                  [
+                    54,
+                    64
+                  ]
+                ]
+              }
+            },
+            "start_step": 54,
+            "update": 1200
+          },
+          {
+            "end_step": 300,
+            "evidence_refs": {
+              "count": 7,
+              "sha256": "da1c9a683a9fc9434cac761172d68314ef45e5ad8de3b7adca466b452be46835",
+              "step_ranges": {
+                "update_001000/task_000_episode_000.jsonl.gz": [
+                  [
+                    294,
+                    300
+                  ]
+                ]
+              }
+            },
+            "start_step": 294,
+            "update": 1000
+          },
+          {
+            "end_step": 300,
+            "evidence_refs": {
+              "count": 7,
+              "sha256": "9a38316b9cd0730f8399f4189632aa97ab4beb7ef2aea6e8e73ba1293eb2a178",
+              "step_ranges": {
+                "update_001300/task_000_episode_000.jsonl.gz": [
+                  [
+                    294,
+                    300
+                  ]
+                ]
+              }
+            },
+            "start_step": 294,
+            "update": 1300
+          }
+        ],
+        "expected_online_effect": "Keep current credit shaping. The lift course consumes weighted credits, so a total_score-only edit would not change its learner signal. Future closed-gripper ascent with measured support loss and sustained co-motion would distinguish policy coordination from physical or base-evaluator failure.",
+        "hypothesis": "Inadequate retained upward attempts and release/ascent coordination plausibly block lifting. The broader claim that no upward motion occurs needs qualification.",
+        "physical_observation": "At 1200 steps 45\u201355, bilateral contact and interpreted holding persist while every z command is negative. Positive z commands begin at 56 together with opening; aperture rises from 0.380562961101532 to 0.6389384269714355 and both contacts disappear. Gripper ascent continues through 61 without sustained bottle ascent. Updates 1000 and 1300 end with bilateral contact, nearly stationary positions and z=-1.",
+        "revision": {
+          "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/lift_not_attempted",
+          "decision": "keep",
+          "edit_paths": [],
+          "falsification": "Repeated coordinated upward attempts that move the gripper while the bottle remains supported or slips would refute inadequate attempts as the sole explanation. Verified retained carry meeting the fixed lift obligation while the evaluator rejects it would favor a separate base/event review. Ascent after opening does not satisfy the retained-attempt criterion.",
+          "hypothesis": "Inadequate retained upward attempts and release/ascent coordination plausibly block lifting. Current ascent observations qualify the prior literal no-upward-motion explanation. Slip, collisions, controller response and base lift prerequisites remain alternatives; program stability and base hold/enclosure disagreement does not establish erroneous rejection of carry.",
+          "native_expectation": "A verified lift would create placement opportunity. Native containment improvement remains unproven and must be evaluated separately.",
+          "observation": "The supplied review reports bilateral contact and interpreted holding with negative z commands throughout steps 45\u201355 at update 1200. Legacy lift_m reaches only 0.0022805035 at update_001200/task_000_episode_000.jsonl.gz:55 against required_lift_m=0.0374999978. Positive z commands, opening and contact loss coincide at update_001200/task_000_episode_000.jsonl.gz:56; gripper ascent continues through update_001200/task_000_episode_000.jsonl.gz:61 without verified sustained bottle ascent. Terminal windows at updates 1000 and 1300 report nearly stationary contact with z=-1.",
+          "phase_expectation": "After recognized stability, coordinated ascent with retained contact should produce gripper/bottle co-motion and support loss if the grasp is adequate. Maintaining stability while the frozen base lift input reaches its threshold should permit the existing lift event and completion gate.",
+          "reason": "Prior lift keep review: insufficient_evidence against its discriminating criterion because repeated upward attempts with retained contact/stability are unobserved. Prior contact_coordination_loss review: opening and contact loss share the sampled step 56, so their causal order is unknown; repeated slipping during coordinated eligible ascent remains untested. The current course already consumes gated lifting_credit. Altering base prerequisites or hard lifting semantics would be unsupported; the evidence does not select a sufficiently discriminating shaping revision."
+        },
+        "stage_id": "stage_01",
+        "task_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket",
+        "template_id": "grasp_object.contact_verified.v1"
+      },
+      {
+        "alternative_causes": "Placement calibration and native-containment agreement remain unknown because no placement boundary was exercised.",
+        "blocked": true,
+        "blocked_condition": {
+          "expected": "Upstream completion must create a placement-stage opportunity.",
+          "observed": "Stage_01 completion is false throughout every recorded episode; stage_02 has 0/300 dependency-open steps at all five checkpoints.",
+          "pointer": "",
+          "source": "program"
+        },
+        "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_02/no_dependency_opportunity",
+        "classification": "unresolved",
+        "evidence_refs": {
+          "count": 35,
+          "sha256": "75c63ceef51e6d0569c4e64281bdaba44f2bd2da52d0179f5a3ce2a44c53ef13",
+          "step_ranges": {
+            "update_001000/task_000_episode_000.jsonl.gz": [
+              [
+                294,
+                300
+              ]
+            ],
+            "update_001100/task_000_episode_000.jsonl.gz": [
+              [
+                294,
+                300
+              ]
+            ],
+            "update_001200/task_000_episode_000.jsonl.gz": [
+              [
+                294,
+                300
+              ]
+            ],
+            "update_001300/task_000_episode_000.jsonl.gz": [
+              [
+                294,
+                300
+              ]
+            ],
+            "update_001400/task_000_episode_000.jsonl.gz": [
+              [
+                294,
+                300
+              ]
+            ]
+          }
+        },
+        "evidence_windows": [
+          {
+            "end_step": 300,
+            "evidence_refs": {
+              "count": 7,
+              "sha256": "da1c9a683a9fc9434cac761172d68314ef45e5ad8de3b7adca466b452be46835",
+              "step_ranges": {
+                "update_001000/task_000_episode_000.jsonl.gz": [
+                  [
+                    294,
+                    300
+                  ]
+                ]
+              }
+            },
+            "start_step": 294,
+            "update": 1000
+          },
+          {
+            "end_step": 300,
+            "evidence_refs": {
+              "count": 7,
+              "sha256": "78ee01abeec730114a3fce4685e833debb7027a06c7a1480e201a00763ef8761",
+              "step_ranges": {
+                "update_001100/task_000_episode_000.jsonl.gz": [
+                  [
+                    294,
+                    300
+                  ]
+                ]
+              }
+            },
+            "start_step": 294,
+            "update": 1100
+          },
+          {
+            "end_step": 300,
+            "evidence_refs": {
+              "count": 7,
+              "sha256": "97404e806ecc0591a192b341c2cc6d17b2e82b5b3b47007457bab8613420f2e2",
+              "step_ranges": {
+                "update_001200/task_000_episode_000.jsonl.gz": [
+                  [
+                    294,
+                    300
+                  ]
+                ]
+              }
+            },
+            "start_step": 294,
+            "update": 1200
+          },
+          {
+            "end_step": 300,
+            "evidence_refs": {
+              "count": 7,
+              "sha256": "9a38316b9cd0730f8399f4189632aa97ab4beb7ef2aea6e8e73ba1293eb2a178",
+              "step_ranges": {
+                "update_001300/task_000_episode_000.jsonl.gz": [
+                  [
+                    294,
+                    300
+                  ]
+                ]
+              }
+            },
+            "start_step": 294,
+            "update": 1300
+          },
+          {
+            "end_step": 300,
+            "evidence_refs": {
+              "count": 7,
+              "sha256": "95ea56b2cf23454287ff91b0c0e2be7d65a0884286808c95f237eb9bf4810a1d",
+              "step_ranges": {
+                "update_001400/task_000_episode_000.jsonl.gz": [
+                  [
+                    294,
+                    300
+                  ]
+                ]
+              }
+            },
+            "start_step": 294,
+            "update": 1400
+          }
+        ],
+        "expected_online_effect": "Retain stage_02 configuration. It is outside the current lift-course scope and has no demonstrated opportunity.",
+        "hypothesis": "Placement is upstream blocked; its conditional learning behavior cannot be assessed.",
+        "physical_observation": "Terminal windows show the bottle outside the basket without verified transport, placement and release.",
+        "revision": {
+          "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_02/no_dependency_opportunity",
+          "decision": "keep",
+          "edit_paths": [],
+          "falsification": "An observed completed stage_01 with an open placement gate would invalidate continued no-opportunity classification for that episode. Repeatable disagreement at exercised placement boundaries would support a separate calibration review, outside this shaping-only proposal.",
+          "hypothesis": "Placement remains upstream blocked; its conditional learning behavior is unknown. The configured placement region and native containment site could disagree, but no exercised placement boundary tests that alternative.",
+          "native_expectation": "Measure the unchanged native containment predicate on actual placement opportunities. Present observations establish no placement benefit or calibration mismatch.",
+          "observation": "The supplied episode summaries report no stage_01 completion and 0/300 dependency-open placement steps at each checkpoint from 1000 through 1400. Terminal observations, including update_001000/task_000_episode_000.jsonl.gz:300 and update_001400/task_000_episode_000.jsonl.gz:300, provide no verified transport, placement and release sequence.",
+          "phase_expectation": "Confirmed upstream completion should open the existing placement gate. Subsequent transport, supported placement and release would provide evidence about placement behavior.",
+          "reason": "Prior placement keep review: the no-opportunity criterion persists, and its calibration alternative remains insufficiently tested. A zero opportunity denominator does not establish placement-policy failure. Stage_02 is outside the allowed lift-course scope; retain its base complete output, dependency and geometry."
+        },
+        "stage_id": "stage_02",
+        "task_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket",
+        "template_id": "place_container.v2"
+      }
+    ],
+    "current_course": {
+      "allowed_stage_ids": [
+        "stage_01"
+      ],
+      "course": "lift",
+      "course_index": 2,
+      "course_started_update": 400,
+      "evaluation_protocol_hash": "00f1a883ae5175a41b2a0e94f97d93ddcdf6aead653ab94058dbb9206759cc32",
+      "reference_descriptor_hash": "4be0cffced968069b634f0ff94b87d69402438ad1780848847432b1fe586e3b7",
+      "reset": {
+        "bank_hash": "1672c22dbd4c013f9bf75225302a547041817d2748b4618bdd2d18917fe6ad36",
+        "distance_m": [
+          0.05,
+          0.1
+        ],
+        "distribution": {
+          "evaluation_xy_ranges_m": {
+            "alphabet_soup_1": [
+              [
+                -0.15,
+                -0.15
+              ],
+              [
+                0.05999999999999999,
+                0.06
+              ]
+            ],
+            "basket_1": [
+              [
+                -0.015000000000000001,
+                0.015000000000000001
+              ],
+              [
+                0.24500000000000002,
+                0.275
+              ]
+            ],
+            "cream_cheese_1": [
+              [
+                0.095,
+                0.10500000000000001
+              ],
+              [
+                -0.20500000000000002,
+                -0.195
+              ]
+            ],
+            "ketchup_1": [
+              [
+                -0.12,
+                -0.12
+              ],
+              [
+                -0.24000000000000002,
+                -0.24
+              ]
+            ],
+            "milk_1": [
+              [
+                0.145,
+                0.155
+              ],
+              [
+                0.025,
+                0.034999999999999996
+              ]
+            ],
+            "salad_dressing_1": [
+              [
+                0.05,
+                0.05000000000000001
+              ],
+              [
+                -0.1,
+                -0.1
+              ]
+            ],
+            "tomato_sauce_1": [
+              [
+                -0.2,
+                -0.2
+              ],
+              [
+                -0.08000000000000002,
+                -0.08
+              ]
+            ]
+          },
+          "gripper": {
+            "official_position_m": 0.020833,
+            "open_position_m": 0.04,
+            "remaining_fraction": "uniform between official half-open and Isaac fully open",
+            "training_official_fraction": 0.3,
+            "training_open_fraction": 0.2
+          },
+          "mode": "libero_scene_distribution_v1",
+          "original_robot": {
+            "evaluation_noise_std_rad": 0.02,
+            "noise_clip_rad": 0.08,
+            "nominal_arm_qpos": [
+              0.0,
+              -0.161037389,
+              0.0,
+              -2.44459747,
+              0.0,
+              2.2267522,
+              0.7853981633974483
+            ],
+            "training_noise_std_rad": 0.03
+          },
+          "profile_hash": "b5f67edb39b771711037c20800d8c4c560f7b6192825fd7cc3b57127ae4bf529",
+          "test_snapshots_used_for_training": false,
+          "training_xy_ranges_m": {
+            "alphabet_soup_1": [
+              [
+                -0.15,
+                -0.15
+              ],
+              [
+                0.05999999999999999,
+                0.06
+              ]
+            ],
+            "basket_1": [
+              [
+                -0.025,
+                0.025
+              ],
+              [
+                0.23500000000000001,
+                0.28500000000000003
+              ]
+            ],
+            "cream_cheese_1": [
+              [
+                0.09000000000000001,
+                0.11
+              ],
+              [
+                -0.21000000000000002,
+                -0.19
+              ]
+            ],
+            "ketchup_1": [
+              [
+                -0.12,
+                -0.12
+              ],
+              [
+                -0.24000000000000002,
+                -0.24
+              ]
+            ],
+            "milk_1": [
+              [
+                0.13999999999999999,
+                0.16
+              ],
+              [
+                0.019999999999999997,
+                0.04
+              ]
+            ],
+            "salad_dressing_1": [
+              [
+                0.05,
+                0.05000000000000001
+              ],
+              [
+                -0.1,
+                -0.1
+              ]
+            ],
+            "tomato_sauce_1": [
+              [
+                -0.2,
+                -0.2
+              ],
+              [
+                -0.08000000000000002,
+                -0.08
+              ]
+            ]
+          }
+        },
+        "evaluation": "Independent native-sampler scene layouts; held-out current-distance demo arms and a separate native-distribution original-arm cohort. Fixed 50 test states are not sampled.",
+        "id": "near",
+        "level_index": 0,
+        "started_update": 0,
+        "training_original_fraction": 0.3
+      },
+      "target": "lift",
+      "target_success_rate": 0.8
+    },
+    "decision": "keep",
+    "descriptor_hash": "4be0cffced968069b634f0ff94b87d69402438ad1780848847432b1fe586e3b7",
+    "event_id": "00000011_a56c84adfe5768dd",
+    "event_key": "completed_feedback:de481ddf2a37bd8e77af1fa515c8596d4373c9764c6ec894b64c119942ec8728",
+    "kind": "completed_feedback",
+    "online_learning_validated": false,
+    "parent_descriptor_hash": "4be0cffced968069b634f0ff94b87d69402438ad1780848847432b1fe586e3b7",
+    "payload_sha256": "d19da7aede57ae97bdd986b22afe606ee222a606341c7e4e95623efec67cce27",
+    "prior_issue_reviews": [
+      {
+        "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/closure_witness_loss",
+        "criterion_comparison": "The timing explanation recurs at 1100: recognized closing succeeds at 13, then capture/witness loss at 14 precedes bilateral contact at 15. No observed instance has continuously valid capture, a retained open witness and sufficient recognized travel with event_closing still false. Verified carry during rejected closure remains unobserved.",
+        "evidence_refs": [
+          "update_001100/task_000_episode_000.jsonl.gz:9",
+          "update_001100/task_000_episode_000.jsonl.gz:10",
+          "update_001100/task_000_episode_000.jsonl.gz:11",
+          "update_001100/task_000_episode_000.jsonl.gz:12",
+          "update_001100/task_000_episode_000.jsonl.gz:13",
+          "update_001100/task_000_episode_000.jsonl.gz:14",
+          "update_001100/task_000_episode_000.jsonl.gz:15",
+          "update_001100/task_000_episode_000.jsonl.gz:16",
+          "update_001100/task_000_episode_000.jsonl.gz:17",
+          "update_001100/task_000_episode_000.jsonl.gz:18",
+          "update_001100/task_000_episode_000.jsonl.gz:19"
+        ],
+        "resolution": "unresolved",
+        "task_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket"
+      },
+      {
+        "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/contact_coordination_loss",
+        "criterion_comparison": "At 1100, closing is recognized only at 13 and bilateral contact begins at 15; event_bilateral_contact=false therefore has no overlapping-input contradiction. At 1200, contact and holding persist through 55, then opening and contact loss share step 56. This cannot establish that slipping preceded opening or that repeated coordinated upward attempts failed physically.",
+        "evidence_refs": [
+          "update_001100/task_000_episode_000.jsonl.gz:9",
+          "update_001100/task_000_episode_000.jsonl.gz:10",
+          "update_001100/task_000_episode_000.jsonl.gz:11",
+          "update_001100/task_000_episode_000.jsonl.gz:12",
+          "update_001100/task_000_episode_000.jsonl.gz:13",
+          "update_001100/task_000_episode_000.jsonl.gz:14",
+          "update_001100/task_000_episode_000.jsonl.gz:15",
+          "update_001100/task_000_episode_000.jsonl.gz:16",
+          "update_001100/task_000_episode_000.jsonl.gz:17",
+          "update_001100/task_000_episode_000.jsonl.gz:18",
+          "update_001100/task_000_episode_000.jsonl.gz:19",
+          "update_001200/task_000_episode_000.jsonl.gz:45",
+          "update_001200/task_000_episode_000.jsonl.gz:46",
+          "update_001200/task_000_episode_000.jsonl.gz:47",
+          "update_001200/task_000_episode_000.jsonl.gz:48",
+          "update_001200/task_000_episode_000.jsonl.gz:49",
+          "update_001200/task_000_episode_000.jsonl.gz:50",
+          "update_001200/task_000_episode_000.jsonl.gz:51",
+          "update_001200/task_000_episode_000.jsonl.gz:52",
+          "update_001200/task_000_episode_000.jsonl.gz:53",
+          "update_001200/task_000_episode_000.jsonl.gz:54",
+          "update_001200/task_000_episode_000.jsonl.gz:55",
+          "update_001200/task_000_episode_000.jsonl.gz:56",
+          "update_001200/task_000_episode_000.jsonl.gz:57",
+          "update_001200/task_000_episode_000.jsonl.gz:58",
+          "update_001200/task_000_episode_000.jsonl.gz:59",
+          "update_001200/task_000_episode_000.jsonl.gz:60",
+          "update_001200/task_000_episode_000.jsonl.gz:61",
+          "update_001200/task_000_episode_000.jsonl.gz:62",
+          "update_001200/task_000_episode_000.jsonl.gz:63",
+          "update_001200/task_000_episode_000.jsonl.gz:64"
+        ],
+        "resolution": "unresolved",
+        "task_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket"
+      },
+      {
+        "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_01/lift_not_attempted",
+        "criterion_comparison": "Upward commands and measured ascent occur at 1200 steps 56\u201361 after prior recognized stability, qualifying the earlier no-attempt explanation. However, they begin together with opening/contact loss; retained steps 45\u201355 have negative z commands. Repeated retained upward attempts and verified carry rejected by the lift evaluator are not demonstrated, leaving the original physical/control/base alternatives inconclusive.",
+        "evidence_refs": [
+          "update_001200/task_000_episode_000.jsonl.gz:45",
+          "update_001200/task_000_episode_000.jsonl.gz:46",
+          "update_001200/task_000_episode_000.jsonl.gz:47",
+          "update_001200/task_000_episode_000.jsonl.gz:48",
+          "update_001200/task_000_episode_000.jsonl.gz:49",
+          "update_001200/task_000_episode_000.jsonl.gz:50",
+          "update_001200/task_000_episode_000.jsonl.gz:51",
+          "update_001200/task_000_episode_000.jsonl.gz:52",
+          "update_001200/task_000_episode_000.jsonl.gz:53",
+          "update_001200/task_000_episode_000.jsonl.gz:54",
+          "update_001200/task_000_episode_000.jsonl.gz:55",
+          "update_001200/task_000_episode_000.jsonl.gz:56",
+          "update_001200/task_000_episode_000.jsonl.gz:57",
+          "update_001200/task_000_episode_000.jsonl.gz:58",
+          "update_001200/task_000_episode_000.jsonl.gz:59",
+          "update_001200/task_000_episode_000.jsonl.gz:60",
+          "update_001200/task_000_episode_000.jsonl.gz:61",
+          "update_001200/task_000_episode_000.jsonl.gz:62",
+          "update_001200/task_000_episode_000.jsonl.gz:63",
+          "update_001200/task_000_episode_000.jsonl.gz:64"
+        ],
+        "resolution": "insufficient_evidence",
+        "task_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket"
+      },
+      {
+        "case_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket/stage_02/no_dependency_opportunity",
+        "criterion_comparison": "The original no-opportunity criterion persists: no stage_01 completion or open placement dependency gate occurs at any checkpoint. No exercised placement boundary tests the calibration alternative.",
+        "evidence_refs": [
+          "update_001000/task_000_episode_000.jsonl.gz:294",
+          "update_001000/task_000_episode_000.jsonl.gz:295",
+          "update_001000/task_000_episode_000.jsonl.gz:296",
+          "update_001000/task_000_episode_000.jsonl.gz:297",
+          "update_001000/task_000_episode_000.jsonl.gz:298",
+          "update_001000/task_000_episode_000.jsonl.gz:299",
+          "update_001000/task_000_episode_000.jsonl.gz:300",
+          "update_001100/task_000_episode_000.jsonl.gz:294",
+          "update_001100/task_000_episode_000.jsonl.gz:295",
+          "update_001100/task_000_episode_000.jsonl.gz:296",
+          "update_001100/task_000_episode_000.jsonl.gz:297",
+          "update_001100/task_000_episode_000.jsonl.gz:298",
+          "update_001100/task_000_episode_000.jsonl.gz:299",
+          "update_001100/task_000_episode_000.jsonl.gz:300",
+          "update_001200/task_000_episode_000.jsonl.gz:294",
+          "update_001200/task_000_episode_000.jsonl.gz:295",
+          "update_001200/task_000_episode_000.jsonl.gz:296",
+          "update_001200/task_000_episode_000.jsonl.gz:297",
+          "update_001200/task_000_episode_000.jsonl.gz:298",
+          "update_001200/task_000_episode_000.jsonl.gz:299",
+          "update_001200/task_000_episode_000.jsonl.gz:300",
+          "update_001300/task_000_episode_000.jsonl.gz:294",
+          "update_001300/task_000_episode_000.jsonl.gz:295",
+          "update_001300/task_000_episode_000.jsonl.gz:296",
+          "update_001300/task_000_episode_000.jsonl.gz:297",
+          "update_001300/task_000_episode_000.jsonl.gz:298",
+          "update_001300/task_000_episode_000.jsonl.gz:299",
+          "update_001300/task_000_episode_000.jsonl.gz:300",
+          "update_001400/task_000_episode_000.jsonl.gz:294",
+          "update_001400/task_000_episode_000.jsonl.gz:295",
+          "update_001400/task_000_episode_000.jsonl.gz:296",
+          "update_001400/task_000_episode_000.jsonl.gz:297",
+          "update_001400/task_000_episode_000.jsonl.gz:298",
+          "update_001400/task_000_episode_000.jsonl.gz:299",
+          "update_001400/task_000_episode_000.jsonl.gz:300"
+        ],
+        "resolution": "unresolved",
+        "task_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket"
+      }
+    ],
+    "prior_trial_review_completed": false,
+    "raw_event": "runs/example/memory/events/00000011_a56c84adfe5768dd.json",
+    "registry_hash": "6503f7d933b8ffea2dc1cdc42910b8ae99c87aa878b72a98c61f3e4c32943ea6",
+    "schema": "cadre.agent_memory.v1.summary",
+    "sequence": 11,
+    "source_artifacts": [
+      {
+        "path": "runs/example/feedback/update_001400/report.json",
+        "sha256": "de481ddf2a37bd8e77af1fa515c8596d4373c9764c6ec894b64c119942ec8728"
+      },
+      {
+        "path": "runs/example/feedback/update_001400/method_attempts/memory_context_v1/cases.json",
+        "sha256": "87aa43cc50240b3b3fe105017a0dfcd965bc2b5a2251b51bf1a3c3c4b5297399"
+      },
+      {
+        "path": "runs/example/feedback/update_001400/method_attempts/memory_context_v1/direct_submission/response.json",
+        "sha256": "f29dddb0f285a9cf2489eaf556f51a1fecb04b4b387d407260410963557d0bca"
+      },
+      {
+        "path": "runs/example/feedback/update_001400/method_attempts/memory_context_v1/agent_context.json",
+        "sha256": "5e6d517db740dbbf82c7d707c94410b9488cb610f9269193141a43b1a029a0df"
+      },
+      {
+        "path": "runs/example/feedback/update_001400/method_attempts/memory_context_v1/report.json",
+        "sha256": "de481ddf2a37bd8e77af1fa515c8596d4373c9764c6ec894b64c119942ec8728"
+      },
+      {
+        "path": "runs/example/feedback/update_001400/method_attempts/memory_context_v1/temporal_review.json",
+        "sha256": "034fee45c03aed404d3955097aa83a291fe9a7c909a019ee83fb96eccfbb05ee"
+      }
+    ],
+    "source_tasks": [
+      "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket"
+    ],
+    "status": "no_change",
+    "summary": "Keep the reward. Reviewed all four current cases and all four prior keep cases; prior contact_coordination_loss is reviewed within closure and lifting. One eligible prior round was included, none omitted. Current evidence comprises supplied diagnoses, program logic and a catalog of 114/1500 states; archived trajectories and videos were not newly inspected. Zero lift success does not establish a reward bug.",
+    "trial_id": null,
+    "trial_review": {
+      "online_learning_validated": false,
+      "status": "no_previous_structured_trial",
+      "update": 1400
+    },
+    "trial_spec": null,
+    "trial_status": "no_change",
+    "update": 1400
+  }
+}

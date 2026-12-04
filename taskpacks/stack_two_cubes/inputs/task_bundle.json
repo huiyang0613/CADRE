@@ -1,0 +1,11 @@
+{
+  "schema": "cadre.isaaclab_taskpack.v1",
+  "task_id": "Isaac-Stack-Cube-Franka-v0",
+  "task_definition": "inputs/task_definition.json",
+  "scene_registry": "source/descriptors/task_000.json",
+  "environment_contract": "inputs/environment_contract.json",
+  "native_success": "inputs/native_success.json",
+  "reward_config": "inputs/reward_config.json",
+  "inherit_memory": false,
+  "inherit_checkpoint": false
+}

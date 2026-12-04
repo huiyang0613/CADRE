@@ -1,0 +1,3102 @@
+[
+  {
+    "id": "drawer_ajar",
+    "horizon": 80,
+    "hold_steps": 3,
+    "prerequisites": [],
+    "program": {
+      "definitions": {
+        "q": {
+          "read": [
+            "state",
+            "joints",
+            "wooden_cabinet_1_top_level"
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "neg",
+                  "args": [
+                    {
+                      "ref": "q"
+                    }
+                  ]
+                },
+                {
+                  "const": 0.04
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "op": "le",
+          "args": [
+            {
+              "ref": "q"
+            },
+            {
+              "const": -0.04
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "handle_reach",
+        "weight": 0.4
+      },
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "handle_grip",
+        "weight": 0.2
+      },
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "open_progress",
+        "weight": 0.4
+      }
+    ]
+  },
+  {
+    "id": "drawer_open",
+    "horizon": 110,
+    "hold_steps": 3,
+    "prerequisites": [
+      "drawer_ajar"
+    ],
+    "program": {
+      "definitions": {
+        "q": {
+          "read": [
+            "state",
+            "joints",
+            "wooden_cabinet_1_top_level"
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "neg",
+                  "args": [
+                    {
+                      "ref": "q"
+                    }
+                  ]
+                },
+                {
+                  "const": 0.15
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "op": "le",
+          "args": [
+            {
+              "ref": "q"
+            },
+            {
+              "const": -0.15
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "handle_reach",
+        "weight": 0.15
+      },
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "handle_grip",
+        "weight": 0.25
+      },
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "open_progress",
+        "weight": 0.6
+      }
+    ]
+  },
+  {
+    "id": "drawer_handle_released",
+    "horizon": 130,
+    "hold_steps": 3,
+    "prerequisites": [
+      "drawer_open"
+    ],
+    "program": {
+      "definitions": {
+        "q": {
+          "read": [
+            "state",
+            "joints",
+            "wooden_cabinet_1_top_level"
+          ]
+        },
+        "aperture": {
+          "read": [
+            "state",
+            "gripper",
+            "aperture_fraction"
+          ]
+        },
+        "cab_free": {
+          "op": "not",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "wooden_cabinet_1",
+                    "left"
+                  ]
+                },
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "wooden_cabinet_1",
+                    "right"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "const": 0.5
+                    },
+                    {
+                      "op": "clamp",
+                      "args": [
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "neg",
+                              "args": [
+                                {
+                                  "ref": "q"
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.15
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.0
+                        },
+                        {
+                          "const": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.25
+                        },
+                        {
+                          "op": "clamp",
+                          "args": [
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "ref": "aperture"
+                                },
+                                {
+                                  "const": 0.4
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.0
+                            },
+                            {
+                              "const": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.25
+                        },
+                        {
+                          "op": "where",
+                          "args": [
+                            {
+                              "ref": "cab_free"
+                            },
+                            {
+                              "const": 1.0
+                            },
+                            {
+                              "const": 0.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "ref": "q"
+                },
+                {
+                  "const": -0.15
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "aperture"
+                    },
+                    {
+                      "const": 0.4
+                    }
+                  ]
+                },
+                {
+                  "ref": "cab_free"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "open_progress",
+        "weight": 0.5
+      },
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "handle_released",
+        "weight": 0.5
+      }
+    ]
+  },
+  {
+    "id": "bowl_approach",
+    "horizon": 170,
+    "hold_steps": 3,
+    "prerequisites": [
+      "drawer_handle_released"
+    ],
+    "program": {
+      "definitions": {
+        "q": {
+          "read": [
+            "state",
+            "joints",
+            "wooden_cabinet_1_top_level"
+          ]
+        },
+        "aperture": {
+          "read": [
+            "state",
+            "gripper",
+            "aperture_fraction"
+          ]
+        },
+        "grip": {
+          "read": [
+            "state",
+            "gripper",
+            "position"
+          ]
+        },
+        "bowl_pos": {
+          "read": [
+            "state",
+            "bodies",
+            "akita_black_bowl_1",
+            "position"
+          ]
+        },
+        "bowl_top": {
+          "op": "amax",
+          "args": [
+            {
+              "op": "dot",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "bodies",
+                    "akita_black_bowl_1",
+                    "corners"
+                  ]
+                },
+                {
+                  "const": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "t_bowl": {
+          "op": "or",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "akita_black_bowl_1",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "akita_black_bowl_1",
+                "right"
+              ]
+            }
+          ]
+        },
+        "t_cheese": {
+          "op": "or",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "cream_cheese_1",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "cream_cheese_1",
+                "right"
+              ]
+            }
+          ]
+        },
+        "t_stove": {
+          "op": "or",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "flat_stove_1",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "flat_stove_1",
+                "right"
+              ]
+            }
+          ]
+        },
+        "t_table": {
+          "op": "or",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "main_table",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "main_table",
+                "right"
+              ]
+            }
+          ]
+        },
+        "t_plate": {
+          "op": "or",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "plate_1",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "plate_1",
+                "right"
+              ]
+            }
+          ]
+        },
+        "t_bottle": {
+          "op": "or",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "wine_bottle_1",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "wine_bottle_1",
+                "right"
+              ]
+            }
+          ]
+        },
+        "t_rack": {
+          "op": "or",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "wine_rack_1",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "wine_rack_1",
+                "right"
+              ]
+            }
+          ]
+        },
+        "t_cab": {
+          "op": "or",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "wooden_cabinet_1",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "wooden_cabinet_1",
+                "right"
+              ]
+            }
+          ]
+        },
+        "touch_any": {
+          "op": "or",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "ref": "t_bowl"
+                    },
+                    {
+                      "ref": "t_cheese"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "ref": "t_stove"
+                    },
+                    {
+                      "ref": "t_table"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "ref": "t_plate"
+                    },
+                    {
+                      "ref": "t_bottle"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "ref": "t_rack"
+                    },
+                    {
+                      "ref": "t_cab"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "hd": {
+          "op": "norm",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "grip"
+                    },
+                    {
+                      "ref": "bowl_pos"
+                    }
+                  ]
+                },
+                {
+                  "const": [
+                    1.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "hover_z": {
+          "op": "add",
+          "args": [
+            {
+              "ref": "bowl_top"
+            },
+            {
+              "const": 0.0526
+            }
+          ]
+        },
+        "grip_z": {
+          "op": "dot",
+          "args": [
+            {
+              "ref": "grip"
+            },
+            {
+              "const": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        "hd_excess": {
+          "op": "max",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "ref": "hd"
+                },
+                {
+                  "const": 0.0559
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            }
+          ]
+        },
+        "under": {
+          "op": "max",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "ref": "hover_z"
+                },
+                {
+                  "ref": "grip_z"
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            }
+          ]
+        },
+        "d_hover": {
+          "op": "sqrt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "hd_excess"
+                    },
+                    {
+                      "ref": "hd_excess"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "under"
+                    },
+                    {
+                      "ref": "under"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.2
+                        },
+                        {
+                          "op": "clamp",
+                          "args": [
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "op": "neg",
+                                  "args": [
+                                    {
+                                      "ref": "q"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "const": 0.15
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.0
+                            },
+                            {
+                              "const": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.1
+                        },
+                        {
+                          "op": "clamp",
+                          "args": [
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "ref": "aperture"
+                                },
+                                {
+                                  "const": 0.4
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.0
+                            },
+                            {
+                              "const": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.1
+                        },
+                        {
+                          "op": "where",
+                          "args": [
+                            {
+                              "ref": "touch_any"
+                            },
+                            {
+                              "const": 0.0
+                            },
+                            {
+                              "const": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.6
+                        },
+                        {
+                          "op": "exp",
+                          "args": [
+                            {
+                              "op": "neg",
+                              "args": [
+                                {
+                                  "op": "div",
+                                  "args": [
+                                    {
+                                      "ref": "d_hover"
+                                    },
+                                    {
+                                      "const": 0.1
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "ref": "q"
+                    },
+                    {
+                      "const": -0.15
+                    }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "aperture"
+                    },
+                    {
+                      "const": 0.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "ref": "touch_any"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "ref": "hd"
+                        },
+                        {
+                          "const": 0.0559
+                        }
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "ref": "grip_z"
+                        },
+                        {
+                          "ref": "hover_z"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "open_progress",
+        "weight": 0.2
+      },
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "handle_released",
+        "weight": 0.1
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_hover",
+        "weight": 0.7
+      }
+    ]
+  },
+  {
+    "id": "bowl_align",
+    "horizon": 200,
+    "hold_steps": 3,
+    "prerequisites": [
+      "bowl_approach"
+    ],
+    "program": {
+      "definitions": {
+        "q": {
+          "read": [
+            "state",
+            "joints",
+            "wooden_cabinet_1_top_level"
+          ]
+        },
+        "aperture": {
+          "read": [
+            "state",
+            "gripper",
+            "aperture_fraction"
+          ]
+        },
+        "grip": {
+          "read": [
+            "state",
+            "gripper",
+            "position"
+          ]
+        },
+        "bowl_pos": {
+          "read": [
+            "state",
+            "bodies",
+            "akita_black_bowl_1",
+            "position"
+          ]
+        },
+        "bowl_rot": {
+          "read": [
+            "state",
+            "bodies",
+            "akita_black_bowl_1",
+            "rotation"
+          ]
+        },
+        "rim_center": {
+          "op": "add",
+          "args": [
+            {
+              "ref": "bowl_pos"
+            },
+            {
+              "op": "matvec",
+              "args": [
+                {
+                  "ref": "bowl_rot"
+                },
+                {
+                  "const": [
+                    0.0,
+                    0.0,
+                    0.0526
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "to_rim": {
+          "op": "sub",
+          "args": [
+            {
+              "ref": "grip"
+            },
+            {
+              "ref": "rim_center"
+            }
+          ]
+        },
+        "rad_vec": {
+          "op": "mul",
+          "args": [
+            {
+              "ref": "to_rim"
+            },
+            {
+              "const": [
+                1.0,
+                1.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "rad_len": {
+          "op": "max",
+          "args": [
+            {
+              "op": "norm",
+              "args": [
+                {
+                  "ref": "rad_vec"
+                }
+              ]
+            },
+            {
+              "const": 1e-06
+            }
+          ]
+        },
+        "rad_err": {
+          "op": "sub",
+          "args": [
+            {
+              "ref": "rad_len"
+            },
+            {
+              "const": 0.0559
+            }
+          ]
+        },
+        "dz_rim": {
+          "op": "dot",
+          "args": [
+            {
+              "ref": "to_rim"
+            },
+            {
+              "const": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        "d_rim": {
+          "op": "sqrt",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "rad_err"
+                    },
+                    {
+                      "ref": "rad_err"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "dz_rim"
+                    },
+                    {
+                      "ref": "dz_rim"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "finger_axis_h": {
+          "op": "mul",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "gripper",
+                    "right_finger_body_position"
+                  ]
+                },
+                {
+                  "read": [
+                    "state",
+                    "gripper",
+                    "left_finger_body_position"
+                  ]
+                }
+              ]
+            },
+            {
+              "const": [
+                1.0,
+                1.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        "fa_len": {
+          "op": "max",
+          "args": [
+            {
+              "op": "norm",
+              "args": [
+                {
+                  "ref": "finger_axis_h"
+                }
+              ]
+            },
+            {
+              "const": 1e-06
+            }
+          ]
+        },
+        "radial_cos": {
+          "op": "abs",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "dot",
+                  "args": [
+                    {
+                      "ref": "finger_axis_h"
+                    },
+                    {
+                      "ref": "rad_vec"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "fa_len"
+                    },
+                    {
+                      "ref": "rad_len"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "down": {
+          "op": "neg",
+          "args": [
+            {
+              "op": "dot",
+              "args": [
+                {
+                  "op": "matvec",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "gripper",
+                        "rotation"
+                      ]
+                    },
+                    {
+                      "const": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "const": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.2
+                        },
+                        {
+                          "op": "clamp",
+                          "args": [
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "op": "neg",
+                                  "args": [
+                                    {
+                                      "ref": "q"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "const": 0.15
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.0
+                            },
+                            {
+                              "const": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.5
+                        },
+                        {
+                          "op": "exp",
+                          "args": [
+                            {
+                              "op": "neg",
+                              "args": [
+                                {
+                                  "op": "div",
+                                  "args": [
+                                    {
+                                      "ref": "d_rim"
+                                    },
+                                    {
+                                      "const": 0.05
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.15
+                        },
+                        {
+                          "op": "clamp",
+                          "args": [
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "ref": "down"
+                                },
+                                {
+                                  "const": 0.5
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.0
+                            },
+                            {
+                              "const": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.15
+                        },
+                        {
+                          "op": "clamp",
+                          "args": [
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "ref": "radial_cos"
+                                },
+                                {
+                                  "const": 0.6
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.0
+                            },
+                            {
+                              "const": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "ref": "q"
+                    },
+                    {
+                      "const": -0.15
+                    }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "aperture"
+                    },
+                    {
+                      "const": 0.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "ref": "d_rim"
+                    },
+                    {
+                      "const": 0.03
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "ref": "down"
+                        },
+                        {
+                          "const": 0.5
+                        }
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "ref": "radial_cos"
+                        },
+                        {
+                          "const": 0.6
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "open_progress",
+        "weight": 0.2
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_reach",
+        "weight": 0.3
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_align",
+        "weight": 0.5
+      }
+    ]
+  },
+  {
+    "id": "bowl_couple",
+    "horizon": 215,
+    "hold_steps": 3,
+    "prerequisites": [
+      "bowl_align"
+    ],
+    "program": {
+      "definitions": {
+        "q": {
+          "read": [
+            "state",
+            "joints",
+            "wooden_cabinet_1_top_level"
+          ]
+        },
+        "left_b": {
+          "read": [
+            "state",
+            "finger_contacts",
+            "akita_black_bowl_1",
+            "left"
+          ]
+        },
+        "right_b": {
+          "read": [
+            "state",
+            "finger_contacts",
+            "akita_black_bowl_1",
+            "right"
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "const": 0.3
+                    },
+                    {
+                      "op": "clamp",
+                      "args": [
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "neg",
+                              "args": [
+                                {
+                                  "ref": "q"
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.15
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.0
+                        },
+                        {
+                          "const": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.35
+                        },
+                        {
+                          "op": "where",
+                          "args": [
+                            {
+                              "ref": "left_b"
+                            },
+                            {
+                              "const": 1.0
+                            },
+                            {
+                              "const": 0.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.35
+                        },
+                        {
+                          "op": "where",
+                          "args": [
+                            {
+                              "ref": "right_b"
+                            },
+                            {
+                              "const": 1.0
+                            },
+                            {
+                              "const": 0.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "ref": "q"
+                },
+                {
+                  "const": -0.15
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "left_b"
+                },
+                {
+                  "ref": "right_b"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "open_progress",
+        "weight": 0.15
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_reach",
+        "weight": 0.15
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_align",
+        "weight": 0.2
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_coupled",
+        "weight": 0.5
+      }
+    ]
+  },
+  {
+    "id": "bowl_lift",
+    "horizon": 245,
+    "hold_steps": 3,
+    "prerequisites": [
+      "bowl_couple"
+    ],
+    "program": {
+      "definitions": {
+        "q": {
+          "read": [
+            "state",
+            "joints",
+            "wooden_cabinet_1_top_level"
+          ]
+        },
+        "coupled_b": {
+          "op": "and",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "akita_black_bowl_1",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "akita_black_bowl_1",
+                "right"
+              ]
+            }
+          ]
+        },
+        "coupled": {
+          "op": "where",
+          "args": [
+            {
+              "ref": "coupled_b"
+            },
+            {
+              "const": 1.0
+            },
+            {
+              "const": 0.0
+            }
+          ]
+        },
+        "bowl_bottom": {
+          "op": "amin",
+          "args": [
+            {
+              "op": "dot",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "bodies",
+                    "akita_black_bowl_1",
+                    "corners"
+                  ]
+                },
+                {
+                  "const": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "clear_z": {
+          "op": "add",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "dot",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "sites",
+                        "wooden_cabinet_1_top_region",
+                        "position"
+                      ]
+                    },
+                    {
+                      "const": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "dot",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "sites",
+                        "wooden_cabinet_1_top_region",
+                        "half_size"
+                      ]
+                    },
+                    {
+                      "const": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.01
+            }
+          ]
+        },
+        "h": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "bowl_bottom"
+                    },
+                    {
+                      "const": 0.895
+                    }
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "clear_z"
+                        },
+                        {
+                          "const": 0.895
+                        }
+                      ]
+                    },
+                    {
+                      "const": 0.05
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "const": 0.2
+                    },
+                    {
+                      "op": "clamp",
+                      "args": [
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "neg",
+                              "args": [
+                                {
+                                  "ref": "q"
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.15
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.0
+                        },
+                        {
+                          "const": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.3
+                        },
+                        {
+                          "ref": "coupled"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.5
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "ref": "coupled"
+                            },
+                            {
+                              "ref": "h"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "ref": "q"
+                },
+                {
+                  "const": -0.15
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "coupled_b"
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "bowl_bottom"
+                    },
+                    {
+                      "ref": "clear_z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "open_progress",
+        "weight": 0.15
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_coupled",
+        "weight": 0.3
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_lift",
+        "weight": 0.55
+      }
+    ]
+  },
+  {
+    "id": "bowl_transport",
+    "horizon": 270,
+    "hold_steps": 3,
+    "prerequisites": [
+      "bowl_lift"
+    ],
+    "program": {
+      "definitions": {
+        "q": {
+          "read": [
+            "state",
+            "joints",
+            "wooden_cabinet_1_top_level"
+          ]
+        },
+        "coupled_b": {
+          "op": "and",
+          "args": [
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "akita_black_bowl_1",
+                "left"
+              ]
+            },
+            {
+              "read": [
+                "state",
+                "finger_contacts",
+                "akita_black_bowl_1",
+                "right"
+              ]
+            }
+          ]
+        },
+        "coupled": {
+          "op": "where",
+          "args": [
+            {
+              "ref": "coupled_b"
+            },
+            {
+              "const": 1.0
+            },
+            {
+              "const": 0.0
+            }
+          ]
+        },
+        "bowl_pos": {
+          "read": [
+            "state",
+            "bodies",
+            "akita_black_bowl_1",
+            "position"
+          ]
+        },
+        "site_pos": {
+          "read": [
+            "state",
+            "sites",
+            "wooden_cabinet_1_top_region",
+            "position"
+          ]
+        },
+        "bowl_bottom": {
+          "op": "amin",
+          "args": [
+            {
+              "op": "dot",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "bodies",
+                    "akita_black_bowl_1",
+                    "corners"
+                  ]
+                },
+                {
+                  "const": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "clear_z": {
+          "op": "add",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "dot",
+                  "args": [
+                    {
+                      "ref": "site_pos"
+                    },
+                    {
+                      "const": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "dot",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "sites",
+                        "wooden_cabinet_1_top_region",
+                        "half_size"
+                      ]
+                    },
+                    {
+                      "const": [
+                        0.0,
+                        0.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.01
+            }
+          ]
+        },
+        "h": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "bowl_bottom"
+                    },
+                    {
+                      "const": 0.895
+                    }
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "clear_z"
+                        },
+                        {
+                          "const": 0.895
+                        }
+                      ]
+                    },
+                    {
+                      "const": 0.05
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "hd_site": {
+          "op": "norm",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "bowl_pos"
+                    },
+                    {
+                      "ref": "site_pos"
+                    }
+                  ]
+                },
+                {
+                  "const": [
+                    1.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "near": {
+          "op": "sub",
+          "args": [
+            {
+              "const": 1.0
+            },
+            {
+              "op": "clamp",
+              "args": [
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "ref": "hd_site"
+                            },
+                            {
+                              "const": 0.1118
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.0
+                        }
+                      ]
+                    },
+                    {
+                      "const": 0.2
+                    }
+                  ]
+                },
+                {
+                  "const": 0.0
+                },
+                {
+                  "const": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.1
+                        },
+                        {
+                          "op": "clamp",
+                          "args": [
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "op": "neg",
+                                  "args": [
+                                    {
+                                      "ref": "q"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "const": 0.15
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.0
+                            },
+                            {
+                              "const": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.2
+                        },
+                        {
+                          "ref": "coupled"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.2
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "ref": "coupled"
+                            },
+                            {
+                              "ref": "h"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.5
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "ref": "coupled"
+                                },
+                                {
+                                  "ref": "h"
+                                }
+                              ]
+                            },
+                            {
+                              "ref": "near"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "ref": "q"
+                    },
+                    {
+                      "const": -0.15
+                    }
+                  ]
+                },
+                {
+                  "ref": "coupled_b"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "bowl_bottom"
+                    },
+                    {
+                      "ref": "clear_z"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "ref": "hd_site"
+                    },
+                    {
+                      "const": 0.1118
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "open_progress",
+        "weight": 0.1
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_coupled",
+        "weight": 0.15
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_lift",
+        "weight": 0.25
+      },
+      {
+        "source": "diagnostic",
+        "stage": "bowl_in_top_drawer",
+        "name": "carried_xy",
+        "weight": 0.5
+      }
+    ]
+  },
+  {
+    "id": "bowl_in_drawer",
+    "horizon": 290,
+    "hold_steps": 3,
+    "prerequisites": [
+      "bowl_transport"
+    ],
+    "program": {
+      "definitions": {
+        "bowl_pos": {
+          "read": [
+            "state",
+            "bodies",
+            "akita_black_bowl_1",
+            "position"
+          ]
+        },
+        "site_pos": {
+          "read": [
+            "state",
+            "sites",
+            "wooden_cabinet_1_top_region",
+            "position"
+          ]
+        },
+        "ev_half": {
+          "op": "abs",
+          "args": [
+            {
+              "op": "matvec",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "sites",
+                    "wooden_cabinet_1_top_region",
+                    "rotation"
+                  ]
+                },
+                {
+                  "const": [
+                    0.02993,
+                    0.07561,
+                    0.10224
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "rel": {
+          "op": "sub",
+          "args": [
+            {
+              "ref": "bowl_pos"
+            },
+            {
+              "ref": "site_pos"
+            }
+          ]
+        },
+        "in_region": {
+          "op": "all",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "ref": "rel"
+                    },
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "neg",
+                          "args": [
+                            {
+                              "ref": "ev_half"
+                            }
+                          ]
+                        },
+                        {
+                          "const": [
+                            0.0,
+                            0.0,
+                            0.01
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "ref": "rel"
+                    },
+                    {
+                      "ref": "ev_half"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "dxy_out": {
+          "op": "norm",
+          "args": [
+            {
+              "op": "max",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "abs",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "ref": "rel"
+                            },
+                            {
+                              "const": [
+                                1.0,
+                                1.0,
+                                0.0
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "ev_half"
+                        },
+                        {
+                          "const": [
+                            1.0,
+                            1.0,
+                            0.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "const": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "region_xy": {
+          "op": "sub",
+          "args": [
+            {
+              "const": 1.0
+            },
+            {
+              "op": "clamp",
+              "args": [
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "ref": "dxy_out"
+                    },
+                    {
+                      "const": 0.2
+                    }
+                  ]
+                },
+                {
+                  "const": 0.0
+                },
+                {
+                  "const": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "in_region"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "const": 0.9
+                    },
+                    {
+                      "ref": "region_xy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "ref": "in_region"
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "open_top_drawer",
+        "name": "open_progress",
+        "weight": 0.1
+      },
+      {
+        "source": "diagnostic",
+        "stage": "grasp_lift_bowl",
+        "name": "bowl_coupled",
+        "weight": 0.1
+      },
+      {
+        "source": "diagnostic",
+        "stage": "bowl_in_top_drawer",
+        "name": "carried_xy",
+        "weight": 0.4
+      },
+      {
+        "source": "diagnostic",
+        "stage": "bowl_in_top_drawer",
+        "name": "in_region",
+        "weight": 0.4
+      }
+    ]
+  },
+  {
+    "id": "bowl_release",
+    "horizon": 300,
+    "hold_steps": 5,
+    "prerequisites": [
+      "bowl_in_drawer"
+    ],
+    "program": {
+      "definitions": {
+        "bowl_pos": {
+          "read": [
+            "state",
+            "bodies",
+            "akita_black_bowl_1",
+            "position"
+          ]
+        },
+        "site_pos": {
+          "read": [
+            "state",
+            "sites",
+            "wooden_cabinet_1_top_region",
+            "position"
+          ]
+        },
+        "ev_half": {
+          "op": "abs",
+          "args": [
+            {
+              "op": "matvec",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "sites",
+                    "wooden_cabinet_1_top_region",
+                    "rotation"
+                  ]
+                },
+                {
+                  "const": [
+                    0.02993,
+                    0.07561,
+                    0.10224
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "rel": {
+          "op": "sub",
+          "args": [
+            {
+              "ref": "bowl_pos"
+            },
+            {
+              "ref": "site_pos"
+            }
+          ]
+        },
+        "in_region": {
+          "op": "all",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "ref": "rel"
+                    },
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "neg",
+                          "args": [
+                            {
+                              "ref": "ev_half"
+                            }
+                          ]
+                        },
+                        {
+                          "const": [
+                            0.0,
+                            0.0,
+                            0.01
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "ref": "rel"
+                    },
+                    {
+                      "ref": "ev_half"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "bowl_free": {
+          "op": "not",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "akita_black_bowl_1",
+                    "left"
+                  ]
+                },
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "akita_black_bowl_1",
+                    "right"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "aperture": {
+          "read": [
+            "state",
+            "gripper",
+            "aperture_fraction"
+          ]
+        },
+        "in_f": {
+          "op": "where",
+          "args": [
+            {
+              "ref": "in_region"
+            },
+            {
+              "const": 1.0
+            },
+            {
+              "const": 0.0
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "score": {
+          "op": "clamp",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "ref": "in_f"
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "const": 0.5
+                    },
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "const": 0.25
+                            },
+                            {
+                              "op": "where",
+                              "args": [
+                                {
+                                  "ref": "bowl_free"
+                                },
+                                {
+                                  "const": 1.0
+                                },
+                                {
+                                  "const": 0.0
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "const": 0.25
+                            },
+                            {
+                              "op": "clamp",
+                              "args": [
+                                {
+                                  "op": "div",
+                                  "args": [
+                                    {
+                                      "ref": "aperture"
+                                    },
+                                    {
+                                      "const": 0.4
+                                    }
+                                  ]
+                                },
+                                {
+                                  "const": 0.0
+                                },
+                                {
+                                  "const": 1.0
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "const": 0.0
+            },
+            {
+              "const": 1.0
+            }
+          ]
+        },
+        "complete": {
+          "op": "and",
+          "args": [
+            {
+              "ref": "in_region"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "bowl_free"
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "aperture"
+                    },
+                    {
+                      "const": 0.4
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "version": "cadre.constraint_program.v1",
+      "memory": {}
+    },
+    "potential": [
+      {
+        "source": "diagnostic",
+        "stage": "bowl_in_top_drawer",
+        "name": "in_region",
+        "weight": 0.5
+      },
+      {
+        "source": "diagnostic",
+        "stage": "bowl_in_top_drawer",
+        "name": "bowl_released",
+        "weight": 0.5
+      }
+    ]
+  },
+  {
+    "id": "full_task",
+    "horizon": 300
+  }
+]

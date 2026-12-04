@@ -1,0 +1,13 @@
+{
+  "schema": "cadre.task_settings.v1",
+  "horizon": 300,
+  "environments": 2048,
+  "updates": 10000,
+  "physics": {
+    "gpu_total_aggregate_pairs_capacity": 1048576,
+    "gpu_max_rigid_patch_count": 2097152,
+    "gpu_found_lost_pairs_capacity": 2097152
+  },
+  "archive_ring_device": "cpu",
+  "train_fraction": 0.8
+}

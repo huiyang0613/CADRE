@@ -1,0 +1,103 @@
+{
+  "schema_version": "cadre.isaac_native_success.v1",
+  "namespace": "LIBERO MuJoCo predicates v1 on Isaac PhysX states",
+  "contact_semantics": "PhysX filtered contact pair count > 0; no force threshold",
+  "full_simulator_parity_validated": false,
+  "source_sha256": {
+    "taskpacks/insert_microwave/native_sources/third_party/libero_native/libero/libero/envs/predicates/base_predicates.py": "319137e95330dbb22a266a8dceb8110f18413c2bf17461550222228c4bc310a1",
+    "taskpacks/insert_microwave/native_sources/third_party/libero_native/libero/libero/envs/object_states/base_object_states.py": "ca6f53123336b6487bdb4feb02534ddb3a0627a4b847fe89da4460520ef01366",
+    "taskpacks/insert_microwave/native_sources/third_party/libero_native/libero/libero/envs/objects/articulated_objects.py": "f5187b0381d69a2a8736c1dcb646e5fa7c138a42950f92e30c21c2efaed52faa",
+    "taskpacks/insert_microwave/native_sources/third_party/libero_native/libero/libero/envs/objects/site_object.py": "4907bf2550945c395b85fd92725763ada4da533ad50966eb179e637dabeeebf6",
+    "taskpacks/insert_microwave/native_sources/third_party/libero_native/libero/libero/assets/articulated_objects/microwave.xml": "d06c1e44acb830c529a843e566deedfc5693a6e11f68a3d1d59d49021890fbdf",
+    "taskpacks/insert_microwave/native_sources/third_party/libero_native/libero/libero/bddl_files/libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it.bddl": "456d145f92be049f445fc77673dc583d9d17ea7afe92f6ffcb2fd1fa5565d420",
+    "taskpacks/insert_microwave/source/cadre/envs/goals.py": "71c36a6cbe414535361681ca224bc1e9bd49a4119dbfeda427e7a7347fb4c682",
+    "taskpacks/insert_microwave/inputs/task_definition.json": "3dd2ff8bfdf12dd47d881a4033e35396d5cd5a784f03449acd13f761cbbe7bb5"
+  },
+  "tasks": {
+    "libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": {
+      "terms": [
+        {
+          "operator": "in_site",
+          "subject": "white_yellow_mug_1",
+          "reference": null,
+          "site": "microwave_1_heating_region",
+          "parent": null,
+          "size": [
+            0.12,
+            0.0835,
+            0.08
+          ],
+          "joints": [],
+          "comparison": null,
+          "threshold": null,
+          "aggregate": null,
+          "native_expression": [
+            "in",
+            "white_yellow_mug_1",
+            "microwave_1_heating_region"
+          ]
+        },
+        {
+          "operator": "joint",
+          "subject": "microwave_1",
+          "reference": null,
+          "site": null,
+          "parent": "microwave_1",
+          "size": null,
+          "joints": [
+            "microwave_1_microjoint"
+          ],
+          "comparison": "gt",
+          "threshold": -0.005,
+          "aggregate": "all",
+          "native_expression": [
+            "close",
+            "microwave_1"
+          ]
+        }
+      ],
+      "sites": {
+        "microwave_1_heating_region": {
+          "body": "microwave_1",
+          "position": [
+            0.0,
+            0.01,
+            0.096
+          ],
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "half_size": [
+            0.12,
+            0.0835,
+            0.08
+          ],
+          "source_xml": "taskpacks/insert_microwave/native_sources/third_party/libero_native/libero/libero/assets/articulated_objects/microwave.xml",
+          "binding": "XML heating_region in the microwave object frame (MJCF body 'object' has no offset from the root); the USD root frame is compared in Isaac before use"
+        }
+      },
+      "joint_limits": {
+        "microwave_1": {
+          "microjoint": [
+            -2.094,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

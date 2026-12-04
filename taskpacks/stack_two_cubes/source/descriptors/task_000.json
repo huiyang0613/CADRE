@@ -1,0 +1,152 @@
+{
+  "schema_version": "cadre.descriptor.v1",
+  "reward_version": "pending_R0",
+  "task_id": "Isaac-Stack-Cube-Franka-v0",
+  "suite": "isaaclab",
+  "instruction": "Stack the red cube (cube_2) on the blue cube (cube_1) and open the gripper to release it.",
+  "status": "pending",
+  "source": {
+    "dataset_relative_path": null,
+    "bddl_relative_path": null,
+    "preview_paths": {}
+  },
+  "provenance": {
+    "generator": "native_isaaclab_scene_registry_v1",
+    "visual_agent_used": false,
+    "goal_section_used": false,
+    "obj_of_interest_used": false,
+    "isaaclab": {
+      "geometry": "Isaac Lab USD collision bounds",
+      "geometry_sha256": "e7560f6d9802ccaea33acea75d2a41d213f46f9dc129efc36dbe0dcb6cfa33d7",
+      "demonstrations_used": false,
+      "checkpoint_compatible_with_other_backends": false
+    }
+  },
+  "bindings": {
+    "blue cube": {
+      "phrase": "blue cube",
+      "candidates": [
+        "cube_1"
+      ],
+      "instances": [
+        "cube_1"
+      ],
+      "identity_scope": "native_task_instance"
+    },
+    "red cube": {
+      "phrase": "red cube",
+      "candidates": [
+        "cube_2"
+      ],
+      "instances": [
+        "cube_2"
+      ],
+      "identity_scope": "native_task_instance"
+    }
+  },
+  "entities": {
+    "cube_1": {
+      "category": "blue cube",
+      "body_name": "cube_1",
+      "local_collision_bounds": {
+        "lower": [
+          -0.023502210155129433,
+          -0.023502210155129433,
+          -0.023502210155129433
+        ],
+        "upper": [
+          0.023502210155129433,
+          0.023502210155129433,
+          0.023502210155129433
+        ]
+      },
+      "joints": {},
+      "sites": {
+        "cube_1_top": {
+          "body": "cube_1",
+          "position": [
+            0.0,
+            0.0,
+            0.023502210155129433
+          ],
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "half_size": [
+            0.023502210155129433,
+            0.023502210155129433,
+            0.0
+          ],
+          "geometry_source": "Isaac Lab USD collision top surface"
+        }
+      }
+    },
+    "cube_2": {
+      "category": "red cube",
+      "body_name": "cube_2",
+      "local_collision_bounds": {
+        "lower": [
+          -0.023502210155129433,
+          -0.023502210155129433,
+          -0.023502210155129433
+        ],
+        "upper": [
+          0.023502210155129433,
+          0.023502210155129433,
+          0.023502210155129433
+        ]
+      },
+      "joints": {},
+      "sites": {
+        "cube_2_top": {
+          "body": "cube_2",
+          "position": [
+            0.0,
+            0.0,
+            0.023502210155129433
+          ],
+          "rotation": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "half_size": [
+            0.023502210155129433,
+            0.023502210155129433,
+            0.0
+          ],
+          "geometry_source": "Isaac Lab USD collision top surface"
+        }
+      }
+    }
+  },
+  "stages": [],
+  "final_constraints": [],
+  "issues": []
+}

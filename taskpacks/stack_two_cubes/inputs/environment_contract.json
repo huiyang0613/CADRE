@@ -1,0 +1,523 @@
+{
+  "schema": "cadre.isaaclab_environment.v1",
+  "native": {
+    "task_id": "Isaac-Stack-Cube-Franka-v0",
+    "official_cfg": "isaaclab_tasks.manager_based.manipulation.stack.config.franka.stack_joint_pos_env_cfg:FrankaCubeStackEnvCfg",
+    "sim": {
+      "dt": 0.01,
+      "decimation": 5,
+      "render_interval": 2,
+      "physx": {
+        "bounce_threshold_velocity": 0.01,
+        "friction_correlation_distance": 0.00625,
+        "gpu_found_lost_aggregate_pairs_capacity": 4194304,
+        "gpu_total_aggregate_pairs_capacity": 16384
+      }
+    },
+    "robot": {
+      "usd_path": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/FrankaEmika/panda_instanceable.usd",
+      "rigid_props": {
+        "angular_damping": null,
+        "disable_gravity": true,
+        "enable_gyroscopic_forces": null,
+        "kinematic_enabled": null,
+        "linear_damping": null,
+        "max_angular_velocity": null,
+        "max_contact_impulse": null,
+        "max_depenetration_velocity": 5.0,
+        "max_linear_velocity": null,
+        "retain_accelerations": null,
+        "rigid_body_enabled": null,
+        "sleep_threshold": null,
+        "solver_position_iteration_count": null,
+        "solver_velocity_iteration_count": null,
+        "stabilization_threshold": null
+      },
+      "articulation_props": {
+        "articulation_enabled": null,
+        "enabled_self_collisions": true,
+        "fix_root_link": null,
+        "sleep_threshold": null,
+        "solver_position_iteration_count": 8,
+        "solver_velocity_iteration_count": 0,
+        "stabilization_threshold": null
+      },
+      "activate_contact_sensors": true,
+      "init_state": {
+        "ang_vel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_pos": {
+          "panda_finger_joint.*": 0.04,
+          "panda_joint1": 0.0,
+          "panda_joint2": -0.569,
+          "panda_joint3": 0.0,
+          "panda_joint4": -2.81,
+          "panda_joint5": 0.0,
+          "panda_joint6": 3.037,
+          "panda_joint7": 0.741
+        },
+        "joint_vel": {
+          ".*": 0.0
+        },
+        "lin_vel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "actuators": {
+        "panda_forearm": {
+          "armature": null,
+          "class_type": "isaaclab.actuators.actuator_pd:ImplicitActuator",
+          "damping": 0.0,
+          "dynamic_friction": null,
+          "effort_limit": null,
+          "effort_limit_sim": 12.0,
+          "friction": null,
+          "joint_names_expr": [
+            "panda_joint[5-7]"
+          ],
+          "stiffness": 0.0,
+          "velocity_limit": null,
+          "velocity_limit_sim": null,
+          "viscous_friction": null
+        },
+        "panda_hand": {
+          "armature": null,
+          "class_type": "isaaclab.actuators.actuator_pd:ImplicitActuator",
+          "damping": 100.0,
+          "dynamic_friction": null,
+          "effort_limit": null,
+          "effort_limit_sim": 200.0,
+          "friction": null,
+          "joint_names_expr": [
+            "panda_finger_joint.*"
+          ],
+          "stiffness": 2000.0,
+          "velocity_limit": null,
+          "velocity_limit_sim": null,
+          "viscous_friction": null
+        },
+        "panda_shoulder": {
+          "armature": null,
+          "class_type": "isaaclab.actuators.actuator_pd:ImplicitActuator",
+          "damping": 0.0,
+          "dynamic_friction": null,
+          "effort_limit": null,
+          "effort_limit_sim": 87.0,
+          "friction": null,
+          "joint_names_expr": [
+            "panda_joint[1-4]"
+          ],
+          "stiffness": 0.0,
+          "velocity_limit": null,
+          "velocity_limit_sim": null,
+          "viscous_friction": null
+        }
+      }
+    },
+    "actions": {
+      "arm_action": {
+        "asset_name": "robot",
+        "body_name": "panda_hand",
+        "body_offset": {
+          "pos": [
+            0.0,
+            0.0,
+            0.1034
+          ],
+          "rot": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "class_type": "isaaclab.envs.mdp.actions.task_space_actions:OperationalSpaceControllerAction",
+        "clip": null,
+        "controller_cfg": {
+          "class_type": "isaaclab.controllers.operational_space:OperationalSpaceController",
+          "contact_wrench_control_axes_task": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "contact_wrench_stiffness_task": null,
+          "gravity_compensation": false,
+          "impedance_mode": "fixed",
+          "inertial_dynamics_decoupling": true,
+          "motion_control_axes_task": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "motion_damping_ratio_limits_task": [
+            0,
+            100
+          ],
+          "motion_damping_ratio_task": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "motion_stiffness_limits_task": [
+            0,
+            1000
+          ],
+          "motion_stiffness_task": [
+            150.0,
+            150.0,
+            150.0,
+            150.0,
+            150.0,
+            150.0
+          ],
+          "nullspace_control": "position",
+          "nullspace_damping_ratio": 1.0,
+          "nullspace_stiffness": 10.0,
+          "partial_inertial_dynamics_decoupling": false,
+          "target_types": [
+            "pose_rel"
+          ]
+        },
+        "damping_ratio_scale": 1.0,
+        "debug_vis": false,
+        "joint_names": [
+          "panda_joint.*"
+        ],
+        "nullspace_joint_pos_target": "default",
+        "orientation_scale": 0.5,
+        "position_scale": 0.05,
+        "stiffness_scale": 1.0,
+        "task_frame_rel_path": null,
+        "wrench_scale": 1.0
+      },
+      "gripper_action": {
+        "asset_name": "robot",
+        "class_type": "isaaclab.envs.mdp.actions.binary_joint_actions:BinaryJointPositionAction",
+        "clip": null,
+        "close_command_expr": {
+          "panda_finger_.*": 0.0
+        },
+        "debug_vis": false,
+        "joint_names": [
+          "panda_finger.*"
+        ],
+        "open_command_expr": {
+          "panda_finger_.*": 0.04
+        }
+      },
+      "policy_gripper_negative": "open",
+      "native_binary_positive": "open"
+    },
+    "objects": {
+      "cube_1": {
+        "usd_path": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/Blocks/blue_block.usd",
+        "rigid_props": {
+          "angular_damping": null,
+          "disable_gravity": false,
+          "enable_gyroscopic_forces": null,
+          "kinematic_enabled": null,
+          "linear_damping": null,
+          "max_angular_velocity": 1000.0,
+          "max_contact_impulse": null,
+          "max_depenetration_velocity": 5.0,
+          "max_linear_velocity": 1000.0,
+          "retain_accelerations": null,
+          "rigid_body_enabled": null,
+          "sleep_threshold": null,
+          "solver_position_iteration_count": 16,
+          "solver_velocity_iteration_count": 1,
+          "stabilization_threshold": null
+        },
+        "init_state": {
+          "ang_vel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lin_vel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pos": [
+            0.4,
+            0.0,
+            0.0203
+          ],
+          "rot": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "cube_2": {
+        "usd_path": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/Blocks/red_block.usd",
+        "rigid_props": {
+          "angular_damping": null,
+          "disable_gravity": false,
+          "enable_gyroscopic_forces": null,
+          "kinematic_enabled": null,
+          "linear_damping": null,
+          "max_angular_velocity": 1000.0,
+          "max_contact_impulse": null,
+          "max_depenetration_velocity": 5.0,
+          "max_linear_velocity": 1000.0,
+          "retain_accelerations": null,
+          "rigid_body_enabled": null,
+          "sleep_threshold": null,
+          "solver_position_iteration_count": 16,
+          "solver_velocity_iteration_count": 1,
+          "stabilization_threshold": null
+        },
+        "init_state": {
+          "ang_vel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lin_vel": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pos": [
+            0.55,
+            0.05,
+            0.0203
+          ],
+          "rot": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "table": {
+      "usd_path": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/Mounts/SeattleLabTable/table_instanceable.usd",
+      "init_state": {
+        "pos": [
+          0.5,
+          0,
+          0
+        ],
+        "rot": [
+          0.707,
+          0,
+          0,
+          0.707
+        ]
+      }
+    },
+    "events": {
+      "init_franka_arm_pose": {
+        "func": "isaaclab_tasks.manager_based.manipulation.stack.mdp.franka_stack_events:set_default_joint_pose",
+        "mode": "reset",
+        "params": {
+          "default_pose": [
+            0.0444,
+            -0.1894,
+            -0.1107,
+            -2.5148,
+            0.0044,
+            2.3775,
+            0.6952,
+            0.04,
+            0.04
+          ]
+        }
+      },
+      "randomize_franka_joint_state": {
+        "func": "cadre_isaaclab.scene:randomize_joints",
+        "mode": "reset",
+        "params": {
+          "asset_cfg": {
+            "body_ids": "slice(None, None, None)",
+            "body_names": null,
+            "fixed_tendon_ids": "slice(None, None, None)",
+            "fixed_tendon_names": null,
+            "joint_ids": "slice(None, None, None)",
+            "joint_names": null,
+            "name": "robot",
+            "object_collection_ids": "slice(None, None, None)",
+            "object_collection_names": null,
+            "preserve_order": false
+          },
+          "mean": 0.0,
+          "std": 0.02
+        }
+      },
+      "randomize_cube_positions": {
+        "func": "cadre_isaaclab.scene:randomize_objects",
+        "mode": "reset",
+        "params": {
+          "asset_cfgs": [
+            {
+              "body_ids": "slice(None, None, None)",
+              "body_names": null,
+              "fixed_tendon_ids": "slice(None, None, None)",
+              "fixed_tendon_names": null,
+              "joint_ids": "slice(None, None, None)",
+              "joint_names": null,
+              "name": "cube_1",
+              "object_collection_ids": "slice(None, None, None)",
+              "object_collection_names": null,
+              "preserve_order": false
+            },
+            {
+              "body_ids": "slice(None, None, None)",
+              "body_names": null,
+              "fixed_tendon_ids": "slice(None, None, None)",
+              "fixed_tendon_names": null,
+              "joint_ids": "slice(None, None, None)",
+              "joint_names": null,
+              "name": "cube_2",
+              "object_collection_ids": "slice(None, None, None)",
+              "object_collection_names": null,
+              "preserve_order": false
+            }
+          ],
+          "min_separation": 0.1,
+          "pose_range": {
+            "x": [
+              0.4,
+              0.6
+            ],
+            "y": [
+              -0.1,
+              0.1
+            ],
+            "yaw": [
+              -1.0,
+              1,
+              0
+            ],
+            "z": [
+              0.0203,
+              0.0203
+            ]
+          }
+        }
+      }
+    },
+    "terminations": {
+      "time_out": {
+        "func": "isaaclab.envs.mdp.terminations:time_out",
+        "params": {}
+      },
+      "cube_1_dropping": {
+        "func": "isaaclab.envs.mdp.terminations:root_height_below_minimum",
+        "params": {
+          "asset_cfg": {
+            "body_ids": "slice(None, None, None)",
+            "body_names": null,
+            "fixed_tendon_ids": "slice(None, None, None)",
+            "fixed_tendon_names": null,
+            "joint_ids": "slice(None, None, None)",
+            "joint_names": null,
+            "name": "cube_1",
+            "object_collection_ids": "slice(None, None, None)",
+            "object_collection_names": null,
+            "preserve_order": false
+          },
+          "minimum_height": -0.05
+        }
+      },
+      "cube_2_dropping": {
+        "func": "isaaclab.envs.mdp.terminations:root_height_below_minimum",
+        "params": {
+          "asset_cfg": {
+            "body_ids": "slice(None, None, None)",
+            "body_names": null,
+            "fixed_tendon_ids": "slice(None, None, None)",
+            "fixed_tendon_names": null,
+            "joint_ids": "slice(None, None, None)",
+            "joint_names": null,
+            "name": "cube_2",
+            "object_collection_ids": "slice(None, None, None)",
+            "object_collection_names": null,
+            "preserve_order": false
+          },
+          "minimum_height": -0.05
+        }
+      },
+      "success": {
+        "func": "cadre_isaaclab.native:pair_stacked",
+        "params": {}
+      }
+    },
+    "gripper": {
+      "joint_names": [
+        "panda_finger_.*"
+      ],
+      "open_val": 0.04,
+      "threshold": 0.005
+    },
+    "packages": {
+      "isaaclab": "0.47.2",
+      "isaacsim": "5.1.0.0",
+      "torch": "2.7.0"
+    }
+  },
+  "task_horizon": 600,
+  "assets": {
+    "robot": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/FrankaEmika/panda_instanceable.usd",
+      "sha256": "7f5a0c0aa6760cfbd348e08bc464d4b94341f027f51c2d9e42406ceefcc7787f",
+      "bytes": 8038
+    },
+    "table": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/Mounts/SeattleLabTable/table_instanceable.usd",
+      "sha256": "479ed8fd374d8eafdedf3ca3b9d0d5981ffc6d5c5016929347f748be93d5df17",
+      "bytes": 4584
+    },
+    "cube_1": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/Blocks/blue_block.usd",
+      "sha256": "eb5df1dabd944501809137f809478f37d6c46463f2d74e5ab4ab1f8597d9f791",
+      "bytes": 4804
+    },
+    "cube_2": {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/Blocks/red_block.usd",
+      "sha256": "d0808e8733c29629e0b1118b4b542c72662d3d2c642a83e46b45acf6dd3058ae",
+      "bytes": 4741
+    }
+  },
+  "declared_changes": {
+    "arm_action": "joint-position targets replaced by the 7D relative OSC of the Isaac LIBERO tasks (gains, scales, gravity-free robot links, zero arm PD gains)",
+    "reset_sampling": "official event parameters, drawn from the group's explicit generator and vectorized over worlds",
+    "sensors": "filtered finger-cube and cube-cube contact sensors; cameras only when rendering"
+  },
+  "observation_rule": "robot + decomposition-referenced entities/sites; shared CADRE ObservationSpec",
+  "state_coordinates": "environment-local metres, wxyz quaternion converted to body-to-world matrices",
+  "contact_threshold_newton": 0.01,
+  "success": "mdp.cubes_stacked's rule and default thresholds for cube_2 on cube_1, both fingers open (native.pair_stacked)",
+  "seed_protocol": "training: official reset events from the group generator; validation/test: one world per disjoint seed, restored by state"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "cadre.task_settings.v1",
+  "horizon": 300,
+  "environments": 512,
+  "updates": 10000,
+  "physics": {
+    "gpu_total_aggregate_pairs_capacity": 131072,
+    "gpu_max_rigid_patch_count": 1048576
+  },
+  "train_fraction": 0.8
+}

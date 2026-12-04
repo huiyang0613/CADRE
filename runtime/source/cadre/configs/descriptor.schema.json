@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cadre.descriptor.v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "reward_version",
+    "task_id",
+    "instruction",
+    "status",
+    "source",
+    "provenance",
+    "bindings",
+    "entities",
+    "stages",
+    "final_constraints",
+    "issues"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "cadre.descriptor.v1"
+    },
+    "reward_version": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instruction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "compiled",
+        "needs_review",
+        "pending"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "dataset_relative_path",
+        "bddl_relative_path",
+        "preview_paths"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "generator",
+        "visual_agent_used",
+        "goal_section_used",
+        "obj_of_interest_used"
+      ]
+    },
+    "bindings": {
+      "type": "object"
+    },
+    "entities": {
+      "type": "object"
+    },
+    "task_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "depends_on",
+          "constraint",
+          "persistent_final_goal"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "persistent_final_goal": {
+            "type": "boolean"
+          },
+          "constraint": {
+            "$ref": "#/$defs/constraint"
+          }
+        }
+      }
+    },
+    "final_constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/constraint"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "constraint": {
+      "type": "object",
+      "required": [
+        "operator",
+        "subject",
+        "reference",
+        "coordinate_frame",
+        "geometry_source"
+      ],
+      "properties": {
+        "operator": {
+          "enum": [
+            "grasp_lift",
+            "in_region",
+            "on_support",
+            "directional_region",
+            "joint_target"
+          ]
+        },
+        "subject": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "coordinate_frame": {
+          "type": "string"
+        },
+        "geometry_source": {
+          "type": "string"
+        },
+        "site": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "joint_range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "target_interval": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "semantics_version": {
+          "const": "phase_contract.v2"
+        },
+        "phase_contract": {
+          "$ref": "#/$defs/phase_contract"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "semantics_version"
+            ],
+            "properties": {
+              "semantics_version": {
+                "const": "phase_contract.v2"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "phase_contract"
+            ]
+          }
+        }
+      ]
+    },
+    "phase_contract": {
+      "type": "object",
+      "required": [
+        "template_id",
+        "approach_scale_m",
+        "open_min_fraction"
+      ],
+      "allOf": [
+        {
+          "if": {"required": ["closure_model"]},
+          "then": {
+            "required": ["jaw_max_opening_m", "closure_min_travel_m", "enclosure_tolerance_m"],
+            "not": {"required": ["close_max_fraction"]}
+          },
+          "else": {"required": ["close_max_fraction"]}
+        }
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interaction_regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "body",
+              "position",
+              "rotation",
+              "half_size",
+              "geometry_source"
+            ],
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "position": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "rotation": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "half_size": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "geometry_source": {
+                "type": "string"
+              },
+              "geom_names": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "open_min_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "close_max_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "closure_model": {
+          "const": "contact_verified.v1"
+        },
+        "jaw_max_opening_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "closure_min_travel_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "enclosure_tolerance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "release_min_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "region_margin_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lift_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "align_tolerance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "approach_scale_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "relative_motion_tolerance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lift_min_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "footprint_tolerance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_tolerance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "settled_speed_m_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stable_grasp_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requires_grasp": {
+          "type": "boolean"
+        },
+        "carry_requires_hold": {
+          "type": "boolean"
+        },
+        "full_footprint": {
+          "type": "boolean"
+        },
+        "require_open_before_close": {
+          "type": "boolean"
+        },
+        "preserve_completed_if_terminal_relation_valid": {
+          "type": "boolean"
+        },
+        "requires_completed_dependencies": {
+          "type": "boolean",
+          "description": "Stage execution credit requires completed depends_on stages. Omitted or false preserves existing behavior; final goal predicates stay independent."
+        },
+        "requires_phase_prerequisites": {
+          "type": "boolean",
+          "description": "Opt-in ordered.v1 execution gates inside and between phases. Omitted or false leaves the formulas ungated. Independent final predicates are not gated."
+        }
+      }
+    }
+  }
+}

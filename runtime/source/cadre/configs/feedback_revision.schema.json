@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CADRE proposed feedback revision; not an accepted change",
+  "type": "object",
+  "required": ["base_reward_version", "diagnosis", "scope", "evidence", "proposed_change", "affected_relations", "required_validation", "status"],
+  "properties": {
+    "base_reward_version": {"type": "string"},
+    "diagnosis": {"type": "string"},
+    "scope": {"enum": ["grounding_correction", "shared_constraint", "shared_reward", "observation_or_controller", "exploration", "insufficient_evidence"]},
+    "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "proposed_change": {"type": "object"},
+    "affected_relations": {"type": "array", "items": {"type": "string"}},
+    "required_validation": {"type": "array", "items": {"type": "string"}},
+    "status": {"const": "proposal"}
+  }
+}

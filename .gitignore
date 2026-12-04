@@ -1,0 +1,41 @@
+# Training, test and evaluation output
+runs/
+wandb/
+logs/
+outputs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Isaac Lab install and upstream material not needed to run CADRE
+_isaac_sim
+third_party/IsaacLab/docs/
+third_party/IsaacLab/docker/
+third_party/IsaacLab/.github/
+third_party/IsaacLab/tools/template/
+
+# Editors, OS and local settings
+.claude/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.sample

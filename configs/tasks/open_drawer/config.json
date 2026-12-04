@@ -1,0 +1,1034 @@
+{
+  "schema_version": "cadre.experiment.v3",
+  "seed": 42,
+  "rollout_steps": 24,
+  "eval_every": 100,
+  "policy": {
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "conditioning": "state_only",
+    "observation": {
+      "profile": "task_entity_sites_joints_v1",
+      "entities_by_task": {
+        "libero_goal/open_the_middle_drawer_of_the_cabinet": [
+          "wooden_cabinet_1"
+        ]
+      },
+      "sites_by_task": {
+        "libero_goal/open_the_middle_drawer_of_the_cabinet": []
+      },
+      "joints_by_task": {
+        "libero_goal/open_the_middle_drawer_of_the_cabinet": [
+          "wooden_cabinet_1_middle_level"
+        ]
+      }
+    }
+  },
+  "ppo": null,
+  "popart": {
+    "beta": 0.01,
+    "min_std": 0.01,
+    "enabled": false
+  },
+  "language": {
+    "model": "bert-base-cased",
+    "revision": "main",
+    "max_length": 64,
+    "pooling": "pooler_output"
+  },
+  "feedback": {
+    "enabled": true,
+    "every_updates": 1000,
+    "provider": "claude_cli",
+    "timeout_seconds": 900,
+    "min_evidence": 3,
+    "trial_updates": 1000,
+    "trigger": "curriculum_stall",
+    "every_episodes_per_task": 20,
+    "protocol": "cadre.feedback.program.v1",
+    "every_full_horizon_cycles": 20,
+    "model": "claude-opus-5-5",
+    "max_proposal_attempts": 3,
+    "every_full_episodes_per_task": 20,
+    "diagnosis_mode": "structured_v1",
+    "search": {
+      "candidate_count": 3,
+      "validation_mode": "direct_submit_v1"
+    },
+    "physical_probes": {
+      "enabled": false,
+      "max_requests_per_round": 2,
+      "max_steps": 30,
+      "position_tolerance_m": 0.002
+    },
+    "evidence_reading": {
+      "mode": "five_episode_direct_v1"
+    },
+    "revision_scope": "fixed_event_definitions_v2",
+    "stall_evaluations": 5,
+    "effort": "high",
+    "cli_path": "claude",
+    "parallel_environments_per_task": 512
+  },
+  "render": {
+    "enabled": false,
+    "width": 384,
+    "height": 384
+  },
+  "telemetry": {
+    "tensorboard": true,
+    "wandb": {
+      "enabled": false,
+      "project": "cadre"
+    },
+    "iteration_console": true,
+    "episode_window": 100
+  },
+  "stopping": {
+    "mode": "updates"
+  },
+  "training_episode_mode": "native_termination",
+  "constraint_program": {
+    "enabled": true,
+    "version": "cadre.constraint_program.v1",
+    "diagnostics_mode": "preserve_v1"
+  },
+  "distributed_timeout_minutes": 360,
+  "runtime_optimizations": {
+    "static_pose_cache": true,
+    "step_cache": true,
+    "reuse_rollout_observations": true,
+    "constant_policy_inputs": true
+  },
+  "training_backend": "rsl_rl",
+  "checkpoint_every": 100,
+  "rsl_rl": {
+    "version": "3.0.1",
+    "profile": "IsaacLab-v2.3.0-Franka-Lift",
+    "algorithm": {
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "clip_param": 0.2,
+      "entropy_coef": 0.006,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "learning_rate": 0.0001,
+      "schedule": "adaptive",
+      "gamma": 0.98,
+      "lam": 0.95,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false
+    },
+    "retained_components": [
+      "Single-task 37D decomposition-referenced entity/site/joint input plus robot proprioception; separate 256/256 tanh actor and critic; Gaussian std1.",
+      "PopArt disabled. Raw value targets and bootstraps; ordinary whole-rollout PPO advantage standardization.",
+      "GAE uses actual pre-reset terminal observations; true subgoal stops have no bootstrap; time limits do.",
+      "Fixed subtask/event identities; native success archive covers all worlds. Prefix objectives and reset difficulty are separately recorded."
+    ]
+  },
+  "temporal_evidence": {
+    "enabled": true,
+    "every_updates": 100,
+    "window_updates": 500,
+    "overview_frames": 12,
+    "window_steps": 11,
+    "tile_size": 256,
+    "recorded_episodes_per_task": 1,
+    "history_sources": [],
+    "max_additional_rounds": 2,
+    "max_additional_windows_per_round": 3
+  },
+  "success_archive": {
+    "enabled": true,
+    "selection": "bounded_v1",
+    "training_per_window": 10,
+    "video": "representative_async_v1",
+    "representatives_per_task": 3
+  },
+  "curriculum": {
+    "schema_version": "cadre.curriculum.v1",
+    "enabled": true,
+    "min_course_updates": 0,
+    "consecutive_evaluations": 1,
+    "min_evaluation_episodes": 10,
+    "promotion_rate": 0.8,
+    "retention_rate": 0.7,
+    "min_effect_delta": 0.1,
+    "success_hold_steps": 3,
+    "prefix_reward_mode": "potential_progress_v1",
+    "subgoal_bonus": 1.0,
+    "reset": {
+      "mode": "state_bank_near_to_far_v1",
+      "original_fraction": 0.3,
+      "bank": "taskpacks/open_drawer/inputs/initial_states/reset_bank.json",
+      "bank_hash": "f37d727abf2ad08fbe9e69c1439113ee51b8c319e581381b6e9db525f80f09a2",
+      "levels": [
+        {
+          "id": "near",
+          "distance_m": [
+            0.05,
+            0.1
+          ]
+        },
+        {
+          "id": "middle",
+          "distance_m": [
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "id": "far",
+          "distance_m": [
+            0.2,
+            0.35
+          ]
+        },
+        {
+          "id": "original",
+          "distance_m": null
+        }
+      ]
+    },
+    "promotion_trigger": "evaluation",
+    "require_retention_for_promotion": false,
+    "course_adapter": "data_defined_courses_v1",
+    "prior_target_weight": 0.0,
+    "critic_warmup_updates": 30,
+    "rehearsal_fraction": 0.25,
+    "full_task_terminal_value": "absorbing_success_v1",
+    "stall_task_success": {
+      "policy_id": "stall_task_success_v1",
+      "min_native_success": 0.2,
+      "evaluations": 2
+    },
+    "final_course": {
+      "policy_id": "full_task_early_stop_v1",
+      "good_floor": 0.5,
+      "decline_delta": 0.15,
+      "decline_evaluations": 2,
+      "patience_evaluations": 5,
+      "min_improvement": 0.1,
+      "reset_plateau_evaluations": 3
+    },
+    "courses": [
+      {
+        "id": "reach_middle_handle",
+        "horizon": 100,
+        "hold_steps": 3,
+        "prerequisites": [],
+        "program": {
+          "definitions": {
+            "drawer_pos": {
+              "read": [
+                "state",
+                "bodies",
+                "wooden_cabinet_1_cabinet_middle",
+                "position"
+              ]
+            },
+            "drawer_rot": {
+              "read": [
+                "state",
+                "bodies",
+                "wooden_cabinet_1_cabinet_middle",
+                "rotation"
+              ]
+            },
+            "grip": {
+              "read": [
+                "state",
+                "gripper",
+                "position"
+              ]
+            },
+            "grip_in_drawer": {
+              "op": "matvec",
+              "args": [
+                {
+                  "op": "transpose",
+                  "args": [
+                    {
+                      "ref": "drawer_rot"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "grip"
+                    },
+                    {
+                      "ref": "drawer_pos"
+                    }
+                  ]
+                }
+              ]
+            },
+            "grip_from_handle": {
+              "op": "sub",
+              "args": [
+                {
+                  "ref": "grip_in_drawer"
+                },
+                {
+                  "const": [
+                    0.0,
+                    -0.10275,
+                    0.112
+                  ]
+                }
+              ]
+            },
+            "hx": {
+              "op": "dot",
+              "args": [
+                {
+                  "ref": "grip_from_handle"
+                },
+                {
+                  "const": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "hy": {
+              "op": "dot",
+              "args": [
+                {
+                  "ref": "grip_from_handle"
+                },
+                {
+                  "const": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "hz": {
+              "op": "dot",
+              "args": [
+                {
+                  "ref": "grip_from_handle"
+                },
+                {
+                  "const": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              ]
+            },
+            "hx_excess": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "abs",
+                      "args": [
+                        {
+                          "ref": "hx"
+                        }
+                      ]
+                    },
+                    {
+                      "const": 0.02
+                    }
+                  ]
+                },
+                {
+                  "const": 0.0
+                }
+              ]
+            },
+            "handle_dist": {
+              "op": "sqrt",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "ref": "hx_excess"
+                            },
+                            {
+                              "ref": "hx_excess"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "ref": "hy"
+                            },
+                            {
+                              "ref": "hy"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "hz"
+                        },
+                        {
+                          "ref": "hz"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "op": "sub",
+              "args": [
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "tanh",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "ref": "handle_dist"
+                        },
+                        {
+                          "const": 0.1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "complete": {
+              "op": "lt",
+              "args": [
+                {
+                  "ref": "handle_dist"
+                },
+                {
+                  "const": 0.03
+                }
+              ]
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "open_middle_drawer",
+            "name": "handle_reach",
+            "weight": 1.0
+          }
+        ]
+      },
+      {
+        "id": "touch_middle_handle",
+        "horizon": 150,
+        "hold_steps": 3,
+        "prerequisites": [
+          "reach_middle_handle"
+        ],
+        "program": {
+          "definitions": {
+            "drawer_pos": {
+              "read": [
+                "state",
+                "bodies",
+                "wooden_cabinet_1_cabinet_middle",
+                "position"
+              ]
+            },
+            "drawer_rot": {
+              "read": [
+                "state",
+                "bodies",
+                "wooden_cabinet_1_cabinet_middle",
+                "rotation"
+              ]
+            },
+            "grip": {
+              "read": [
+                "state",
+                "gripper",
+                "position"
+              ]
+            },
+            "grip_in_drawer": {
+              "op": "matvec",
+              "args": [
+                {
+                  "op": "transpose",
+                  "args": [
+                    {
+                      "ref": "drawer_rot"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "grip"
+                    },
+                    {
+                      "ref": "drawer_pos"
+                    }
+                  ]
+                }
+              ]
+            },
+            "grip_from_handle": {
+              "op": "sub",
+              "args": [
+                {
+                  "ref": "grip_in_drawer"
+                },
+                {
+                  "const": [
+                    0.0,
+                    -0.10275,
+                    0.112
+                  ]
+                }
+              ]
+            },
+            "hx": {
+              "op": "dot",
+              "args": [
+                {
+                  "ref": "grip_from_handle"
+                },
+                {
+                  "const": [
+                    1.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "hy": {
+              "op": "dot",
+              "args": [
+                {
+                  "ref": "grip_from_handle"
+                },
+                {
+                  "const": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ]
+            },
+            "hz": {
+              "op": "dot",
+              "args": [
+                {
+                  "ref": "grip_from_handle"
+                },
+                {
+                  "const": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              ]
+            },
+            "hx_excess": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "abs",
+                      "args": [
+                        {
+                          "ref": "hx"
+                        }
+                      ]
+                    },
+                    {
+                      "const": 0.02
+                    }
+                  ]
+                },
+                {
+                  "const": 0.0
+                }
+              ]
+            },
+            "handle_dist": {
+              "op": "sqrt",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "ref": "hx_excess"
+                            },
+                            {
+                              "ref": "hx_excess"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "ref": "hy"
+                            },
+                            {
+                              "ref": "hy"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "hz"
+                        },
+                        {
+                          "ref": "hz"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "near_scaled": {
+              "op": "div",
+              "args": [
+                {
+                  "ref": "handle_dist"
+                },
+                {
+                  "const": 0.04
+                }
+              ]
+            },
+            "near_handle": {
+              "op": "exp",
+              "args": [
+                {
+                  "op": "neg",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "near_scaled"
+                        },
+                        {
+                          "ref": "near_scaled"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "finger_on_cabinet": {
+              "op": "or",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "wooden_cabinet_1",
+                    "left"
+                  ]
+                },
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "wooden_cabinet_1",
+                    "right"
+                  ]
+                }
+              ]
+            },
+            "reach": {
+              "op": "sub",
+              "args": [
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "tanh",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "ref": "handle_dist"
+                        },
+                        {
+                          "const": 0.1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "contact_near": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "finger_on_cabinet"
+                },
+                {
+                  "ref": "near_handle"
+                },
+                {
+                  "const": 0.0
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "op": "clamp",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.5
+                        },
+                        {
+                          "ref": "reach"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.5
+                        },
+                        {
+                          "ref": "contact_near"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "const": 0.0
+                },
+                {
+                  "const": 1.0
+                }
+              ]
+            },
+            "complete": {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "finger_on_cabinet"
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "ref": "handle_dist"
+                    },
+                    {
+                      "const": 0.03
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "open_middle_drawer",
+            "name": "handle_reach",
+            "weight": 0.5
+          },
+          {
+            "source": "diagnostic",
+            "stage": "open_middle_drawer",
+            "name": "handle_contact",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "pull_middle_drawer_partway",
+        "horizon": 200,
+        "hold_steps": 3,
+        "prerequisites": [
+          "touch_middle_handle"
+        ],
+        "program": {
+          "definitions": {
+            "joint_q": {
+              "read": [
+                "state",
+                "joints",
+                "wooden_cabinet_1_middle_level"
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "op": "clamp",
+              "args": [
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "ref": "joint_q"
+                    },
+                    {
+                      "const": -0.06
+                    }
+                  ]
+                },
+                {
+                  "const": 0.0
+                },
+                {
+                  "const": 1.0
+                }
+              ]
+            },
+            "complete": {
+              "op": "le",
+              "args": [
+                {
+                  "ref": "joint_q"
+                },
+                {
+                  "const": -0.06
+                }
+              ]
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "open_middle_drawer",
+            "name": "open_progress",
+            "weight": 0.6
+          },
+          {
+            "source": "diagnostic",
+            "stage": "open_middle_drawer",
+            "name": "handle_contact",
+            "weight": 0.2
+          },
+          {
+            "source": "diagnostic",
+            "stage": "open_middle_drawer",
+            "name": "handle_reach",
+            "weight": 0.2
+          }
+        ]
+      },
+      {
+        "id": "full_task",
+        "horizon": 300
+      }
+    ],
+    "reference_descriptors": "configs/tasks/open_drawer/initialization/reference_descriptors.json",
+    "reference_descriptor_hash": "e45db95b0da26e03cc3ee19dae9f4c823c34ac83600324e8a4835f72fcc27ca8"
+  },
+  "agent_runtime": {
+    "method_id": "curriculum_feedback_v1",
+    "rules_path": "AGENT_RULES.md",
+    "trace_renderer_path": "tools/render_trace.py",
+    "admission_profile": "agent_shaping_admission_v1",
+    "memory": {
+      "id": "agent_memory_v1",
+      "token_budget": 12000,
+      "maintenance_enabled": true,
+      "allowed_parent_registry_hashes": [],
+      "compatibility_reports": [],
+      "projection_version": "semantic_projection_v4",
+      "preferred_token_budget": 8000
+    },
+    "escalation": {
+      "enabled": true,
+      "policy_id": "structural_reward_escalation_v1",
+      "keep_threshold": 2,
+      "min_post_evaluations": 3
+    },
+    "multilevel": {
+      "enabled": true,
+      "policy_id": "multilevel_checkpoint_trials_v2",
+      "levels": [
+        3,
+        4
+      ],
+      "selection": "first_promotion_then_fixed_progress_v1",
+      "execution": "parallel_matched_checkpoint_v1",
+      "max_trial_updates": 1000,
+      "tie_tolerance": 0.05,
+      "parallel": {
+        "poll_seconds": 1,
+        "shutdown_grace_seconds": 30,
+        "device_groups": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ],
+          [
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ]
+      },
+      "early_stop": "matched_first_promotion_v1"
+    },
+    "context_policy": {
+      "id": "agent_bounded_context_v1",
+      "text_token_budget": 120000,
+      "image_token_reserve": 24000,
+      "output_token_reserve": 8192
+    },
+    "course_entry_recovery": {
+      "policy_id": "course_entry_retry_v1",
+      "stall_evaluations": 5,
+      "max_retries_per_context": null,
+      "promotion_regression": {
+        "policy_id": "post_promotion_regression_v1",
+        "window_evaluations": 2,
+        "retained_fraction": 0.5
+      },
+      "stall_extension": {
+        "policy_id": "progress_extended_stall_v1",
+        "max_evaluations": 10,
+        "min_improvement": 0.1
+      }
+    },
+    "stall_response": {
+      "policy_id": "reseed_branches_then_reward_v1",
+      "seed_stride": 1000,
+      "branches": 2
+    },
+    "reward_budget": {
+      "policy_id": "reward_generation_budget_v1",
+      "max_rounds_per_course": null,
+      "max_rounds_per_run": null
+    },
+    "failed_trial_retry": {
+      "policy_id": "failed_trials_regenerate_v1",
+      "max_rounds": null
+    },
+    "run_root": "runs"
+  },
+  "initial_states": {
+    "evaluation_coverage": "ordered_v1",
+    "pools": {
+      "validation": {
+        "path": "taskpacks/open_drawer/inputs/initial_states/validation.json",
+        "sha256": "cfa6ebc46d78198db02088645244d5ae5af09e3e7c9a1cc0020259ec1526fac5",
+        "count": 50
+      },
+      "test": {
+        "path": "taskpacks/open_drawer/inputs/initial_states/test.json",
+        "sha256": "9dc94645079a4781ae051ab45add3e8e81617030f97781cbd7599ad59bec326d",
+        "count": 4096
+      }
+    },
+    "official": {
+      "path": "taskpacks/open_drawer/inputs/initial_states/official.json",
+      "sha256": "fa4b2b6ec33d1c492f5b0e4739b21f57654d41f3f965de328eb6d62ff1606c61",
+      "train_fraction": 0.8
+    }
+  },
+  "tasks": [
+    "libero_goal/open_the_middle_drawer_of_the_cabinet"
+  ],
+  "output": "runs/open_drawer",
+  "dataset_root": "data/RobotLearningLab_Dataset",
+  "initial_descriptors": "configs/tasks/open_drawer/initialization/initial_descriptors.json",
+  "reward_config": "taskpacks/open_drawer/inputs/reward_config.json",
+  "supplemental_task_configs": [],
+  "device": "cuda:0",
+  "expected_world_size": 1,
+  "envs_per_task": 512,
+  "updates": 16300,
+  "eval_episodes": 50,
+  "simulation_backend": "isaac_physx",
+  "controller": "osc_relative",
+  "horizon": 300,
+  "task_config_root": "taskpacks/open_drawer/inputs/task_configs",
+  "descriptor_root": "taskpacks/open_drawer/source/cadre_libero/configs/descriptors",
+  "success": {
+    "mode": "mujoco_libero_v1",
+    "contract": "taskpacks/open_drawer/inputs/native_success.json"
+  },
+  "physics": {
+    "gpu_total_aggregate_pairs_capacity": 131072,
+    "gpu_max_rigid_patch_count": 1048576
+  },
+  "comparison": {
+    "mode": "isaac_libero_declared_task_v1",
+    "policy_initialization": "fresh_seed_42",
+    "environment": "LIBERO task in Isaac Lab (GPU PhysX) with its native LIBERO goal predicate; validation and test pools; shared initialization, decomposition observation rule and reset bank"
+  }
+}

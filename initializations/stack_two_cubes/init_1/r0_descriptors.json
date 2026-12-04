@@ -1,0 +1,1021 @@
+{
+  "Isaac-Stack-Cube-Franka-v0": {
+    "schema_version": "cadre.descriptor.v1",
+    "reward_version": "R0",
+    "task_id": "Isaac-Stack-Cube-Franka-v0",
+    "suite": "isaaclab",
+    "instruction": "Stack the red cube (cube_2) on the blue cube (cube_1) and open the gripper to release it.",
+    "status": "compiled",
+    "source": {
+      "dataset_relative_path": null,
+      "bddl_relative_path": null,
+      "preview_paths": {}
+    },
+    "provenance": {
+      "generator": "cadre.generate_initialization.v1",
+      "visual_agent_used": false,
+      "goal_section_used": false,
+      "obj_of_interest_used": false,
+      "isaaclab": {
+        "geometry": "Isaac Lab USD collision bounds",
+        "geometry_sha256": "e7560f6d9802ccaea33acea75d2a41d213f46f9dc129efc36dbe0dcb6cfa33d7",
+        "demonstrations_used": false,
+        "checkpoint_compatible_with_other_backends": false
+      },
+      "decomposition_sha256": "b149ba569e488a354a1f0039a9b7d65fdfa3a891f5e97f92df3ee1c02e68e566",
+      "reward_source": "shared initialization Agent",
+      "base_reward_reads": false,
+      "human_review": "pending"
+    },
+    "bindings": {
+      "blue cube": {
+        "entity_id": "cube_1",
+        "identity_scope": "native_task_instance",
+        "evidence": [
+          "instruction",
+          "identity"
+        ]
+      },
+      "red cube": {
+        "entity_id": "cube_2",
+        "identity_scope": "native_task_instance",
+        "evidence": [
+          "instruction",
+          "identity"
+        ]
+      }
+    },
+    "entities": {
+      "cube_1": {
+        "category": "blue cube",
+        "body_name": "cube_1",
+        "local_collision_bounds": {
+          "lower": [
+            -0.023502210155129433,
+            -0.023502210155129433,
+            -0.023502210155129433
+          ],
+          "upper": [
+            0.023502210155129433,
+            0.023502210155129433,
+            0.023502210155129433
+          ]
+        },
+        "joints": {},
+        "sites": {
+          "cube_1_top": {
+            "body": "cube_1",
+            "position": [
+              0.0,
+              0.0,
+              0.023502210155129433
+            ],
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "half_size": [
+              0.023502210155129433,
+              0.023502210155129433,
+              0.0
+            ],
+            "geometry_source": "Isaac Lab USD collision top surface"
+          }
+        }
+      },
+      "cube_2": {
+        "category": "red cube",
+        "body_name": "cube_2",
+        "local_collision_bounds": {
+          "lower": [
+            -0.023502210155129433,
+            -0.023502210155129433,
+            -0.023502210155129433
+          ],
+          "upper": [
+            0.023502210155129433,
+            0.023502210155129433,
+            0.023502210155129433
+          ]
+        },
+        "joints": {},
+        "sites": {
+          "cube_2_top": {
+            "body": "cube_2",
+            "position": [
+              0.0,
+              0.0,
+              0.023502210155129433
+            ],
+            "rotation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "half_size": [
+              0.023502210155129433,
+              0.023502210155129433,
+              0.0
+            ],
+            "geometry_source": "Isaac Lab USD collision top surface"
+          }
+        }
+      }
+    },
+    "stages": [
+      {
+        "id": "red_on_blue",
+        "depends_on": [],
+        "constraint": {
+          "operator": "on_support",
+          "subject": "cube_2",
+          "reference": "cube_1",
+          "site": "cube_1_top",
+          "coordinate_frame": "cube_1_top",
+          "geometry_source": "Isaac Lab USD collision top surface",
+          "program": {
+            "version": "cadre.constraint_program.v1",
+            "memory": {},
+            "definitions": {
+              "p": {
+                "read": [
+                  "state",
+                  "bodies",
+                  "$subject",
+                  "position"
+                ]
+              },
+              "r": {
+                "read": [
+                  "state",
+                  "bodies",
+                  "$subject",
+                  "rotation"
+                ]
+              },
+              "gp": {
+                "read": [
+                  "state",
+                  "gripper",
+                  "position"
+                ]
+              },
+              "gr": {
+                "read": [
+                  "state",
+                  "gripper",
+                  "rotation"
+                ]
+              },
+              "top": {
+                "op": "add",
+                "args": [
+                  {
+                    "read": [
+                      "state",
+                      "bodies",
+                      "$reference",
+                      "position"
+                    ]
+                  },
+                  {
+                    "op": "matvec",
+                    "args": [
+                      {
+                        "read": [
+                          "state",
+                          "bodies",
+                          "$reference",
+                          "rotation"
+                        ]
+                      },
+                      {
+                        "const": [
+                          0,
+                          0,
+                          0.023502210155129433
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "bottom": {
+                "op": "amin",
+                "args": [
+                  {
+                    "op": "index",
+                    "args": [
+                      {
+                        "read": [
+                          "state",
+                          "bodies",
+                          "$subject",
+                          "corners"
+                        ]
+                      }
+                    ],
+                    "index": 2,
+                    "axis": -1
+                  }
+                ]
+              },
+              "ceiling": {
+                "op": "amax",
+                "args": [
+                  {
+                    "op": "index",
+                    "args": [
+                      {
+                        "read": [
+                          "state",
+                          "bodies",
+                          "$reference",
+                          "corners"
+                        ]
+                      }
+                    ],
+                    "index": 2,
+                    "axis": -1
+                  }
+                ]
+              },
+              "bottom_center": {
+                "op": "stack",
+                "args": [
+                  {
+                    "op": "index",
+                    "args": [
+                      {
+                        "ref": "p"
+                      }
+                    ],
+                    "index": 0
+                  },
+                  {
+                    "op": "index",
+                    "args": [
+                      {
+                        "ref": "p"
+                      }
+                    ],
+                    "index": 1
+                  },
+                  {
+                    "ref": "bottom"
+                  }
+                ]
+              },
+              "open": {
+                "op": "clamp",
+                "args": [
+                  {
+                    "read": [
+                      "state",
+                      "gripper",
+                      "aperture_fraction"
+                    ]
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "const": 1
+                  }
+                ]
+              },
+              "approach": {
+                "op": "exp",
+                "args": [
+                  {
+                    "op": "neg",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "norm",
+                            "args": [
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "ref": "gp"
+                                  },
+                                  {
+                                    "ref": "p"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "const": 0.047004420310258865
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "jaw": {
+                "op": "matvec",
+                "args": [
+                  {
+                    "ref": "gr"
+                  },
+                  {
+                    "const": [
+                      0,
+                      1,
+                      0
+                    ]
+                  }
+                ]
+              },
+              "jaw_fit": {
+                "op": "max",
+                "args": [
+                  {
+                    "op": "abs",
+                    "args": [
+                      {
+                        "op": "dot",
+                        "args": [
+                          {
+                            "ref": "jaw"
+                          },
+                          {
+                            "op": "matvec",
+                            "args": [
+                              {
+                                "ref": "r"
+                              },
+                              {
+                                "const": [
+                                  1,
+                                  0,
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "abs",
+                    "args": [
+                      {
+                        "op": "dot",
+                        "args": [
+                          {
+                            "ref": "jaw"
+                          },
+                          {
+                            "op": "matvec",
+                            "args": [
+                              {
+                                "ref": "r"
+                              },
+                              {
+                                "const": [
+                                  0,
+                                  1,
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "approach_fit": {
+                "op": "abs",
+                "args": [
+                  {
+                    "op": "dot",
+                    "args": [
+                      {
+                        "op": "matvec",
+                        "args": [
+                          {
+                            "ref": "gr"
+                          },
+                          {
+                            "const": [
+                              0,
+                              0,
+                              1
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "matvec",
+                        "args": [
+                          {
+                            "ref": "r"
+                          },
+                          {
+                            "const": [
+                              0,
+                              0,
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "orientation": {
+                "op": "clamp",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "jaw_fit"
+                      },
+                      {
+                        "ref": "approach_fit"
+                      }
+                    ]
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "const": 1
+                  }
+                ]
+              },
+              "alignment": {
+                "op": "mul",
+                "args": [
+                  {
+                    "ref": "approach"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "open"
+                      },
+                      {
+                        "ref": "orientation"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "left": {
+                "read": [
+                  "state",
+                  "finger_contacts",
+                  "$subject",
+                  "left"
+                ]
+              },
+              "right": {
+                "read": [
+                  "state",
+                  "finger_contacts",
+                  "$subject",
+                  "right"
+                ]
+              },
+              "coupled": {
+                "op": "and",
+                "args": [
+                  {
+                    "ref": "left"
+                  },
+                  {
+                    "ref": "right"
+                  }
+                ]
+              },
+              "lf": {
+                "read": [
+                  "state",
+                  "finger_contacts",
+                  "$subject",
+                  "left_force"
+                ]
+              },
+              "rf": {
+                "read": [
+                  "state",
+                  "finger_contacts",
+                  "$subject",
+                  "right_force"
+                ]
+              },
+              "ln": {
+                "op": "norm",
+                "args": [
+                  {
+                    "ref": "lf"
+                  }
+                ]
+              },
+              "rn": {
+                "op": "norm",
+                "args": [
+                  {
+                    "ref": "rf"
+                  }
+                ]
+              },
+              "opposition": {
+                "op": "clamp",
+                "args": [
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "neg",
+                        "args": [
+                          {
+                            "op": "dot",
+                            "args": [
+                              {
+                                "ref": "lf"
+                              },
+                              {
+                                "ref": "rf"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "max",
+                        "args": [
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "ref": "ln"
+                              },
+                              {
+                                "ref": "rn"
+                              }
+                            ]
+                          },
+                          {
+                            "const": 1e-12
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "const": 1
+                  }
+                ]
+              },
+              "coupling": {
+                "op": "mul",
+                "args": [
+                  {
+                    "ref": "opposition"
+                  },
+                  {
+                    "op": "tanh",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "min",
+                            "args": [
+                              {
+                                "ref": "ln"
+                              },
+                              {
+                                "ref": "rn"
+                              }
+                            ]
+                          },
+                          {
+                            "const": 0.01
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "clearance": {
+                "op": "clamp",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "const": 1
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "max",
+                            "args": [
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "add",
+                                    "args": [
+                                      {
+                                        "ref": "ceiling"
+                                      },
+                                      {
+                                        "const": 0.01
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "bottom"
+                                  }
+                                ]
+                              },
+                              {
+                                "const": 0
+                              }
+                            ]
+                          },
+                          {
+                            "const": 0.047004420310258865
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "const": 0
+                  },
+                  {
+                    "const": 1
+                  }
+                ]
+              },
+              "lift_clearance": {
+                "op": "where",
+                "args": [
+                  {
+                    "ref": "coupled"
+                  },
+                  {
+                    "ref": "clearance"
+                  },
+                  {
+                    "const": 0
+                  }
+                ]
+              },
+              "destination_proximity": {
+                "op": "exp",
+                "args": [
+                  {
+                    "op": "neg",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "norm",
+                            "args": [
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "ref": "p"
+                                  },
+                                  {
+                                    "ref": "top"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "const": 0.047004420310258865
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "transport": {
+                "op": "where",
+                "args": [
+                  {
+                    "ref": "coupled"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "clearance"
+                      },
+                      {
+                        "ref": "destination_proximity"
+                      }
+                    ]
+                  },
+                  {
+                    "const": 0
+                  }
+                ]
+              },
+              "supported": {
+                "read": [
+                  "state",
+                  "support_contacts",
+                  [
+                    "$subject",
+                    "$reference"
+                  ]
+                ]
+              },
+              "seating_proximity": {
+                "op": "exp",
+                "args": [
+                  {
+                    "op": "neg",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "op": "norm",
+                            "args": [
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "ref": "bottom_center"
+                                  },
+                                  {
+                                    "ref": "top"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "const": 0.047004420310258865
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "placement": {
+                "op": "where",
+                "args": [
+                  {
+                    "ref": "supported"
+                  },
+                  {
+                    "const": 1
+                  },
+                  {
+                    "op": "where",
+                    "args": [
+                      {
+                        "ref": "coupled"
+                      },
+                      {
+                        "ref": "seating_proximity"
+                      },
+                      {
+                        "const": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              "release": {
+                "op": "where",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "ref": "supported"
+                      },
+                      {
+                        "op": "not",
+                        "args": [
+                          {
+                            "op": "or",
+                            "args": [
+                              {
+                                "ref": "left"
+                              },
+                              {
+                                "ref": "right"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "open"
+                  },
+                  {
+                    "const": 0
+                  }
+                ]
+              },
+              "progress": {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "stack",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "const": 0.15
+                          },
+                          {
+                            "ref": "approach"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "const": 0.1
+                          },
+                          {
+                            "ref": "alignment"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "const": 0.15
+                          },
+                          {
+                            "ref": "coupling"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "const": 0.15
+                          },
+                          {
+                            "ref": "lift_clearance"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "const": 0.15
+                          },
+                          {
+                            "ref": "transport"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "const": 0.2
+                          },
+                          {
+                            "ref": "placement"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "score": {
+                "op": "where",
+                "args": [
+                  {
+                    "ref": "supported"
+                  },
+                  {
+                    "const": 1
+                  },
+                  {
+                    "ref": "progress"
+                  }
+                ]
+              },
+              "complete": {
+                "ref": "supported"
+              }
+            },
+            "diagnostics": {
+              "approach": {
+                "ref": "approach"
+              },
+              "alignment": {
+                "ref": "alignment"
+              },
+              "coupling": {
+                "ref": "coupling"
+              },
+              "lift_clearance": {
+                "ref": "lift_clearance"
+              },
+              "transport": {
+                "ref": "transport"
+              },
+              "placement": {
+                "ref": "placement"
+              },
+              "release": {
+                "ref": "release"
+              }
+            }
+          }
+        },
+        "persistent_final_goal": true,
+        "obligation": "instruction_required",
+        "evidence": [
+          "instruction",
+          "geometry"
+        ]
+      }
+    ],
+    "final_constraints": [
+      {
+        "operator": "on_support",
+        "subject": "cube_2",
+        "reference": "cube_1",
+        "site": "cube_1_top",
+        "coordinate_frame": "cube_1_top",
+        "geometry_source": "Isaac Lab USD collision top surface"
+      }
+    ],
+    "issues": [
+      "The executable final constraint covers the stack relation but does not encode the required final opening and release; the curriculum's red_release course and the native success (both fingers open) carry that obligation.",
+      "Stage dependencies express the instruction's then ordering. Interpreter enforcement must be verified; no phase_contract.v2 execution gates are asserted because required phase parameters were not supplied.",
+      "Support relations must use live reference-site poses and measured subject collision geometry, not fixed initial world coordinates.",
+      "Support-contact maps have tuple keys inaccessible to the stated v1 JSON read language. Verify that on_support has supported interpreter access to the required physical observations; do not invent a JSON path or silently equate proximity with support.",
+      "No phase templates, numerical tolerances, hold durations, or controller limits are supplied. None are invented, and the native_success thresholds are not adopted.",
+      "No tools or numerical validation were run under the offline contract; review and interpreter validation remain pending."
+    ]
+  }
+}

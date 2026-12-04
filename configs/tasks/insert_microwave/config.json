@@ -1,0 +1,2698 @@
+{
+  "schema_version": "cadre.experiment.v3",
+  "seed": 42,
+  "rollout_steps": 24,
+  "eval_every": 100,
+  "policy": {
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "conditioning": "state_only",
+    "observation": {
+      "profile": "task_entity_sites_joints_v1",
+      "entities_by_task": {
+        "libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": [
+          "white_yellow_mug_1",
+          "microwave_1"
+        ]
+      },
+      "sites_by_task": {
+        "libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": [
+          "microwave_1_heating_region"
+        ]
+      },
+      "joints_by_task": {
+        "libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": [
+          "microwave_1_microjoint"
+        ]
+      }
+    }
+  },
+  "ppo": null,
+  "popart": {
+    "beta": 0.01,
+    "min_std": 0.01,
+    "enabled": false
+  },
+  "language": {
+    "model": "bert-base-cased",
+    "revision": "main",
+    "max_length": 64,
+    "pooling": "pooler_output"
+  },
+  "feedback": {
+    "enabled": true,
+    "every_updates": 1000,
+    "provider": "claude_cli",
+    "timeout_seconds": 900,
+    "min_evidence": 3,
+    "trial_updates": 1000,
+    "trigger": "curriculum_stall",
+    "every_episodes_per_task": 20,
+    "protocol": "cadre.feedback.program.v1",
+    "every_full_horizon_cycles": 20,
+    "model": "claude-opus-5-5",
+    "max_proposal_attempts": 3,
+    "every_full_episodes_per_task": 20,
+    "diagnosis_mode": "structured_v1",
+    "search": {
+      "candidate_count": 3,
+      "validation_mode": "direct_submit_v1"
+    },
+    "physical_probes": {
+      "enabled": false,
+      "max_requests_per_round": 2,
+      "max_steps": 30,
+      "position_tolerance_m": 0.002
+    },
+    "evidence_reading": {
+      "mode": "five_episode_direct_v1"
+    },
+    "revision_scope": "fixed_event_definitions_v2",
+    "stall_evaluations": 5,
+    "effort": "high",
+    "cli_path": "claude",
+    "parallel_environments_per_task": 2048
+  },
+  "render": {
+    "enabled": false,
+    "width": 384,
+    "height": 384
+  },
+  "telemetry": {
+    "tensorboard": true,
+    "wandb": {
+      "enabled": false,
+      "project": "cadre"
+    },
+    "iteration_console": true,
+    "episode_window": 100
+  },
+  "stopping": {
+    "mode": "updates"
+  },
+  "training_episode_mode": "native_termination",
+  "constraint_program": {
+    "enabled": true,
+    "version": "cadre.constraint_program.v1",
+    "diagnostics_mode": "preserve_v1"
+  },
+  "distributed_timeout_minutes": 360,
+  "runtime_optimizations": {
+    "static_pose_cache": true,
+    "step_cache": true,
+    "reuse_rollout_observations": true,
+    "constant_policy_inputs": true
+  },
+  "training_backend": "rsl_rl",
+  "checkpoint_every": 100,
+  "rsl_rl": {
+    "version": "3.0.1",
+    "profile": "IsaacLab-v2.3.0-Franka-Lift",
+    "algorithm": {
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "clip_param": 0.2,
+      "entropy_coef": 0.006,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "learning_rate": 0.0001,
+      "schedule": "adaptive",
+      "gamma": 0.98,
+      "lam": 0.95,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false
+    },
+    "retained_components": [
+      "Single-task 60D decomposition-referenced entity/site/joint input plus robot proprioception; separate 256/256 tanh actor and critic; Gaussian std1.",
+      "PopArt disabled. Raw value targets and bootstraps; ordinary whole-rollout PPO advantage standardization.",
+      "GAE uses actual pre-reset terminal observations; true subgoal stops have no bootstrap; time limits do.",
+      "Fixed subtask/event identities; native success archive covers all worlds. Prefix objectives and reset difficulty are separately recorded."
+    ]
+  },
+  "temporal_evidence": {
+    "enabled": true,
+    "every_updates": 100,
+    "window_updates": 500,
+    "overview_frames": 12,
+    "window_steps": 11,
+    "tile_size": 256,
+    "recorded_episodes_per_task": 1,
+    "history_sources": [],
+    "max_additional_rounds": 2,
+    "max_additional_windows_per_round": 3
+  },
+  "success_archive": {
+    "enabled": true,
+    "selection": "bounded_v1",
+    "training_per_window": 10,
+    "video": "representative_async_v1",
+    "representatives_per_task": 3,
+    "ring_device": "cpu"
+  },
+  "curriculum": {
+    "schema_version": "cadre.curriculum.v1",
+    "enabled": true,
+    "min_course_updates": 0,
+    "consecutive_evaluations": 1,
+    "min_evaluation_episodes": 10,
+    "promotion_rate": 0.8,
+    "retention_rate": 0.7,
+    "min_effect_delta": 0.1,
+    "success_hold_steps": 3,
+    "prefix_reward_mode": "potential_progress_v1",
+    "subgoal_bonus": 1.0,
+    "reset": {
+      "mode": "state_bank_near_to_far_v1",
+      "original_fraction": 0.3,
+      "bank": "taskpacks/insert_microwave/inputs/initial_states/reset_bank.json",
+      "bank_hash": "b1a3dfab4f27c94a5e4ac6ffa123d8ede72bf20c147a238766f541e1fee404a0",
+      "levels": [
+        {
+          "id": "near",
+          "distance_m": [
+            0.05,
+            0.1
+          ]
+        },
+        {
+          "id": "middle",
+          "distance_m": [
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "id": "far",
+          "distance_m": [
+            0.2,
+            0.35
+          ]
+        },
+        {
+          "id": "original",
+          "distance_m": null
+        }
+      ]
+    },
+    "promotion_trigger": "evaluation",
+    "require_retention_for_promotion": false,
+    "course_adapter": "data_defined_courses_v1",
+    "prior_target_weight": 0.0,
+    "critic_warmup_updates": 30,
+    "rehearsal_fraction": 0.25,
+    "full_task_terminal_value": "absorbing_success_v1",
+    "stall_task_success": {
+      "policy_id": "stall_task_success_v1",
+      "min_native_success": 0.2,
+      "evaluations": 2
+    },
+    "final_course": {
+      "policy_id": "full_task_early_stop_v1",
+      "good_floor": 0.5,
+      "decline_delta": 0.15,
+      "decline_evaluations": 2,
+      "patience_evaluations": 5,
+      "min_improvement": 0.1,
+      "reset_plateau_evaluations": 3
+    },
+    "courses": [
+      {
+        "id": "mug_align",
+        "horizon": 70,
+        "hold_steps": 3,
+        "prerequisites": [],
+        "program": {
+          "definitions": {
+            "mug_p": {
+              "read": [
+                "state",
+                "bodies",
+                "white_yellow_mug_1",
+                "position"
+              ]
+            },
+            "mug_R": {
+              "read": [
+                "state",
+                "bodies",
+                "white_yellow_mug_1",
+                "rotation"
+              ]
+            },
+            "g_p": {
+              "read": [
+                "state",
+                "gripper",
+                "position"
+              ]
+            },
+            "g_local": {
+              "op": "matvec",
+              "args": [
+                {
+                  "op": "transpose",
+                  "args": [
+                    {
+                      "ref": "mug_R"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "g_p"
+                    },
+                    {
+                      "ref": "mug_p"
+                    }
+                  ]
+                }
+              ]
+            },
+            "g_clamped": {
+              "op": "clamp",
+              "args": [
+                {
+                  "ref": "g_local"
+                },
+                {
+                  "const": [
+                    -0.0691,
+                    -0.052177,
+                    -1.1e-05
+                  ]
+                },
+                {
+                  "const": [
+                    0.06913,
+                    0.050311,
+                    0.104783
+                  ]
+                }
+              ]
+            },
+            "d_box": {
+              "op": "norm",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "g_local"
+                    },
+                    {
+                      "ref": "g_clamped"
+                    }
+                  ]
+                }
+              ]
+            },
+            "is_open": {
+              "op": "ge",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "gripper",
+                    "aperture_fraction"
+                  ]
+                },
+                {
+                  "const": 0.6
+                }
+              ]
+            },
+            "finger_vec": {
+              "op": "sub",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "gripper",
+                    "right_finger_body_position"
+                  ]
+                },
+                {
+                  "read": [
+                    "state",
+                    "gripper",
+                    "left_finger_body_position"
+                  ]
+                }
+              ]
+            },
+            "finger_tilt": {
+              "op": "div",
+              "args": [
+                {
+                  "op": "abs",
+                  "args": [
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "ref": "finger_vec"
+                        }
+                      ],
+                      "index": 2
+                    }
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "norm",
+                      "args": [
+                        {
+                          "ref": "finger_vec"
+                        }
+                      ]
+                    },
+                    {
+                      "const": 1e-06
+                    }
+                  ]
+                }
+              ]
+            },
+            "horiz": {
+              "op": "le",
+              "args": [
+                {
+                  "ref": "finger_tilt"
+                },
+                {
+                  "const": 0.35
+                }
+              ]
+            },
+            "near": {
+              "op": "le",
+              "args": [
+                {
+                  "ref": "d_box"
+                },
+                {
+                  "const": 0.03
+                }
+              ]
+            },
+            "done": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "ref": "is_open"
+                    },
+                    {
+                      "ref": "near"
+                    }
+                  ]
+                },
+                {
+                  "ref": "horiz"
+                }
+              ]
+            },
+            "partial": {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "const": 0.6
+                    },
+                    {
+                      "op": "clamp",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "const": 1.0
+                            },
+                            {
+                              "op": "div",
+                              "args": [
+                                {
+                                  "ref": "d_box"
+                                },
+                                {
+                                  "const": 0.4
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.0
+                        },
+                        {
+                          "const": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.2
+                        },
+                        {
+                          "op": "where",
+                          "args": [
+                            {
+                              "ref": "is_open"
+                            },
+                            {
+                              "const": 1.0
+                            },
+                            {
+                              "const": 0.0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.2
+                        },
+                        {
+                          "op": "where",
+                          "args": [
+                            {
+                              "ref": "horiz"
+                            },
+                            {
+                              "const": 1.0
+                            },
+                            {
+                              "const": 0.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "score_val": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "done"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "clamp",
+                  "args": [
+                    {
+                      "ref": "partial"
+                    },
+                    {
+                      "const": 0.0
+                    },
+                    {
+                      "const": 1.0
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "ref": "score_val"
+            },
+            "complete": {
+              "ref": "done"
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "reach",
+            "weight": 0.7
+          },
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "align",
+            "weight": 0.3
+          }
+        ]
+      },
+      {
+        "id": "mug_couple",
+        "horizon": 90,
+        "hold_steps": 5,
+        "prerequisites": [
+          "mug_align"
+        ],
+        "program": {
+          "definitions": {
+            "lc": {
+              "read": [
+                "state",
+                "finger_contacts",
+                "white_yellow_mug_1",
+                "left"
+              ]
+            },
+            "rc": {
+              "read": [
+                "state",
+                "finger_contacts",
+                "white_yellow_mug_1",
+                "right"
+              ]
+            },
+            "done": {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "lc"
+                },
+                {
+                  "ref": "rc"
+                }
+              ]
+            },
+            "score_val": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "done"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "const": 0.5
+                    },
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "op": "where",
+                          "args": [
+                            {
+                              "ref": "lc"
+                            },
+                            {
+                              "const": 1.0
+                            },
+                            {
+                              "const": 0.0
+                            }
+                          ]
+                        },
+                        {
+                          "op": "where",
+                          "args": [
+                            {
+                              "ref": "rc"
+                            },
+                            {
+                              "const": 1.0
+                            },
+                            {
+                              "const": 0.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "ref": "score_val"
+            },
+            "complete": {
+              "ref": "done"
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "reach",
+            "weight": 0.3
+          },
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "align",
+            "weight": 0.2
+          },
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "coupled",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "mug_lift",
+        "horizon": 110,
+        "hold_steps": 5,
+        "prerequisites": [
+          "mug_couple"
+        ],
+        "program": {
+          "definitions": {
+            "coupled": {
+              "op": "and",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "white_yellow_mug_1",
+                    "left"
+                  ]
+                },
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "white_yellow_mug_1",
+                    "right"
+                  ]
+                }
+              ]
+            },
+            "coupled_f": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "coupled"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "const": 0.0
+                }
+              ]
+            },
+            "mug_low": {
+              "op": "amin",
+              "args": [
+                {
+                  "op": "index",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "bodies",
+                        "white_yellow_mug_1",
+                        "corners"
+                      ]
+                    }
+                  ],
+                  "index": 2
+                }
+              ]
+            },
+            "lift_thr": {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "index",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "sites",
+                        "microwave_1_heating_region",
+                        "position"
+                      ]
+                    }
+                  ],
+                  "index": 2
+                },
+                {
+                  "const": 0.07
+                }
+              ]
+            },
+            "prog": {
+              "op": "clamp",
+              "args": [
+                {
+                  "op": "div",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "mug_low"
+                        },
+                        {
+                          "const": 0.895
+                        }
+                      ]
+                    },
+                    {
+                      "const": 0.051
+                    }
+                  ]
+                },
+                {
+                  "const": 0.0
+                },
+                {
+                  "const": 1.0
+                }
+              ]
+            },
+            "done": {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "coupled"
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "mug_low"
+                    },
+                    {
+                      "ref": "lift_thr"
+                    }
+                  ]
+                }
+              ]
+            },
+            "score_val": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "done"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "coupled_f"
+                    },
+                    {
+                      "op": "add",
+                      "args": [
+                        {
+                          "const": 0.5
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "const": 0.45
+                            },
+                            {
+                              "ref": "prog"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "ref": "score_val"
+            },
+            "complete": {
+              "ref": "done"
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "reach",
+            "weight": 0.1
+          },
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "coupled",
+            "weight": 0.4
+          },
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "lift_progress",
+            "weight": 0.5
+          }
+        ]
+      },
+      {
+        "id": "mug_transport",
+        "horizon": 165,
+        "hold_steps": 3,
+        "prerequisites": [
+          "mug_lift"
+        ],
+        "program": {
+          "definitions": {
+            "coupled": {
+              "op": "and",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "white_yellow_mug_1",
+                    "left"
+                  ]
+                },
+                {
+                  "read": [
+                    "state",
+                    "finger_contacts",
+                    "white_yellow_mug_1",
+                    "right"
+                  ]
+                }
+              ]
+            },
+            "coupled_f": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "coupled"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "const": 0.0
+                }
+              ]
+            },
+            "mug_p": {
+              "read": [
+                "state",
+                "bodies",
+                "white_yellow_mug_1",
+                "position"
+              ]
+            },
+            "mug_low": {
+              "op": "amin",
+              "args": [
+                {
+                  "op": "index",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "bodies",
+                        "white_yellow_mug_1",
+                        "corners"
+                      ]
+                    }
+                  ],
+                  "index": 2
+                }
+              ]
+            },
+            "site_p": {
+              "read": [
+                "state",
+                "sites",
+                "microwave_1_heating_region",
+                "position"
+              ]
+            },
+            "site_R": {
+              "read": [
+                "state",
+                "sites",
+                "microwave_1_heating_region",
+                "rotation"
+              ]
+            },
+            "mug_site": {
+              "op": "matvec",
+              "args": [
+                {
+                  "op": "transpose",
+                  "args": [
+                    {
+                      "ref": "site_R"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "mug_p"
+                    },
+                    {
+                      "ref": "site_p"
+                    }
+                  ]
+                }
+              ]
+            },
+            "lx": {
+              "op": "abs",
+              "args": [
+                {
+                  "op": "index",
+                  "args": [
+                    {
+                      "ref": "mug_site"
+                    }
+                  ],
+                  "index": 0
+                }
+              ]
+            },
+            "ly": {
+              "op": "abs",
+              "args": [
+                {
+                  "op": "index",
+                  "args": [
+                    {
+                      "ref": "mug_site"
+                    }
+                  ],
+                  "index": 1
+                }
+              ]
+            },
+            "in_fp": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "ref": "lx"
+                    },
+                    {
+                      "const": 0.12
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "ref": "ly"
+                    },
+                    {
+                      "const": 0.0835
+                    }
+                  ]
+                }
+              ]
+            },
+            "hd": {
+              "op": "sqrt",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "lx"
+                        },
+                        {
+                          "ref": "lx"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "ly"
+                        },
+                        {
+                          "ref": "ly"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "near_site": {
+              "op": "le",
+              "args": [
+                {
+                  "ref": "hd"
+                },
+                {
+                  "const": 0.1382
+                }
+              ]
+            },
+            "lifted": {
+              "op": "ge",
+              "args": [
+                {
+                  "ref": "mug_low"
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "ref": "site_p"
+                        }
+                      ],
+                      "index": 2
+                    },
+                    {
+                      "const": 0.07
+                    }
+                  ]
+                }
+              ]
+            },
+            "done": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "ref": "coupled"
+                    },
+                    {
+                      "ref": "lifted"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "ref": "in_fp"
+                    },
+                    {
+                      "ref": "near_site"
+                    }
+                  ]
+                }
+              ]
+            },
+            "score_val": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "done"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "ref": "coupled_f"
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "const": 0.9
+                        },
+                        {
+                          "op": "clamp",
+                          "args": [
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "const": 1.0
+                                },
+                                {
+                                  "op": "div",
+                                  "args": [
+                                    {
+                                      "ref": "hd"
+                                    },
+                                    {
+                                      "const": 0.4
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "const": 0.0
+                            },
+                            {
+                              "const": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "ref": "score_val"
+            },
+            "complete": {
+              "ref": "done"
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "coupled",
+            "weight": 0.2
+          },
+          {
+            "source": "diagnostic",
+            "stage": "grasp_lift_white_yellow_mug",
+            "name": "lift_progress",
+            "weight": 0.2
+          },
+          {
+            "source": "diagnostic",
+            "stage": "white_yellow_mug_in_microwave",
+            "name": "transport",
+            "weight": 0.6
+          }
+        ]
+      },
+      {
+        "id": "mug_place",
+        "horizon": 185,
+        "hold_steps": 5,
+        "prerequisites": [
+          "mug_transport"
+        ],
+        "program": {
+          "definitions": {
+            "mug_p": {
+              "read": [
+                "state",
+                "bodies",
+                "white_yellow_mug_1",
+                "position"
+              ]
+            },
+            "site_p": {
+              "read": [
+                "state",
+                "sites",
+                "microwave_1_heating_region",
+                "position"
+              ]
+            },
+            "site_R": {
+              "read": [
+                "state",
+                "sites",
+                "microwave_1_heating_region",
+                "rotation"
+              ]
+            },
+            "mug_site": {
+              "op": "matvec",
+              "args": [
+                {
+                  "op": "transpose",
+                  "args": [
+                    {
+                      "ref": "site_R"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "mug_p"
+                    },
+                    {
+                      "ref": "site_p"
+                    }
+                  ]
+                }
+              ]
+            },
+            "inside": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "abs",
+                          "args": [
+                            {
+                              "op": "index",
+                              "args": [
+                                {
+                                  "ref": "mug_site"
+                                }
+                              ],
+                              "index": 0
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.12
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "abs",
+                          "args": [
+                            {
+                              "op": "index",
+                              "args": [
+                                {
+                                  "ref": "mug_site"
+                                }
+                              ],
+                              "index": 1
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.0835
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "op": "index",
+                          "args": [
+                            {
+                              "ref": "mug_site"
+                            }
+                          ],
+                          "index": 2
+                        },
+                        {
+                          "const": -0.1
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "index",
+                          "args": [
+                            {
+                              "ref": "mug_site"
+                            }
+                          ],
+                          "index": 2
+                        },
+                        {
+                          "const": 0.08
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "support": {
+              "read": [
+                "state",
+                "support_contacts",
+                [
+                  "white_yellow_mug_1",
+                  "microwave_1"
+                ]
+              ]
+            },
+            "done": {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "inside"
+                },
+                {
+                  "ref": "support"
+                }
+              ]
+            },
+            "score_val": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "done"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "const": 0.5
+                    },
+                    {
+                      "op": "where",
+                      "args": [
+                        {
+                          "ref": "inside"
+                        },
+                        {
+                          "const": 1.0
+                        },
+                        {
+                          "const": 0.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "ref": "score_val"
+            },
+            "complete": {
+              "ref": "done"
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "white_yellow_mug_in_microwave",
+            "name": "transport",
+            "weight": 0.4
+          },
+          {
+            "source": "diagnostic",
+            "stage": "white_yellow_mug_in_microwave",
+            "name": "settled",
+            "weight": 0.6
+          }
+        ]
+      },
+      {
+        "id": "mug_release",
+        "horizon": 200,
+        "hold_steps": 5,
+        "prerequisites": [
+          "mug_place"
+        ],
+        "program": {
+          "definitions": {
+            "mug_p": {
+              "read": [
+                "state",
+                "bodies",
+                "white_yellow_mug_1",
+                "position"
+              ]
+            },
+            "site_p": {
+              "read": [
+                "state",
+                "sites",
+                "microwave_1_heating_region",
+                "position"
+              ]
+            },
+            "site_R": {
+              "read": [
+                "state",
+                "sites",
+                "microwave_1_heating_region",
+                "rotation"
+              ]
+            },
+            "mug_site": {
+              "op": "matvec",
+              "args": [
+                {
+                  "op": "transpose",
+                  "args": [
+                    {
+                      "ref": "site_R"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "mug_p"
+                    },
+                    {
+                      "ref": "site_p"
+                    }
+                  ]
+                }
+              ]
+            },
+            "inside": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "abs",
+                          "args": [
+                            {
+                              "op": "index",
+                              "args": [
+                                {
+                                  "ref": "mug_site"
+                                }
+                              ],
+                              "index": 0
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.12
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "abs",
+                          "args": [
+                            {
+                              "op": "index",
+                              "args": [
+                                {
+                                  "ref": "mug_site"
+                                }
+                              ],
+                              "index": 1
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.0835
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "op": "index",
+                          "args": [
+                            {
+                              "ref": "mug_site"
+                            }
+                          ],
+                          "index": 2
+                        },
+                        {
+                          "const": -0.1
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "index",
+                          "args": [
+                            {
+                              "ref": "mug_site"
+                            }
+                          ],
+                          "index": 2
+                        },
+                        {
+                          "const": 0.08
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "settled": {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "inside"
+                },
+                {
+                  "read": [
+                    "state",
+                    "support_contacts",
+                    [
+                      "white_yellow_mug_1",
+                      "microwave_1"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "released": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "white_yellow_mug_1",
+                            "left"
+                          ]
+                        },
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "white_yellow_mug_1",
+                            "right"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "gripper",
+                        "aperture_fraction"
+                      ]
+                    },
+                    {
+                      "const": 0.6
+                    }
+                  ]
+                }
+              ]
+            },
+            "done": {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "settled"
+                },
+                {
+                  "ref": "released"
+                }
+              ]
+            },
+            "score_val": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "done"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "const": 0.5
+                    },
+                    {
+                      "op": "where",
+                      "args": [
+                        {
+                          "ref": "settled"
+                        },
+                        {
+                          "const": 1.0
+                        },
+                        {
+                          "const": 0.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "ref": "score_val"
+            },
+            "complete": {
+              "ref": "done"
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "white_yellow_mug_in_microwave",
+            "name": "settled",
+            "weight": 0.4
+          },
+          {
+            "source": "diagnostic",
+            "stage": "white_yellow_mug_in_microwave",
+            "name": "released",
+            "weight": 0.6
+          }
+        ]
+      },
+      {
+        "id": "mug_withdraw",
+        "horizon": 225,
+        "hold_steps": 3,
+        "prerequisites": [
+          "mug_release"
+        ],
+        "program": {
+          "definitions": {
+            "mug_p": {
+              "read": [
+                "state",
+                "bodies",
+                "white_yellow_mug_1",
+                "position"
+              ]
+            },
+            "site_p": {
+              "read": [
+                "state",
+                "sites",
+                "microwave_1_heating_region",
+                "position"
+              ]
+            },
+            "site_R": {
+              "read": [
+                "state",
+                "sites",
+                "microwave_1_heating_region",
+                "rotation"
+              ]
+            },
+            "mug_site": {
+              "op": "matvec",
+              "args": [
+                {
+                  "op": "transpose",
+                  "args": [
+                    {
+                      "ref": "site_R"
+                    }
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "mug_p"
+                    },
+                    {
+                      "ref": "site_p"
+                    }
+                  ]
+                }
+              ]
+            },
+            "inside": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "abs",
+                          "args": [
+                            {
+                              "op": "index",
+                              "args": [
+                                {
+                                  "ref": "mug_site"
+                                }
+                              ],
+                              "index": 0
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.12
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "abs",
+                          "args": [
+                            {
+                              "op": "index",
+                              "args": [
+                                {
+                                  "ref": "mug_site"
+                                }
+                              ],
+                              "index": 1
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.0835
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "op": "index",
+                          "args": [
+                            {
+                              "ref": "mug_site"
+                            }
+                          ],
+                          "index": 2
+                        },
+                        {
+                          "const": -0.1
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "index",
+                          "args": [
+                            {
+                              "ref": "mug_site"
+                            }
+                          ],
+                          "index": 2
+                        },
+                        {
+                          "const": 0.08
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "settled": {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "inside"
+                },
+                {
+                  "read": [
+                    "state",
+                    "support_contacts",
+                    [
+                      "white_yellow_mug_1",
+                      "microwave_1"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "is_open": {
+              "op": "ge",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "gripper",
+                    "aperture_fraction"
+                  ]
+                },
+                {
+                  "const": 0.6
+                }
+              ]
+            },
+            "touching": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "white_yellow_mug_1",
+                            "left"
+                          ]
+                        },
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "white_yellow_mug_1",
+                            "right"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "microwave_1",
+                            "left"
+                          ]
+                        },
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "microwave_1",
+                            "right"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "kitchen_table",
+                            "left"
+                          ]
+                        },
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "kitchen_table",
+                            "right"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "porcelain_mug_1",
+                            "left"
+                          ]
+                        },
+                        {
+                          "read": [
+                            "state",
+                            "finger_contacts",
+                            "porcelain_mug_1",
+                            "right"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "g_p": {
+              "read": [
+                "state",
+                "gripper",
+                "position"
+              ]
+            },
+            "lf": {
+              "read": [
+                "state",
+                "gripper",
+                "left_finger_body_position"
+              ]
+            },
+            "rf": {
+              "read": [
+                "state",
+                "gripper",
+                "right_finger_body_position"
+              ]
+            },
+            "g_low": {
+              "op": "min",
+              "args": [
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "ref": "g_p"
+                        }
+                      ],
+                      "index": 2
+                    },
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "ref": "lf"
+                        }
+                      ],
+                      "index": 2
+                    }
+                  ]
+                },
+                {
+                  "op": "index",
+                  "args": [
+                    {
+                      "ref": "rf"
+                    }
+                  ],
+                  "index": 2
+                }
+              ]
+            },
+            "mug_top": {
+              "op": "amax",
+              "args": [
+                {
+                  "op": "index",
+                  "args": [
+                    {
+                      "read": [
+                        "state",
+                        "bodies",
+                        "white_yellow_mug_1",
+                        "corners"
+                      ]
+                    }
+                  ],
+                  "index": 2
+                }
+              ]
+            },
+            "vclear": {
+              "op": "ge",
+              "args": [
+                {
+                  "ref": "g_low"
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "ref": "mug_top"
+                    },
+                    {
+                      "const": 0.1048
+                    }
+                  ]
+                }
+              ]
+            },
+            "mw_p": {
+              "read": [
+                "state",
+                "bodies",
+                "microwave_1",
+                "position"
+              ]
+            },
+            "mw_RT": {
+              "op": "transpose",
+              "args": [
+                {
+                  "read": [
+                    "state",
+                    "bodies",
+                    "microwave_1",
+                    "rotation"
+                  ]
+                }
+              ]
+            },
+            "gl": {
+              "op": "matvec",
+              "args": [
+                {
+                  "ref": "mw_RT"
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "g_p"
+                    },
+                    {
+                      "ref": "mw_p"
+                    }
+                  ]
+                }
+              ]
+            },
+            "lfl": {
+              "op": "matvec",
+              "args": [
+                {
+                  "ref": "mw_RT"
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "lf"
+                    },
+                    {
+                      "ref": "mw_p"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rfl": {
+              "op": "matvec",
+              "args": [
+                {
+                  "ref": "mw_RT"
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "ref": "rf"
+                    },
+                    {
+                      "ref": "mw_p"
+                    }
+                  ]
+                }
+              ]
+            },
+            "out_g": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "op": "index",
+                          "args": [
+                            {
+                              "ref": "gl"
+                            }
+                          ],
+                          "index": 1
+                        },
+                        {
+                          "const": -0.1489
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "op": "abs",
+                          "args": [
+                            {
+                              "op": "index",
+                              "args": [
+                                {
+                                  "ref": "gl"
+                                }
+                              ],
+                              "index": 0
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.1723
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "ref": "gl"
+                        }
+                      ],
+                      "index": 2
+                    },
+                    {
+                      "const": 0.1869
+                    }
+                  ]
+                }
+              ]
+            },
+            "out_lf": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "op": "index",
+                          "args": [
+                            {
+                              "ref": "lfl"
+                            }
+                          ],
+                          "index": 1
+                        },
+                        {
+                          "const": -0.1489
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "op": "abs",
+                          "args": [
+                            {
+                              "op": "index",
+                              "args": [
+                                {
+                                  "ref": "lfl"
+                                }
+                              ],
+                              "index": 0
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.1723
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "ref": "lfl"
+                        }
+                      ],
+                      "index": 2
+                    },
+                    {
+                      "const": 0.1869
+                    }
+                  ]
+                }
+              ]
+            },
+            "out_rf": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "op": "index",
+                          "args": [
+                            {
+                              "ref": "rfl"
+                            }
+                          ],
+                          "index": 1
+                        },
+                        {
+                          "const": -0.1489
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "op": "abs",
+                          "args": [
+                            {
+                              "op": "index",
+                              "args": [
+                                {
+                                  "ref": "rfl"
+                                }
+                              ],
+                              "index": 0
+                            }
+                          ]
+                        },
+                        {
+                          "const": 0.1723
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "index",
+                      "args": [
+                        {
+                          "ref": "rfl"
+                        }
+                      ],
+                      "index": 2
+                    },
+                    {
+                      "const": 0.1869
+                    }
+                  ]
+                }
+              ]
+            },
+            "all_out": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "ref": "out_g"
+                    },
+                    {
+                      "ref": "out_lf"
+                    }
+                  ]
+                },
+                {
+                  "ref": "out_rf"
+                }
+              ]
+            },
+            "clearance": {
+              "op": "or",
+              "args": [
+                {
+                  "ref": "vclear"
+                },
+                {
+                  "ref": "all_out"
+                }
+              ]
+            },
+            "done": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "ref": "settled"
+                    },
+                    {
+                      "ref": "is_open"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "ref": "touching"
+                        }
+                      ]
+                    },
+                    {
+                      "ref": "clearance"
+                    }
+                  ]
+                }
+              ]
+            },
+            "score_val": {
+              "op": "where",
+              "args": [
+                {
+                  "ref": "done"
+                },
+                {
+                  "const": 1.0
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "const": 0.5
+                    },
+                    {
+                      "op": "where",
+                      "args": [
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "ref": "settled"
+                            },
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "ref": "touching"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "const": 1.0
+                        },
+                        {
+                          "const": 0.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "score": {
+              "ref": "score_val"
+            },
+            "complete": {
+              "ref": "done"
+            }
+          },
+          "version": "cadre.constraint_program.v1",
+          "memory": {}
+        },
+        "potential": [
+          {
+            "source": "diagnostic",
+            "stage": "white_yellow_mug_in_microwave",
+            "name": "released",
+            "weight": 0.4
+          },
+          {
+            "source": "diagnostic",
+            "stage": "white_yellow_mug_in_microwave",
+            "name": "withdrawn",
+            "weight": 0.6
+          }
+        ]
+      },
+      {
+        "id": "full_task",
+        "horizon": 300
+      }
+    ],
+    "reference_descriptors": "configs/tasks/insert_microwave/initialization/reference_descriptors.json",
+    "reference_descriptor_hash": "725bf84d09de65955da1718d94198dcf66f12c042e8ab3ac08b309fe42a56aa2"
+  },
+  "agent_runtime": {
+    "method_id": "curriculum_feedback_v1",
+    "rules_path": "AGENT_RULES.md",
+    "trace_renderer_path": "tools/render_trace.py",
+    "admission_profile": "agent_shaping_admission_v1",
+    "memory": {
+      "id": "agent_memory_v1",
+      "token_budget": 12000,
+      "maintenance_enabled": true,
+      "allowed_parent_registry_hashes": [],
+      "compatibility_reports": [],
+      "projection_version": "semantic_projection_v4",
+      "preferred_token_budget": 8000
+    },
+    "escalation": {
+      "enabled": true,
+      "policy_id": "structural_reward_escalation_v1",
+      "keep_threshold": 2,
+      "min_post_evaluations": 3
+    },
+    "multilevel": {
+      "enabled": true,
+      "policy_id": "multilevel_checkpoint_trials_v2",
+      "levels": [
+        3,
+        4
+      ],
+      "selection": "first_promotion_then_fixed_progress_v1",
+      "execution": "parallel_matched_checkpoint_v1",
+      "max_trial_updates": 1000,
+      "tie_tolerance": 0.05,
+      "parallel": {
+        "poll_seconds": 1,
+        "shutdown_grace_seconds": 30,
+        "device_groups": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ],
+          [
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ]
+      },
+      "early_stop": "matched_first_promotion_v1"
+    },
+    "context_policy": {
+      "id": "agent_bounded_context_v1",
+      "text_token_budget": 120000,
+      "image_token_reserve": 24000,
+      "output_token_reserve": 8192
+    },
+    "course_entry_recovery": {
+      "policy_id": "course_entry_retry_v1",
+      "stall_evaluations": 5,
+      "max_retries_per_context": null,
+      "promotion_regression": {
+        "policy_id": "post_promotion_regression_v1",
+        "window_evaluations": 2,
+        "retained_fraction": 0.5
+      },
+      "stall_extension": {
+        "policy_id": "progress_extended_stall_v1",
+        "max_evaluations": 10,
+        "min_improvement": 0.1
+      }
+    },
+    "stall_response": {
+      "policy_id": "reseed_branches_then_reward_v1",
+      "seed_stride": 1000,
+      "branches": 2
+    },
+    "reward_budget": {
+      "policy_id": "reward_generation_budget_v1",
+      "max_rounds_per_course": null,
+      "max_rounds_per_run": null
+    },
+    "failed_trial_retry": {
+      "policy_id": "failed_trials_regenerate_v1",
+      "max_rounds": null
+    },
+    "run_root": "runs"
+  },
+  "initial_states": {
+    "evaluation_coverage": "ordered_v1",
+    "pools": {
+      "validation": {
+        "path": "taskpacks/insert_microwave/inputs/initial_states/validation.json",
+        "sha256": "66876f6949b0ecedd3b901adf7634521bb916013241dbd258e34f5a779516c1a",
+        "count": 50
+      },
+      "test": {
+        "path": "taskpacks/insert_microwave/inputs/initial_states/test.json",
+        "sha256": "7ca8af5229e39d50d05b852f8d00b8db3e820a25ed2876f8a18025acd31ddd3d",
+        "count": 4096
+      }
+    },
+    "official": {
+      "path": "taskpacks/insert_microwave/inputs/initial_states/official.json",
+      "sha256": "ca7cac16deebe5e775441c987962c03e67caae59356f121f1a7a6f5de059c262",
+      "train_fraction": 0.8
+    }
+  },
+  "tasks": [
+    "libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+  ],
+  "output": "runs/insert_microwave",
+  "dataset_root": "data/RobotLearningLab_Dataset",
+  "initial_descriptors": "configs/tasks/insert_microwave/initialization/initial_descriptors.json",
+  "reward_config": "taskpacks/insert_microwave/inputs/reward_config.json",
+  "supplemental_task_configs": [],
+  "device": "cuda:0",
+  "expected_world_size": 1,
+  "envs_per_task": 2048,
+  "updates": 10200,
+  "eval_episodes": 50,
+  "simulation_backend": "isaac_physx",
+  "controller": "osc_relative",
+  "horizon": 300,
+  "task_config_root": "taskpacks/insert_microwave/inputs/task_configs",
+  "descriptor_root": "taskpacks/insert_microwave/source/cadre_libero/configs/descriptors",
+  "success": {
+    "mode": "mujoco_libero_v1",
+    "contract": "taskpacks/insert_microwave/inputs/native_success.json"
+  },
+  "physics": {
+    "gpu_total_aggregate_pairs_capacity": 1048576,
+    "gpu_max_rigid_patch_count": 2097152,
+    "gpu_found_lost_pairs_capacity": 2097152
+  },
+  "comparison": {
+    "mode": "isaac_libero_declared_task_v1",
+    "policy_initialization": "fresh_seed_42",
+    "environment": "LIBERO task in Isaac Lab (GPU PhysX) with its native LIBERO goal predicate; validation and test pools; shared initialization, decomposition observation rule and reset bank"
+  }
+}
